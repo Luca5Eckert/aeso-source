@@ -18,8 +18,13 @@ public class UsuarioService {
             throw new UsuarioException("Usuário não pode ser nulo");
         }
 
-        usuarioRepository.buscarPorEmail(usuario.getEmail()).orElseThrow( () -> new EmailException("Email não pode ser repetido"));
+        if(usuarioRepository.buscarPorEmail(usuario.getEmail()).isPresent()) throw new EmailException("Email não pode ser repetido");
 
         usuarioRepository.adicionar(usuario);
+    }
+
+    public Object buscarUsuarioPorId(long id) {
+        var usuario = usuarioRepository.buscarPorId(id).orElseThrow( new UsuarioException("Email"));
+
     }
 }
