@@ -25,5 +25,19 @@ public class UsuarioController {
         return usuarioMapper.toResponse(usuario);
     }
 
+    public UsuarioResponse buscarPorEmail(String email){
+        var usuario = usuarioService.buscarUsuarioPorEmail(email);
+        return usuarioMapper.toResponse(usuario);
+    }
+
+    public void deletarPorId(long id){
+        usuarioService.deletarPorId(id);
+    }
+
+    public void deletarPorEmail(String email){
+        usuarioService.deletarPorEmail(email);
+    }
+
+    public UsuarioResponse atualizarUsuario(UsuarioAtualizarRequest usuarioAtualizarRequest)
 
 }

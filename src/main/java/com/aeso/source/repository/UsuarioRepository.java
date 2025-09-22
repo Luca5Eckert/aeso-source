@@ -10,7 +10,11 @@ public interface UsuarioRepository {
     //contrato com o repositorio para adicionar usuario
     void adicionar(Usuario usuario);
 
-    Optional<Usuario> buscarPorEmail(Email email);
+    Optional<Usuario> buscarPorEmail(String email);
 
     Optional<Usuario> buscarPorId(long id);
+
+    void deletarPorEmail(String email);
+
+    void deletarPorId(long id);
 }

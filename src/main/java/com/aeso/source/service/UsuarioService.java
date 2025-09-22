@@ -18,7 +18,7 @@ public class UsuarioService {
             throw new UsuarioException("Usuário não pode ser nulo");
         }
 
-        if(usuarioRepository.buscarPorEmail(usuario.getEmail()).isPresent()) throw new EmailException("Email não pode ser repetido");
+        if(usuarioRepository.buscarPorEmail(usuario.getEmail().address()).isPresent()) throw new EmailException("Email já em uso");
 
         usuarioRepository.adicionar(usuario);
     }
@@ -27,4 +27,21 @@ public class UsuarioService {
         return usuarioRepository.buscarPorId(id).orElseThrow( () -> new UsuarioException("Usuário não encontrado com o id: " + id));
     }
 
+
+    public Usuario buscarUsuarioPorEmail(String email) {
+        return usuarioRepository.buscarPorEmail(email).orElseThrow( () -> new UsuarioException("Usuário não encontrado com o email: " + email));
+    }
+
+    public void deletarPorId(long id) {
+        if(usuarioRepository.buscarPorId(id).isPresent()) throw new UsuarioException("Usuário não existe com o id: " + id);
+
+        usuarioRepository.deletarPorId(id);
+    }
+
+    public void deletarPorEmail(String email) {
+        if(usuarioRepository.buscarPorEmail(email).isPresent()) throw new UsuarioException("Usuário não existe com o email: " + email);
+
+        usuarioRepository.deletarPorEmail(email);
+
+    }
 }

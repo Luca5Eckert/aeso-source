@@ -21,7 +21,12 @@ public class UsuarioRepositoryAdapter implements UsuarioRepository {
     }
 
     @Override
-    public Optional<Usuario> buscarPorEmail(Email email) {
+    public Optional<Usuario> buscarPorEmail(String email) {
+        return Optional.empty();
+    }
+
+    @Override
+    public Optional<Usuario> buscarPorId(long id) {
         return Optional.empty();
     }
 }
