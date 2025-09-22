@@ -23,8 +23,8 @@ public class UsuarioService {
         usuarioRepository.adicionar(usuario);
     }
 
-    public Object buscarUsuarioPorId(long id) {
-        var usuario = usuarioRepository.buscarPorId(id).orElseThrow( new UsuarioException("Email"));
-
+    public Usuario buscarUsuarioPorId(long id) {
+        return usuarioRepository.buscarPorId(id).orElseThrow( () -> new UsuarioException("Usuário não encontrado com o id: " + id));
     }
+
 }

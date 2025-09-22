@@ -16,37 +16,37 @@ public class Usuario {
 
     private Email email;
 
+    private Cpf cpf;
+
     private String senha;
 
     private TipoUsuario tipo;
 
     private LocalDate dataNascimento;
 
-    private Cpf cpf;
-
     private final Instant criadoEm;
 
     private Instant atualizadoEm;
 
-    public Usuario(Nome nome, Email email, String senha, TipoUsuario tipo, LocalDate dataNascimento, Cpf cpf) {
+    public Usuario(Nome nome, Email email, Cpf cpf, String senha, TipoUsuario tipo, LocalDate dataNascimento) {
         this.id = -1;
         this.nome = nome;
         this.email = email;
+        this.cpf = cpf;
         this.senha = senha;
         this.tipo = tipo;
         this.dataNascimento = dataNascimento;
-        this.cpf = cpf;
         this.criadoEm = null;
     }
 
-    public Usuario(long id, Nome nome, Email email, String senha, TipoUsuario tipo, LocalDate dataNascimento, Cpf cpf, Instant criadoEm, Instant atualizadoEm) {
+    public Usuario(long id, Nome nome, Email email,  Cpf cpf, String senha, TipoUsuario tipo, LocalDate dataNascimento, Instant criadoEm, Instant atualizadoEm) {
         this.id = id;
         this.nome = nome;
         this.email = email;
+        this.cpf = cpf;
         this.senha = senha;
         this.tipo = tipo;
         this.dataNascimento = dataNascimento;
-        this.cpf = cpf;
         this.criadoEm = criadoEm;
         this.atualizadoEm = atualizadoEm;
     }

@@ -1,7 +1,6 @@
-package com.aeso.source.dto;
+package com.aeso.source.dto.usuario;
 
 import com.aeso.source.model.usuario.enumerator.TipoUsuario;
-import com.aeso.source.model.usuario.valueobject.Cpf;
 
 import java.time.LocalDate;
 

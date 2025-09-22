@@ -11,4 +11,6 @@ public interface UsuarioRepository {
     void adicionar(Usuario usuario);
 
     Optional<Usuario> buscarPorEmail(Email email);
+
+    Optional<Usuario> buscarPorId(long id);
 }
