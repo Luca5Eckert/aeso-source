@@ -1,34 +1,33 @@
 package com.aeso.source.model.vaga;
 
-import com.aeso.source.model.empresa.Empresa;
-import com.aeso.source.model.tag.Tag;
 import com.aeso.source.model.vaga.enumerator.ModeloDeTrabalho;
 import com.aeso.source.model.vaga.enumerator.TipoVaga;
+import com.aeso.source.model.vaga.valueobject.Empresa;
+import com.aeso.source.model.vaga.valueobject.Tags;
 
 import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 
-public class Vaga {
+public class Vagas {
 
     private long id;
-    private String titulo;
     private String descricao;
     private LocalDateTime dataPublicacao;
     private Date abertaAte;
     private Empresa empresa;
     private ModeloDeTrabalho modeloDeTrabalho;
     private TipoVaga tipoVaga;
-    private List<Tag> requisitos;
+    private List<Tags> requisitos;
     private  long adicionadoPor;
     private LocalDateTime atualizadoEm;
 
-    public Vaga() {
+    public Vagas() {
         this.dataPublicacao = dataPublicacao;
         this.atualizadoEm = atualizadoEm;
     }
 
-    public Vaga(long id, String descricao, Date abertaAte, Empresa empresa, ModeloDeTrabalho modeloDeTrabalho, TipoVaga tipoVaga, List requisitos, long adicionadoPor) {
+    public Vagas(long id, String descricao, Date abertaAte, Empresa empresa, ModeloDeTrabalho modeloDeTrabalho, TipoVaga tipoVaga, List requisitos, long adicionadoPor) {
         this();
         this.id = id;
         this.descricao = descricao;
@@ -38,14 +37,6 @@ public class Vaga {
         this.tipoVaga = tipoVaga;
         this.requisitos = requisitos;
         this.adicionadoPor = adicionadoPor;
-    }
-
-    public String getTitulo() {
-        return titulo;
-    }
-
-    public void setTitulo(String titulo) {
-        this.titulo = titulo;
     }
 
     public long getId() {
@@ -104,11 +95,11 @@ public class Vaga {
         this.tipoVaga = tipoVaga;
     }
 
-    public List<Tag> getRequisitos() {
+    public List<Tags> getRequisitos() {
         return requisitos;
     }
 
-    public void setRequisitos(List<Tag> requisitos) {
+    public void setRequisitos(List<Tags> requisitos) {
         this.requisitos = requisitos;
     }
 
