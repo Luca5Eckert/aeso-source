@@ -1,15 +1,15 @@
 package com.aeso.source.model.vaga;
 
+import com.aeso.source.model.empresa.Empresa;
+import com.aeso.source.model.tag.Tag;
 import com.aeso.source.model.vaga.enumerator.ModeloDeTrabalho;
 import com.aeso.source.model.vaga.enumerator.TipoVaga;
-import com.aeso.source.model.vaga.valueobject.Empresa;
-import com.aeso.source.model.vaga.valueobject.Tags;
 
 import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 
-public class Vagas {
+public class Vaga {
 
     private long id;
     private String descricao;
@@ -18,16 +18,16 @@ public class Vagas {
     private Empresa empresa;
     private ModeloDeTrabalho modeloDeTrabalho;
     private TipoVaga tipoVaga;
-    private List<Tags> requisitos;
+    private List<Tag> requisitos;
     private  long adicionadoPor;
     private LocalDateTime atualizadoEm;
 
-    public Vagas() {
+    public Vaga() {
         this.dataPublicacao = dataPublicacao;
         this.atualizadoEm = atualizadoEm;
     }
 
-    public Vagas(long id, String descricao, Date abertaAte, Empresa empresa, ModeloDeTrabalho modeloDeTrabalho, TipoVaga tipoVaga, List requisitos, long adicionadoPor) {
+    public Vaga(long id, String descricao, Date abertaAte, Empresa empresa, ModeloDeTrabalho modeloDeTrabalho, TipoVaga tipoVaga, List requisitos, long adicionadoPor) {
         this();
         this.id = id;
         this.descricao = descricao;
@@ -95,11 +95,11 @@ public class Vagas {
         this.tipoVaga = tipoVaga;
     }
 
-    public List<Tags> getRequisitos() {
+    public List<Tag> getRequisitos() {
         return requisitos;
     }
 
-    public void setRequisitos(List<Tags> requisitos) {
+    public void setRequisitos(List<Tag> requisitos) {
         this.requisitos = requisitos;
     }
 
