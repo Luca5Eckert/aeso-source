@@ -1,6 +1,7 @@
 package com.aeso.source.service.mapper;
 
-import com.aeso.source.dto.UsuarioAdicionarRequest;
+import com.aeso.source.dto.usuario.UsuarioAdicionarRequest;
+import com.aeso.source.dto.usuario.UsuarioResponse;
 import com.aeso.source.model.usuario.Usuario;
 import com.aeso.source.model.usuario.valueobject.Cpf;
 import com.aeso.source.model.usuario.valueobject.Email;
@@ -23,4 +24,7 @@ public class UsuarioMapper {
         return usuario;
     }
 
+    public UsuarioResponse toResponse(Usuario usuario) {
+        return new UsuarioResponse(usuario.getId(), usuario.getNome().value(), usuario.getEmail().address(), usuario.getCpf().value(), usuario.getTipo(), usuario.getDataNascimento(), usuario.getCriadoEm(), usuario.getAtualizadoEm());
+    }
 }
