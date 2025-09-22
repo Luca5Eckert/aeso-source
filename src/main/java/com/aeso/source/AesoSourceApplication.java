@@ -1,6 +1,9 @@
 package com.aeso.source;
 
+import com.aeso.source.infrastructure.conexao.Conexao;
 import com.aeso.source.view.MenuUsuario;
+
+import java.sql.Connection;
 
 public class AesoSourceApplication {
 
