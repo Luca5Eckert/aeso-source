@@ -1,4 +1,4 @@
-package com.aeso.source.infrastructure.dao;
+package com.aeso.source.infrastructure.persistisse.dao;
 
 import com.aeso.source.model.Usuario;
 

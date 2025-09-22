@@ -1,6 +1,6 @@
-package com.aeso.source.infrastructure.persistisse;
+package com.aeso.source.infrastructure.persistisse.repository;
 
-import com.aeso.source.infrastructure.dao.UsuarioDao;
+import com.aeso.source.infrastructure.persistisse.dao.UsuarioDao;
 import com.aeso.source.model.Usuario;
 import com.aeso.source.repository.UsuarioRepository;
 
