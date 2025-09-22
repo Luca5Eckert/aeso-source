@@ -7,7 +7,6 @@ public class UsuarioMapper {
 
     //converte dto para entidade
     public Usuario toEntity(UsuarioAdicionarRequest usuarioAdicionarRequest){
-        Usuario usuario = new Usuario();
-        return usuario;
+        return null;
     }
 }
