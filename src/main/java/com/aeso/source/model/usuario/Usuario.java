@@ -28,7 +28,7 @@ public class Usuario {
 
     private Instant atualizadoEm;
 
-    public Usuario(Nome nome, Email email, String senha, TipoUsuario tipo, LocalDate dataNascimento, Cpf cpf, Instant criadoEm) {
+    public Usuario(Nome nome, Email email, String senha, TipoUsuario tipo, LocalDate dataNascimento, Cpf cpf) {
         this.id = -1;
         this.nome = nome;
         this.email = email;
@@ -49,6 +49,11 @@ public class Usuario {
         this.cpf = cpf;
         this.criadoEm = criadoEm;
         this.atualizadoEm = atualizadoEm;
+    }
+
+    public Usuario() {
+        this.id = -1;
+        this.criadoEm = null;
     }
 
     public long getId() {

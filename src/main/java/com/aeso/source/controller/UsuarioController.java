@@ -14,10 +14,7 @@ public class UsuarioController {
         this.usuarioMapper = usuarioMapper;
     }
 
-
-    //Converte o dto para entidade
-    //delega para service adicionar usuario
-    public void adicionarUsuario(UsuarioAdicionarRequest usuarioAdicionarRequest) {
+    public void adicionar(UsuarioAdicionarRequest usuarioAdicionarRequest) {
         var usuario = usuarioMapper.toEntity(usuarioAdicionarRequest);
         usuarioService.adicionarUsuario(usuario);
     }

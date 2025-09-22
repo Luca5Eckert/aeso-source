@@ -1,6 +1,8 @@
 package com.aeso.source.service;
 
 import com.aeso.source.model.usuario.Usuario;
+import com.aeso.source.model.usuario.exception.EmailException;
+import com.aeso.source.model.usuario.exception.UsuarioException;
 import com.aeso.source.repository.UsuarioRepository;
 
 public class UsuarioService {
@@ -11,9 +13,13 @@ public class UsuarioService {
         this.usuarioRepository = usuarioRepository;
     }
 
-    //aplica as regras de negocio do usuario
-    //delega para o repositorio adicionar o usuario
     public void adicionarUsuario(Usuario usuario) {
+        if(usuario == null){
+            throw new UsuarioException("Usuário não pode ser nulo");
+        }
+
+        usuarioRepository.buscarPorEmail(usuario.getEmail()).orElseThrow( () -> new EmailException("Email não pode ser repetido"));
+
         usuarioRepository.adicionar(usuario);
     }
 }

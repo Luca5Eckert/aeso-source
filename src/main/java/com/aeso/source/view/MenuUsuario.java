@@ -15,6 +15,5 @@ public class MenuUsuario {
     //envia dto com dados para controller adicionar usuario
     public void executar() {
         System.out.println("MENU USUÁRIO");
-        usuarioController.adicionarUsuario(new UsuarioAdicionarRequest());
     }
 }
