@@ -1,6 +1,6 @@
 package com.aeso.source.service;
 
-import com.aeso.source.model.Usuario;
+import com.aeso.source.model.usuario.Usuario;
 import com.aeso.source.repository.UsuarioRepository;
 
 public class UsuarioService {

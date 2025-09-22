@@ -2,7 +2,6 @@ package com.aeso.source.view;
 
 import com.aeso.source.controller.UsuarioController;
 import com.aeso.source.dto.UsuarioAdicionarRequest;
-import com.aeso.source.model.Usuario;
 
 public class MenuUsuario {
 

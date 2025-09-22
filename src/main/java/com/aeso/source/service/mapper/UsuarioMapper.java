@@ -1,7 +1,7 @@
 package com.aeso.source.service.mapper;
 
 import com.aeso.source.dto.UsuarioAdicionarRequest;
-import com.aeso.source.model.Usuario;
+import com.aeso.source.model.usuario.Usuario;
 
 public class UsuarioMapper {
 

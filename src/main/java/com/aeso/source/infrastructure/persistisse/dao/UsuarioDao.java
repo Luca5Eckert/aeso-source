@@ -1,6 +1,6 @@
 package com.aeso.source.infrastructure.persistisse.dao;
 
-import com.aeso.source.model.Usuario;
+import com.aeso.source.model.usuario.Usuario;
 
 public class UsuarioDao {
 

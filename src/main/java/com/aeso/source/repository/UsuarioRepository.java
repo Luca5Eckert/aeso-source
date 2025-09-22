@@ -1,6 +1,6 @@
 package com.aeso.source.repository;
 
-import com.aeso.source.model.Usuario;
+import com.aeso.source.model.usuario.Usuario;
 
 public interface UsuarioRepository {
 

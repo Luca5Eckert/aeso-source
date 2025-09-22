@@ -1,0 +1,17 @@
+package com.aeso.source.model.usuario.valueobject;
+
+import com.aeso.source.model.usuario.exception.NomeException;
+
+public record Nome(String value) {
+
+    public Nome(String value){
+        if(value.isBlank()){
+            throw new NomeException("Nome não pode ser branco");
+        }
+        if(value.length() <= 100){
+            throw new NomeException("Nome não pode ser maior que 100 linhas");
+        }
+        this.value = value;
+    }
+
+}
