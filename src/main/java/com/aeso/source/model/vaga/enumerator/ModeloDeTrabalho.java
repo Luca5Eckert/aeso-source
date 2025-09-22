@@ -1,4 +1,4 @@
-package com.aeso.source.model;
+package com.aeso.source.model.vaga.enumerator;
 
 public enum ModeloDeTrabalho {
     REMOTO,

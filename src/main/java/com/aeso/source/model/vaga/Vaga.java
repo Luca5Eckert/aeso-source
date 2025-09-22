@@ -1,4 +1,9 @@
-package com.aeso.source.model;
+package com.aeso.source.model.vaga;
+
+import com.aeso.source.model.vaga.enumerator.ModeloDeTrabalho;
+import com.aeso.source.model.vaga.enumerator.TipoVaga;
+import com.aeso.source.model.vaga.valueobject.Empresa;
+import com.aeso.source.model.vaga.valueobject.Tags;
 
 import java.time.LocalDateTime;
 import java.util.Date;
