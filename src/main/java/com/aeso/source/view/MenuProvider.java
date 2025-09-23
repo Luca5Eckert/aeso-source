@@ -17,7 +17,7 @@ public class MenuProvider {
             menu = menu.devolverProximoMenu();
 
         } catch (RuntimeException e) {
-            System.out.println(e.getMessage());;
+            System.out.println(e.getMessage());
         }
 
     }

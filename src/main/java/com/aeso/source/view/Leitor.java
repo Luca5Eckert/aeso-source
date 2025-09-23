@@ -46,6 +46,6 @@ public class Leitor {
 
     private String imprimirMensagemErro() {
         scanner.nextLine();
-        return "Input invalido";
+        return "Input inválido";
     }
 }

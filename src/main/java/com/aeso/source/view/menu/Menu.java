@@ -20,11 +20,10 @@ public abstract class Menu {
         return leitor;
     }
 
-    public Menu getProximoMenu() {
-        return proximoMenu;
-    }
-
     public void setProximoMenu(Menu proximoMenu) {
+        if(proximoMenu == null){
+            System.out.println("|   ENCERRANDO SISTEMA");
+        }
         this.proximoMenu = proximoMenu;
     }
 
