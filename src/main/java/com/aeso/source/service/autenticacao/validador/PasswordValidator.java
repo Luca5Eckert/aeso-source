@@ -44,11 +44,16 @@ public class PasswordValidator {
             );
         }
 
-        if (!password.chars().anyMatch(c -> !Character.isLetterOrDigit(c) && !Character.isWhitespace(c))) {
+        if (temCaracterEspecial(password)) {
             throw new PasswordValidationException(
                     "A senha deve conter pelo menos um caractere especial."
             );
         }
     }
+
+    private static boolean temCaracterEspecial(String password) {
+        return !password.chars().anyMatch(c -> !Character.isLetterOrDigit(c) && !Character.isWhitespace(c));
+    }
+
 
 }
