@@ -4,6 +4,7 @@ import com.aeso.source.dto.usuario.UsuarioAdicionarRequest;
 import com.aeso.source.dto.usuario.UsuarioAtualizarRequest;
 import com.aeso.source.dto.usuario.UsuarioResponse;
 import com.aeso.source.model.usuario.Usuario;
+import com.aeso.source.model.usuario.enumerator.TipoUsuario;
 import com.aeso.source.model.usuario.valueobject.Cpf;
 import com.aeso.source.model.usuario.valueobject.Email;
 import com.aeso.source.model.usuario.valueobject.Nome;
@@ -20,6 +21,7 @@ public class UsuarioMapper {
         usuario.setNome(nome);
         usuario.setEmail(email);
         usuario.setSenha(usuarioAdicionarRequest.senha());
+        usuario.setTipo(usuarioAdicionarRequest.tipo());
         usuario.setCpf(cpf);
         usuario.setDataNascimento(usuarioAdicionarRequest.dataNascimento());
 
@@ -35,6 +37,7 @@ public class UsuarioMapper {
 
         usuario.setNome(nome);
         usuario.setEmail(email);
+        usuario.setTipo(usuarioAtualizarRequest.tipo());
         usuario.setCpf(cpf);
         usuario.setDataNascimento(usuarioAtualizarRequest.dataNascimento());
 
