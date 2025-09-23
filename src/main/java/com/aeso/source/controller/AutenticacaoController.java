@@ -20,9 +20,9 @@ public class AutenticacaoController {
         return autenticacaoService.login(usuarioAutenticacarRequest.email(), usuarioAutenticacarRequest.senha());
     }
 
-    public void registrar(UsuarioRegistrarRequest usuarioRegistrarRequest){
+    public void cadastrar(UsuarioRegistrarRequest usuarioRegistrarRequest){
         var usuario = autenticacaoMapper.toEntity(usuarioRegistrarRequest);
-        autenticacaoService.registrar(usuario);
+        autenticacaoService.cadastrar(usuario);
     }
 
 }

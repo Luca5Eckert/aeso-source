@@ -35,7 +35,7 @@ public class AutenticacaoService {
         return usuarioDetalhes;
     }
 
-    public void registrar(Usuario usuario) {
+    public void cadastrar(Usuario usuario) {
         if (usuario == null) {
             throw new UsuarioException("Usuário não pode ser nulo");
         }
