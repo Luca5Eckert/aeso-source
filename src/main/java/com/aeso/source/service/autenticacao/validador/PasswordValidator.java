@@ -52,7 +52,7 @@ public class PasswordValidator {
     }
 
     private static boolean temCaracterEspecial(String password) {
-        return !password.chars().anyMatch(c -> !Character.isLetterOrDigit(c) && !Character.isWhitespace(c));
+        return password.chars().anyMatch(c -> !Character.isLetterOrDigit(c) && !Character.isWhitespace(c));
     }
 
 
