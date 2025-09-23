@@ -1,7 +1,7 @@
 package com.aeso.source.infrastructure.autenticacao;
 
-import com.aeso.source.model.usuario.exception.UsuarioException;
 import com.aeso.source.repository.UsuarioRepository;
+import com.aeso.source.exception.AutenticacaoCredenciaisException;
 
 public class UsuarioDetalhesService {
 
@@ -12,8 +12,8 @@ public class UsuarioDetalhesService {
     }
 
     public UsuarioDetalhes carregarUsuarioDetalhes(String email){
-        var usuario = usuarioRepository.buscarPorEmail(email).orElseThrow(() -> new UsuarioException("Credenciais invalidas"));
-        return new UsuarioDetalhes(usuario.getId());
+        var usuario = usuarioRepository.buscarPorEmail(email).orElseThrow(() -> new AutenticacaoCredenciaisException("Credenciais invalidas"));
+        return new UsuarioDetalhes(usuario.getId(), usuario.getSenha());
     }
 
 }
