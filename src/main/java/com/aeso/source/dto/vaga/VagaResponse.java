@@ -9,7 +9,8 @@ import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 
-public record VagaResponse(String titulo,
+public record VagaResponse(long id,
+                           String titulo,
                            String descricao,
                            LocalDateTime dataPublicacao,
                            Date abertaAte,
