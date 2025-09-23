@@ -5,6 +5,7 @@ import com.aeso.source.model.usuario.Usuario;
 import com.aeso.source.model.usuario.valueobject.Email;
 import com.aeso.source.repository.UsuarioRepository;
 
+import java.util.List;
 import java.util.Optional;
 
 public class UsuarioRepositoryAdapter implements UsuarioRepository {
@@ -22,26 +23,31 @@ public class UsuarioRepositoryAdapter implements UsuarioRepository {
 
     @Override
     public Optional<Usuario> buscarPorEmail(String email) {
-        return Optional.empty();
+        return usuarioDao.buscarPorEmail(email);
     }
 
     @Override
     public Optional<Usuario> buscarPorId(long id) {
-        return Optional.empty();
+        return usuarioDao.buscarPorId(id);
     }
 
     @Override
     public void deletarPorEmail(String email) {
-
+        usuarioDao.deletarPorEmail(email);
     }
 
     @Override
     public void deletarPorId(long id) {
-
+        usuarioDao.deletarPorId(id);
     }
 
     @Override
     public void atualizar(Usuario usuario) {
+        usuarioDao.atualizar(usuario);
+    }
 
+    @Override
+    public List<Usuario> buscarUsuarios() {
+        return usuarioDao.buscarUsuarios();
     }
 }
