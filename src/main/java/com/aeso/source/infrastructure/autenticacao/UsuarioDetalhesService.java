@@ -12,7 +12,7 @@ public class UsuarioDetalhesService {
     }
 
     public UsuarioDetalhes carregarUsuarioDetalhes(String email){
-        var usuario = usuarioRepository.buscarPorEmail(email).orElseThrow(() -> new AutenticacaoCredenciaisException("Credenciais invalidas"));
+        var usuario = usuarioRepository.buscarPorEmail(email).orElseThrow(() -> new AutenticacaoCredenciaisException("Credenciais inválidas"));
         return new UsuarioDetalhes(usuario.getId(), usuario.getSenha(), usuario.getTipo());
     }
 
