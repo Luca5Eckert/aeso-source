@@ -10,7 +10,7 @@ public record Email(String address) {
             throw new EmailException("Email não pode ser branco");
         }
         if(address.length() > 150){
-            throw new EmailException("Email não pode ser maior que 150 linhas");
+            throw new EmailException("Email não pode ser maior que 150 caracteres");
         }
         if(!eValido(address)){
             throw new EmailException("Email não é valido !!");

@@ -1,9 +1,9 @@
 package com.aeso.source.infrastructure.util;
 
-import com.aeso.source.service.usuario.port.PasswordEnconder;
+import com.aeso.source.service.usuario.port.PasswordEncoder;
 import org.mindrot.jbcrypt.BCrypt;
 
-public class PasswordEncoderAdapter implements PasswordEnconder {
+public class PasswordEncoderAdapter implements PasswordEncoder {
 
     @Override
     public String criptografar(String senha) {

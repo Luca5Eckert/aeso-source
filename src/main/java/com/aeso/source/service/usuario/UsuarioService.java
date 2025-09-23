@@ -4,16 +4,16 @@ import com.aeso.source.model.usuario.Usuario;
 import com.aeso.source.model.usuario.exception.EmailException;
 import com.aeso.source.model.usuario.exception.UsuarioException;
 import com.aeso.source.repository.UsuarioRepository;
-import com.aeso.source.service.usuario.port.PasswordEnconder;
+import com.aeso.source.service.usuario.port.PasswordEncoder;
 
 import java.util.List;
 
 public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
-    private final PasswordEnconder passwordEnconder;
+    private final PasswordEncoder passwordEnconder;
 
-    public UsuarioService(UsuarioRepository usuarioRepository, PasswordEnconder passwordEnconder) {
+    public UsuarioService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEnconder) {
         this.usuarioRepository = usuarioRepository;
         this.passwordEnconder = passwordEnconder;
     }
@@ -40,13 +40,13 @@ public class UsuarioService {
     }
 
     public void deletarPorId(long id) {
-        if(usuarioRepository.buscarPorId(id).isPresent()) throw new UsuarioException("Usuário não existe com o id: " + id);
+        if(usuarioRepository.buscarPorId(id).isEmpty()) throw new UsuarioException("Usuário não existe com o id: " + id);
 
         usuarioRepository.deletarPorId(id);
     }
 
     public void deletarPorEmail(String email) {
-        if(usuarioRepository.buscarPorEmail(email).isPresent()) throw new UsuarioException("Usuário não existe com o email: " + email);
+        if(usuarioRepository.buscarPorEmail(email).isEmpty()) throw new UsuarioException("Usuário não existe com o email: " + email);
 
         usuarioRepository.deletarPorEmail(email);
 
