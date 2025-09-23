@@ -5,7 +5,7 @@ import com.aeso.source.exception.AutenticacaoCredenciaisException;
 
 public class UsuarioDetalhesService {
 
-    public final UsuarioRepository usuarioRepository;
+    private final UsuarioRepository usuarioRepository;
 
     public UsuarioDetalhesService(UsuarioRepository usuarioRepository) {
         this.usuarioRepository = usuarioRepository;
