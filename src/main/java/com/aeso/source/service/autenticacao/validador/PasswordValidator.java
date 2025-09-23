@@ -44,7 +44,7 @@ public class PasswordValidator {
             );
         }
 
-        if (temCaracterEspecial(password)) {
+        if (!temCaracterEspecial(password)) {
             throw new PasswordValidationException(
                     "A senha deve conter pelo menos um caractere especial."
             );
