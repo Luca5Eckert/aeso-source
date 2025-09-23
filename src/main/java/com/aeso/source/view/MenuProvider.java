@@ -6,6 +6,10 @@ public class MenuProvider {
 
     private Menu menu;
 
+    public MenuProvider(Menu menu){
+        this.menu = menu;
+    }
+
     public void executarMenu(){
         try {
 
@@ -15,6 +19,7 @@ public class MenuProvider {
         } catch (RuntimeException e) {
             System.out.println(e.getMessage());;
         }
+
     }
 
     public boolean verificarContinuidade(){
