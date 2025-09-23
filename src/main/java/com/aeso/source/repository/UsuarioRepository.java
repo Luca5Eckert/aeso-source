@@ -17,4 +17,6 @@ public interface UsuarioRepository {
     void deletarPorEmail(String email);
 
     void deletarPorId(long id);
+
+    void atualizar(Usuario usuario);
 }

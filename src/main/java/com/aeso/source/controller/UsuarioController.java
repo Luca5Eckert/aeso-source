@@ -1,9 +1,10 @@
 package com.aeso.source.controller;
 
 import com.aeso.source.dto.usuario.UsuarioAdicionarRequest;
+import com.aeso.source.dto.usuario.UsuarioAtualizarRequest;
 import com.aeso.source.dto.usuario.UsuarioResponse;
-import com.aeso.source.service.UsuarioService;
-import com.aeso.source.service.mapper.UsuarioMapper;
+import com.aeso.source.service.usuario.UsuarioService;
+import com.aeso.source.service.usuario.mapper.UsuarioMapper;
 
 public class UsuarioController {
 
@@ -38,6 +39,13 @@ public class UsuarioController {
         usuarioService.deletarPorEmail(email);
     }
 
-    public UsuarioResponse atualizarUsuario(UsuarioAtualizarRequest usuarioAtualizarRequest)
+    public UsuarioResponse atualizarUsuario(UsuarioAtualizarRequest usuarioAtualizarRequest) {
+        var usuario = usuarioMapper.toEntity(usuarioAtualizarRequest);
+
+        usuarioService.atualizarUsuario(usuario);
+
+        return usuarioMapper.toResponse(usuario);
+    }
+
 
 }

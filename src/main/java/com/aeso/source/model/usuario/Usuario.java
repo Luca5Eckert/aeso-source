@@ -56,6 +56,11 @@ public class Usuario {
         this.criadoEm = null;
     }
 
+    public Usuario(long id) {
+        this.id = id;
+        this.criadoEm = null;
+    }
+
     public long getId() {
         return id;
     }

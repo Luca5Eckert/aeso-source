@@ -1,6 +1,7 @@
-package com.aeso.source.service.mapper;
+package com.aeso.source.service.usuario.mapper;
 
 import com.aeso.source.dto.usuario.UsuarioAdicionarRequest;
+import com.aeso.source.dto.usuario.UsuarioAtualizarRequest;
 import com.aeso.source.dto.usuario.UsuarioResponse;
 import com.aeso.source.model.usuario.Usuario;
 import com.aeso.source.model.usuario.valueobject.Cpf;
@@ -18,8 +19,24 @@ public class UsuarioMapper {
 
         usuario.setNome(nome);
         usuario.setEmail(email);
+        usuario.setSenha(usuarioAdicionarRequest.senha());
         usuario.setCpf(cpf);
         usuario.setDataNascimento(usuarioAdicionarRequest.dataNascimento());
+
+        return usuario;
+    }
+
+    public Usuario toEntity(UsuarioAtualizarRequest usuarioAtualizarRequest){
+        Usuario usuario = new Usuario(usuarioAtualizarRequest.id());
+
+        Nome nome = new Nome(usuarioAtualizarRequest.nome());
+        Email email = new Email(usuarioAtualizarRequest.email());
+        Cpf cpf = new Cpf(usuarioAtualizarRequest.cpf());
+
+        usuario.setNome(nome);
+        usuario.setEmail(email);
+        usuario.setCpf(cpf);
+        usuario.setDataNascimento(usuarioAtualizarRequest.dataNascimento());
 
         return usuario;
     }
