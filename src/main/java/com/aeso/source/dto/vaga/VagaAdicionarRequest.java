@@ -9,7 +9,9 @@ import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 
-public record VagaAdicionarRequest(long id, String descricao,
+public record VagaAdicionarRequest(long id,
+                                   String titulo,
+                                   String descricao,
                                    LocalDateTime dataPublicacao,
                                    Date abertaAte,
                                    Empresa empresa,

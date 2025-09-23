@@ -12,6 +12,7 @@ import java.util.List;
 public class Vaga {
 
     private long id;
+    private String titulo;
     private String descricao;
     private LocalDateTime dataPublicacao;
     private Date abertaAte;
@@ -37,6 +38,14 @@ public class Vaga {
         this.tipoVaga = tipoVaga;
         this.requisitos = requisitos;
         this.adicionadoPor = adicionadoPor;
+    }
+
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
     }
 
     public long getId() {
