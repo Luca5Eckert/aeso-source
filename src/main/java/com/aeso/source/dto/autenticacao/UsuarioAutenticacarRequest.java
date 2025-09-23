@@ -1,4 +1,4 @@
 package com.aeso.source.dto.autenticacao;
 
-public record UsuarioAutenticacarRequest(String email, String senha) {
+public record UsuarioAutenticarRequest(String email, String senha) {
 }
