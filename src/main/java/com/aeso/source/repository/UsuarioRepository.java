@@ -3,6 +3,7 @@ package com.aeso.source.repository;
 import com.aeso.source.model.usuario.Usuario;
 import com.aeso.source.model.usuario.valueobject.Email;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface UsuarioRepository {
@@ -19,4 +20,6 @@ public interface UsuarioRepository {
     void deletarPorId(long id);
 
     void atualizar(Usuario usuario);
+
+    List<Usuario> buscarUsuarios();
 }

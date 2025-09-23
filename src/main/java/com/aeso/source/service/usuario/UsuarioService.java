@@ -6,6 +6,8 @@ import com.aeso.source.model.usuario.exception.UsuarioException;
 import com.aeso.source.repository.UsuarioRepository;
 import com.aeso.source.service.usuario.port.PasswordEnconder;
 
+import java.util.List;
+
 public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
@@ -54,5 +56,10 @@ public class UsuarioService {
         if(usuario == null) throw new UsuarioException("Usuário não pode ser nulo");
 
         usuarioRepository.atualizar(usuario);
+    }
+
+
+    public List<Usuario> buscarUsuarios() {
+        return usuarioRepository.buscarUsuarios();
     }
 }

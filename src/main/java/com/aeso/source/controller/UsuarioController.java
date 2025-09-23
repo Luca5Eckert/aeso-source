@@ -6,6 +6,8 @@ import com.aeso.source.dto.usuario.UsuarioResponse;
 import com.aeso.source.service.usuario.UsuarioService;
 import com.aeso.source.service.usuario.mapper.UsuarioMapper;
 
+import java.util.List;
+
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
@@ -46,6 +48,12 @@ public class UsuarioController {
 
         return usuarioMapper.toResponse(usuario);
     }
+
+    public List<UsuarioResponse> pegarUsuarios(){
+        var usuarios = usuarioService.buscarUsuarios();
+        return usuarios.stream().map(usuarioMapper::toResponse).toList();
+    }
+
 
 
 }

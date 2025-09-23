@@ -29,4 +29,19 @@ public class UsuarioRepositoryAdapter implements UsuarioRepository {
     public Optional<Usuario> buscarPorId(long id) {
         return Optional.empty();
     }
+
+    @Override
+    public void deletarPorEmail(String email) {
+
+    }
+
+    @Override
+    public void deletarPorId(long id) {
+
+    }
+
+    @Override
+    public void atualizar(Usuario usuario) {
+
+    }
 }
