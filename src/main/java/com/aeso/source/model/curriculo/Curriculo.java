@@ -1,28 +1,27 @@
 package com.aeso.source.model.curriculo;
 
-
-import com.aeso.source.model.Usuario;
 import com.aeso.source.model.curriculo.enumerator.Escolaridade;
+import com.aeso.source.model.usuario.Usuario;
 
 public class Curriculo {
 
     private long id;
-    private Usuario usuario_id;
+    private Usuario usuario;
     private String formacao;
     private Escolaridade escolaridade;
     private String descricao;
 
 
-    public Curriculo(long id, Usuario usuario_id, String formacao, Escolaridade escolaridade, String descricao) {
+    public Curriculo(long id, Usuario usuario, String formacao, Escolaridade escolaridade, String descricao) {
         this.id = id;
-        this.usuario_id = usuario_id;
+        this.usuario = usuario;
         this.formacao = formacao;
         this.escolaridade = escolaridade;
         this.descricao = descricao;
     }
 
     public Curriculo() {
-
+        this.id = -1;
     }
 
     public long getId() {
@@ -33,12 +32,12 @@ public class Curriculo {
         this.id = id;
     }
 
-    public Usuario getUsuario_id() {
-        return usuario_id;
+    public Usuario getUsuario() {
+        return usuario;
     }
 
-    public void setUsuario_id(Usuario usuario_id) {
-        this.usuario_id = usuario_id;
+    public void setUsuario(String usuario) {
+        this.usuario = usuario;
     }
 
     public String getFormacao() {
