@@ -4,6 +4,8 @@ import com.aeso.source.model.curriculo.exception.CurriculoException;
 import com.aeso.source.repository.curriculo.CurriculoRepository;
 import com.aeso.source.model.curriculo.Curriculo;
 
+import java.util.List;
+
 public class CurriculoService {
 
     private final CurriculoRepository curriculoRepository;
@@ -24,7 +26,7 @@ public class CurriculoService {
 
     public void deletarPorId(long id) {
 
-        if (curriculoRepository.buscarPorId(id).isEmpty()) throw new CurriculoException("Curriculo não existe com o id: " + id);
+        curriculoRepository.buscarPorId(id).orElseThrow(() ->  new CurriculoException("Curriculo não existe com o id: " + id));
         curriculoRepository.deletar(id);
     }
 
@@ -33,10 +35,13 @@ public class CurriculoService {
         curriculoRepository.atualizar(curriculo);
     }
 
-    public CurriculoService buscarCurriculoPorEmail(String email) {
-        return (CurriculoService) curriculoRepository.buscarPorEmail(email).orElseThrow( () -> new CurriculoException("Curriculo não encontrado com o email: " + email));
+    public Curriculo buscarCurriculoPorEmail(String email) {
+        return curriculoRepository.buscarPorEmail(email).orElseThrow(() ->  new CurriculoException("Curriculo não existe com o email: " + email));
     }
 
-    public void deletarPorEmail(String email) {
+    public List<Curriculo> pegarCurriculoIdUsuario(long usuario_id){
+        return curriculoRepository.buscarCurriculoIdUsuario(usuario_id);
     }
+
 }
+
