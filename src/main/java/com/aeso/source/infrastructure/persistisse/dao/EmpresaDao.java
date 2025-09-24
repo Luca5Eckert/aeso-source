@@ -119,6 +119,32 @@ public class EmpresaDao {
         return empresas;
     }
 
+    public List<Empresa> pegarEmpresaIdUsuario(long id) {
+        List<Empresa> empresas = new ArrayList<>();
+        String sql = """
+        SELECT e.* 
+        FROM empresa e
+        INNER JOIN usuario u ON u.empresa_id = e.id
+        WHERE u.id = ?
+    """;
+
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setLong(1, id);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    empresas.add(mapearEmpresa(rs));
+                }
+            }
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao buscar empresas associadas ao usuário de id " + id);
+        }
+
+        return empresas;
+    }
+
     private Empresa mapearEmpresa(ResultSet rs) throws SQLException {
         long id = rs.getLong("id");
         Nome nome = new Nome(rs.getString("nome"));

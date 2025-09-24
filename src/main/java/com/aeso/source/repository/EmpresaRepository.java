@@ -20,4 +20,6 @@ public interface EmpresaRepository {
     void atualizarEmpresa(Empresa empresa);
 
     List<Empresa> buscarEmpresas();
+
+    List<Empresa> buscarEmpresasIdUsuario(long id);
 }

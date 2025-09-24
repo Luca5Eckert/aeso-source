@@ -47,4 +47,7 @@ public class EmpresaRepositoryAdapter implements EmpresaRepository {
     public List<Empresa> buscarEmpresas() {
         return empresaDao.buscarEmpresas();
     }
+
+    @Override
+    public List<Empresa> buscarEmpresasIdUsuario(long id) { return empresaDao.pegarEmpresaIdUsuario(id); }
 }

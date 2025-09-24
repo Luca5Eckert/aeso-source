@@ -58,6 +58,10 @@ public class EmpresaService {
         return empresaRepository.buscarEmpresas();
     }
 
+    public List<Empresa> buscarEmpresaIdUsuario(long id){
+        return empresaRepository.buscarEmpresasIdUsuario(id);
+    }
+
 
 
 }

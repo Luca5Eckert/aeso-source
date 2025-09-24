@@ -55,4 +55,9 @@ public class EmpresaController {
         return empresa.stream().map(empresaMapper::toResponse).toList();
     }
 
+    public List<EmpresaResponse> pegarEmpresaIdUsuario (long id) {
+        var empresa = empresaService.buscarEmpresaIdUsuario(id);
+        return empresa.stream().map(empresaMapper::toResponse).toList();
+    }
+
 }
