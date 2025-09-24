@@ -1,6 +1,6 @@
 package com.aeso.source.model.empresa.valueobject;
 
-import com.aeso.source.model.usuario.exception.NomeException;
+import com.aeso.source.model.empresa.exception.NomeException;
 
 public record Nome (String value) {
 
