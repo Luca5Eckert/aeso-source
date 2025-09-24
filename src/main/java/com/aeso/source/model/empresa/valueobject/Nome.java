@@ -9,7 +9,7 @@ public record Nome (String value) {
             throw new NomeException("Nome não pode ser branco");
         }
         if(value.length() >= 100){
-            throw new NomeException("O nome não pode ser maior que 100 linhas");
+            throw new NomeException("O nome não pode ser maior que 100 caracteres");
         }
         this.value = value;
     }
