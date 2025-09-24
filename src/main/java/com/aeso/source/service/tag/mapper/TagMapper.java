@@ -11,7 +11,7 @@ public class TagMapper {
     }
 
     public TagResponse toResponse(Tag tag) {
-        return new TagResponse(tag.getValue());
+        return new TagResponse(tag.getValor());
     }
 
 }

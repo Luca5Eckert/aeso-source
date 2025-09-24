@@ -2,14 +2,14 @@ package com.aeso.source.model.tag;
 
 public class Tag {
 
-    private final String value;
+    private final String valor;
 
-    public Tag(String value) {
-        this.value = value;
+    public Tag(String valor) {
+        this.valor = valor;
     }
 
-    public String getValue() {
-        return value;
+    public String getValor() {
+        return valor;
     }
 
 }
