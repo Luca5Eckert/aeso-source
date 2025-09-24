@@ -16,6 +16,6 @@ public class VagaController {
 
     public  void  adicionarVaga(VagaAdicionarRequest vagaAdicionarRequest){
         var vaga = vagaMapper.toEntity(vagaAdicionarRequest);
-        vagaService.adicionarVaga(vaga);
+        vagaService.adicionarVaga(vaga, vagaAdicionarRequest.empresaID());
     }
 }

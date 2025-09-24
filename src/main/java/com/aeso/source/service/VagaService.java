@@ -11,7 +11,11 @@ public class VagaService {
             this.vagaRepository = vagaRepository;
     }
 
-    public void adicionarVaga(Vaga vaga) {
+    public void adicionarVaga(Vaga vaga, long empresaId) {
+        //var empresa = empresaRepository.buscarPorId(empresaId).orElseThrow( () -> new Exception());
+
+        //vaga.setEmpresa(empresa);
+
         vagaRepository.adicionar(vaga);
     }
 }
