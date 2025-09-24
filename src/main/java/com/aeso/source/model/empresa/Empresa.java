@@ -1,28 +1,33 @@
 package com.aeso.source.model.empresa;
 
+import com.aeso.source.model.empresa.valueobject.Nome;
+
 public class Empresa {
 
     private long id;
-    private String nome;
+    private Nome nome;
     private String localizacao;
 
-    public Empresa() {
-        this.id = 0;
-        this.nome = "";
-        this.localizacao = "";
-    }
 
-    public Empresa(long id, String nome, String localizacao) {
+    public Empresa(long id, Nome nome, String localizacao) {
         this.id = id;
         this.nome = nome;
         this.localizacao = localizacao;
     }
 
-    public String getNome() {
+    public Empresa(){
+        this.id = -1;
+    }
+
+    public Empresa(long id){
+        this.id = id;
+    }
+
+    public Nome getNome() {
         return nome;
     }
 
-    public void setNome(String nome) {
+    public void setNome(Nome nome) {
         this.nome = nome;
     }
 
@@ -30,7 +35,7 @@ public class Empresa {
         return localizacao;
     }
 
-    public void setLocalização(String localizacao) {
+    public void setLocalizacao(String localizacao) {
         this.localizacao = localizacao;
     }
 
