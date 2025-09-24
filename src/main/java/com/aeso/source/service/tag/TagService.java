@@ -17,4 +17,8 @@ public class TagService {
 
         tagRepository.adicionar(tag);
     }
+
+    public Tag buscarPeloValor(String valor) {
+        return tagRepository.buscarPeloValor(valor).orElseThrow(() -> new TagException("Tag não encontrada com valor"));
+    }
 }
