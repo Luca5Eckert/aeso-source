@@ -1,0 +1,20 @@
+package com.aeso.source.service.tag;
+
+import com.aeso.source.model.tag.Tag;
+import com.aeso.source.model.tag.exception.TagException;
+import com.aeso.source.service.tag.port.TagRepository;
+
+public class TagService {
+
+    private final TagRepository tagRepository;
+
+    public TagService(TagRepository tagRepository) {
+        this.tagRepository = tagRepository;
+    }
+
+    public void adicionar(Tag tag) {
+        if(tag == null) throw new TagException("Tag não pode ser nula");
+
+        tagRepository.adicionar(tag);
+    }
+}
