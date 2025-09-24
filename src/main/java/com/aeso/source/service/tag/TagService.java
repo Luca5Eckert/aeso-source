@@ -21,7 +21,7 @@ public class TagService {
     }
 
     public Tag buscarPeloValor(String valor) {
-        return tagRepository.buscarPeloValor(valor).orElseThrow(() -> new TagException("Tag não encontrada com valor"));
+        return tagRepository.buscarPeloValor(valor).orElseThrow(() -> new TagException("Tag não encontrada com valor: " + valor));
     }
 
     public List<Tag> buscarTags() {
