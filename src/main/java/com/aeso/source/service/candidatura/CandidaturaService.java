@@ -1,22 +1,37 @@
 package com.aeso.source.service.candidatura;
 
+import com.aeso.source.dto.candidatura.CandidaturaAdicionarRequest;
 import com.aeso.source.model.candidatura.Candidatura;
+import com.aeso.source.model.candidatura.enumerator.EstadoCandidatura;
 import com.aeso.source.model.candidatura.exception.CandidaturaException;
-import com.aeso.source.model.usuario.Usuario;
-import com.aeso.source.repository.UsuarioRepository;
+import com.aeso.source.model.curriculo.Curriculo;
+import com.aeso.source.model.curriculo.exception.CurriculoException;
+import com.aeso.source.model.vaga.Vaga;
+import com.aeso.source.model.vaga.exception.VagaException;
 import com.aeso.source.service.candidatura.port.CandidaturaRepository;
+import com.aeso.source.service.curriculo.port.CurriculoRepository;
+import com.aeso.source.service.vaga.port.VagaRepository;
 
 public class CandidaturaService {
 
     private final CandidaturaRepository candidaturaRepository;
+    private final VagaRepository vagaRepository;
+    private final CurriculoRepository curriculoRepository;
 
-    public CandidaturaService(CandidaturaRepository candidaturaRepository) {
+    public CandidaturaService(CandidaturaRepository candidaturaRepository, VagaRepository vagaRepository, CurriculoRepository curriculoRepository) {
         this.candidaturaRepository = candidaturaRepository;
+        this.vagaRepository = vagaRepository;
+        this.curriculoRepository = curriculoRepository;
     }
 
-    public void adicionar(Candidatura candidatura) {
-        if(candidatura == null) throw new CandidaturaException("Candidatura não pode ser nula");
+    public void adicionar(CandidaturaAdicionarRequest candidaturaAdicionarRequest) {
+        if(candidaturaAdicionarRequest == null) throw new CandidaturaException("Candidatura não pode ser nula");
 
-        candidaturaRepository.adicionar(candidaturaRepository);
+        Curriculo curriculo = curriculoRepository.buscarPorId(candidaturaAdicionarRequest.idCurriculo()).orElseThrow(() -> new CurriculoException("Curriculo não encontrado com o id: " + candidaturaAdicionarRequest.idCurriculo()));
+        Vaga vaga = vagaRepository.buscarPorId(candidaturaAdicionarRequest.idVaga()).orElseThrow(() -> new VagaException("Vaga não encontrada com o id: " + candidaturaAdicionarRequest.idVaga()));
+
+        Candidatura candidatura = new Candidatura(curriculo, vaga, EstadoCandidatura.EM_ENVIO);
+
+        candidaturaRepository.adicionar(candidatura);
     }
 }

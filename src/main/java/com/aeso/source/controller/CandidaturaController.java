@@ -15,9 +15,8 @@ public class CandidaturaController {
     }
 
 
-    public void adicionar(CandidaturaAdicionarRequest candidaturaAdicionarRequest, long idUsuario){
-        var candidatura = candidaturaMapper.toEntity(candidaturaAdicionarRequest);
-        candidaturaService.adicionar(candidatura);
+    public void adicionar(CandidaturaAdicionarRequest candidaturaAdicionarRequest){
+        candidaturaService.adicionar(candidaturaAdicionarRequest);
     }
 
 
