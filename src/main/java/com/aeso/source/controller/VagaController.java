@@ -1,9 +1,8 @@
 package com.aeso.source.controller;
 
 import com.aeso.source.dto.vaga.VagaAdicionarRequest;
-import com.aeso.source.service.UsuarioService;
-import com.aeso.source.service.VagaService;
-import com.aeso.source.service.mapper.VagaMapper;
+import com.aeso.source.service.vaga.VagaService;
+import com.aeso.source.service.vaga.mapper.VagaMapper;
 
 public class VagaController {
     private final VagaService vagaService;

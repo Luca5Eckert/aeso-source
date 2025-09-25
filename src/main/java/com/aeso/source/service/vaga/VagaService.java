@@ -1,4 +1,4 @@
-package com.aeso.source.service;
+package com.aeso.source.service.vaga;
 
 import com.aeso.source.model.empresa.Empresa;
 import com.aeso.source.model.vaga.Vaga;
