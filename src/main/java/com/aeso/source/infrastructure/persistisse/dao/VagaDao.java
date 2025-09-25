@@ -1,0 +1,219 @@
+package com.aeso.source.infrastructure.persistisse.dao;
+
+import com.aeso.source.exception.ConexaoException;
+import com.aeso.source.infrastructure.conexao.Conexao;
+import com.aeso.source.model.empresa.Empresa;
+import com.aeso.source.model.tag.Tag;
+import com.aeso.source.model.vaga.Vaga;
+import com.aeso.source.model.vaga.enumerator.ModeloDeTrabalho;
+import com.aeso.source.model.vaga.enumerator.TipoVaga;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+public class VagaDao {
+
+    private final EmpresaDao empresaDao;
+    private final TagDao tagDao;
+
+
+    public VagaDao(){
+        this.empresaDao = new EmpresaDao();
+        this.tagDao = new TagDao();
+    }
+
+    public void adicionar(Vaga vaga) {
+
+        String sqlVaga = "INSERT INTO vaga (titulo, descricao, data_publicacao, aberta_ate, empresa_id, modelo_de_trabalho, tipo_vaga, adiciona_por) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        String sqlRequisito = "INSERT INTO requisitos (vaga_id, tag_valor) VALUES (?, ?)";
+
+        Connection conn = null;
+        try {
+            conn = Conexao.conectar();
+            conn.setAutoCommit(false);
+
+            try (PreparedStatement psVaga = conn.prepareStatement(sqlVaga, Statement.RETURN_GENERATED_KEYS)) {
+                psVaga.setString(1, vaga.getTitulo());
+                psVaga.setString(2, vaga.getDescricao());
+                psVaga.setTimestamp(3, Timestamp.valueOf(vaga.getDataPublicacao()));
+                psVaga.setDate(4, new java.sql.Date(vaga.getAbertaAte().getTime()));
+                psVaga.setLong(5, vaga.getEmpresa().getId());
+                psVaga.setString(6, vaga.getModeloDeTrabalho().name());
+                psVaga.setString(7, vaga.getTipoVaga().name());
+                psVaga.setLong(8, vaga.getAdicionadoPor());
+
+                psVaga.executeUpdate();
+
+                try (ResultSet generatedKeys = psVaga.getGeneratedKeys()) {
+                    if (generatedKeys.next()) {
+                        vaga.setId(generatedKeys.getLong(1));
+                    } else {
+                        throw new SQLException("Falha ao obter o ID da vaga.");
+                    }
+                }
+            }
+
+
+            try (PreparedStatement psRequisito = conn.prepareStatement(sqlRequisito)) {
+                for (Tag requisito : vaga.getRequisitos()) {
+                    // Garante que a tag exista antes de criar a relação
+                    tagDao.adicionar(requisito);
+                    psRequisito.setLong(1, vaga.getId());
+                    psRequisito.setString(2, requisito.getValor());
+                    psRequisito.addBatch();
+                }
+                psRequisito.executeBatch();
+            }
+
+            conn.commit();
+
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao acessar banco de dados: " + e.getMessage());
+        }
+    }
+
+
+    public Optional<Vaga> buscarPorId(long id) {
+        String sql = "SELECT * FROM vaga WHERE id = ?";
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return Optional.of(mapearVaga(rs));
+                }
+            }
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao buscar vaga por ID: " + e.getMessage());
+        }
+        return Optional.empty();
+    }
+
+    public void deletar(long id) {
+        String sqlRequisitos = "DELETE FROM requisitos WHERE vaga_id = ?";
+        String sqlVaga = "DELETE FROM vaga WHERE id = ?";
+
+        Connection conn = null;
+        try {
+            conn = Conexao.conectar();
+            conn.setAutoCommit(false);
+
+            // 1. Deleta as dependências na tabela de junção 'requisitos'
+            try (PreparedStatement psReq = conn.prepareStatement(sqlRequisitos)) {
+                psReq.setLong(1, id);
+                psReq.executeUpdate();
+            }
+
+            try (PreparedStatement psVaga = conn.prepareStatement(sqlVaga)) {
+                psVaga.setLong(1, id);
+                int affectedRows = psVaga.executeUpdate();
+                if (affectedRows == 0) {
+                    throw new SQLException("Não foi possível deletar, nenhuma vaga com o ID " + id + " foi encontrada.");
+                }
+            }
+
+            conn.commit();
+        } catch (SQLException e) {
+           throw new ConexaoException("Erro ao acessar banco de dados: " + e.getMessage());
+        }
+    }
+
+    public List<Vaga> listarTodas() {
+        List<Vaga> vagas = new ArrayList<>();
+        String sql = "SELECT * FROM vaga";
+
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                vagas.add(mapearVaga(rs));
+            }
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao buscar todas as vagas: " + e.getMessage());
+        }
+        return vagas;
+    }
+
+    public void atualizar(Vaga vaga) {
+        String sqlVaga = "UPDATE vaga SET titulo = ?, descricao = ?, aberta_ate = ?, empresa_id = ?, " +
+                "modelo_de_trabalho = ?, tipo_vaga = ?, atualizado_em = CURRENT_TIMESTAMP, " +
+                "atualizado_por = ? WHERE id = ?";
+        String sqlDeleteRequisitos = "DELETE FROM requisitos WHERE vaga_id = ?";
+        String sqlInsertRequisitos = "INSERT INTO requisitos (vaga_id, tag_valor) VALUES (?, ?)";
+
+        Connection conn = null;
+        try {
+            conn = Conexao.conectar();
+            conn.setAutoCommit(false); // Inicia transação
+
+            // 1. Atualiza os dados principais na tabela 'vaga'
+            try (PreparedStatement ps = conn.prepareStatement(sqlVaga)) {
+                ps.setString(1, vaga.getTitulo());
+                ps.setString(2, vaga.getDescricao());
+                ps.setDate(3, new java.sql.Date(vaga.getAbertaAte().getTime()));
+                ps.setLong(4, vaga.getEmpresa().getId());
+                ps.setString(5, vaga.getModeloDeTrabalho().name());
+                ps.setString(6, vaga.getTipoVaga().name());
+                ps.setLong(7, vaga.getAdicionadoPor()); // Idealmente, seria um "atualizadoPor"
+                ps.setLong(8, vaga.getId());
+                ps.executeUpdate();
+            }
+
+            // 2. Remove todos os requisitos antigos para evitar inconsistências
+            try(PreparedStatement psDelete = conn.prepareStatement(sqlDeleteRequisitos)) {
+                psDelete.setLong(1, vaga.getId());
+                psDelete.executeUpdate();
+            }
+
+            // 3. Insere a nova lista de requisitos
+            try(PreparedStatement psInsert = conn.prepareStatement(sqlInsertRequisitos)) {
+                for (Tag requisito : vaga.getRequisitos()) {
+                    psInsert.setLong(1, vaga.getId());
+                    psInsert.setString(2, requisito.getValor());
+                    psInsert.addBatch();
+                }
+                psInsert.executeBatch();
+            }
+
+            conn.commit();
+
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao atualizar vaga: " + e.getMessage());
+        }
+    }
+
+
+    private Vaga mapearVaga(ResultSet rs) throws SQLException {
+        Vaga vaga = new Vaga();
+        long vagaId = rs.getLong("id");
+        vaga.setId(vagaId);
+
+        vaga.setDescricao(rs.getString("descricao"));
+        vaga.setTitulo(rs.getString("titulo"));
+        // Correção de data_publicacao para timestamp
+        vaga.setDataPublicacao(rs.getTimestamp("data_publicacao").toLocalDateTime());
+        vaga.setAbertaAte(rs.getDate("aberta_ate"));
+        vaga.setModeloDeTrabalho(ModeloDeTrabalho.valueOf(rs.getString("modelo_de_trabalho")));
+        vaga.setTipoVaga(TipoVaga.valueOf(rs.getString("tipo_vaga")));
+        vaga.setAdicionadoPor(rs.getLong("adiciona_por"));
+
+        Timestamp atualizadoEmTs = rs.getTimestamp("atualizado_em");
+        if (atualizadoEmTs != null) {
+            vaga.setAtualizadoEm(atualizadoEmTs.toLocalDateTime());
+        }
+
+        // Busca os objetos relacionados
+        long empresaId = rs.getLong("empresa_id");
+        Empresa empresa = empresaDao.buscarPorId(empresaId)
+                .orElseThrow(() -> new SQLException("Dependência não encontrada: Empresa com ID " + empresaId));
+        vaga.setEmpresa(empresa);
+
+        // Usa o TagDao para buscar os requisitos
+        List<Tag> requisitos = tagDao.buscarTagsPorVagaId(vagaId);
+        vaga.setRequisitos(requisitos);
+
+        return vaga;
+    }
+}
