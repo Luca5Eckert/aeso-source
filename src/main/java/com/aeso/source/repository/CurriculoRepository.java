@@ -16,8 +16,6 @@ public interface CurriculoRepository {
 
     void deletar(long id);
 
-    void criar(Curriculo curriculo);
-
     List<Curriculo> buscarPorEmail(String email);
 
     List<Curriculo> buscarCurriculoIdUsuario( long usuario_id);

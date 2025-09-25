@@ -41,11 +41,6 @@ public class CurriculoRepositoryAdapter implements CurriculoRepository {
     }
 
     @Override
-    public void criar(Curriculo curriculo) {
-        curriculoDao.criar(curriculo);
-    }
-
-    @Override
     public List<Curriculo> buscarPorEmail(String email) {
         return curriculoDao.buscarPorEmail(email);
     }
