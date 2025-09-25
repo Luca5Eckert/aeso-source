@@ -151,5 +151,32 @@ public class EmpresaDao {
         String localizacao = rs.getString("localizacao");
         return new Empresa(id, nome, localizacao);
     }
+
+    /**
+     * Verifica se um usuário está associado a uma determinada empresa,
+     * consultando a tabela de junção 'usuario_empresa'.
+     *
+     * @param idUsuario O ID do usuário (recrutador) a ser verificado.
+     * @param idEmpresa O ID da empresa.
+     * @return true se a associação existir, false caso contrário.
+     */
+    public boolean existeUsuarioEmEmpresa(long idUsuario, long idEmpresa) {
+        String sql = "SELECT COUNT(*) FROM usuario_empresa WHERE usuario_id = ? AND empresa_id = ?";
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setLong(1, idUsuario);
+            ps.setLong(2, idEmpresa);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1) > 0;
+                }
+            }
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao verificar a associação entre usuário e empresa: " + e.getMessage());
+        }
+        return false;
+    }
 }
 

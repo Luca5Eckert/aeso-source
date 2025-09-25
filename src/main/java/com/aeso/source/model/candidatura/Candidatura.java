@@ -1,6 +1,7 @@
 package com.aeso.source.model.candidatura;
 
 import com.aeso.source.model.candidatura.enumerator.EstadoCandidatura;
+import com.aeso.source.model.candidatura.exception.CandidaturaEstadoException;
 import com.aeso.source.model.curriculo.Curriculo;
 import com.aeso.source.model.vaga.Vaga;
 
@@ -45,8 +46,10 @@ public class Candidatura {
     }
 
     public void setEstadoCandidatura(EstadoCandidatura estadoCandidatura) {
+        if(estadoCandidatura == EstadoCandidatura.ACEITA) {
+            throw new CandidaturaEstadoException("Não é possível alterar o estado da candidatura após ser aceita");
+        }
         this.estadoCandidatura = estadoCandidatura;
     }
-
 
 }

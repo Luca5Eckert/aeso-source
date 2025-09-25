@@ -13,4 +13,6 @@ public interface CandidaturaRepository {
     Optional<Candidatura> buscarPorId(long id);
 
     void removerPorId(long id);
+
+    void salvar(Candidatura candidatura);
 }

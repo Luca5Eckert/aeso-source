@@ -1,13 +1,16 @@
 package com.aeso.source.service.candidatura;
 
 import com.aeso.source.dto.candidatura.CandidaturaAdicionarRequest;
+import com.aeso.source.dto.candidatura.CandidaturaAlterarStatusRequest;
 import com.aeso.source.model.candidatura.Candidatura;
 import com.aeso.source.model.candidatura.enumerator.EstadoCandidatura;
 import com.aeso.source.model.candidatura.exception.CandidaturaException;
 import com.aeso.source.model.curriculo.Curriculo;
 import com.aeso.source.model.curriculo.exception.CurriculoException;
+import com.aeso.source.model.empresa.Empresa;
 import com.aeso.source.model.vaga.Vaga;
 import com.aeso.source.model.vaga.exception.VagaException;
+import com.aeso.source.repository.EmpresaRepository;
 import com.aeso.source.service.candidatura.port.CandidaturaRepository;
 import com.aeso.source.service.curriculo.port.CurriculoRepository;
 import com.aeso.source.service.vaga.port.VagaRepository;
@@ -20,11 +23,13 @@ public class CandidaturaService {
 
     private final VagaRepository vagaRepository;
     private final CurriculoRepository curriculoRepository;
+    private final EmpresaRepository empresaRepository;
 
-    public CandidaturaService(CandidaturaRepository candidaturaRepository, VagaRepository vagaRepository, CurriculoRepository curriculoRepository) {
+    public CandidaturaService(CandidaturaRepository candidaturaRepository, VagaRepository vagaRepository, CurriculoRepository curriculoRepository, EmpresaRepository empresaRepository) {
         this.candidaturaRepository = candidaturaRepository;
         this.vagaRepository = vagaRepository;
         this.curriculoRepository = curriculoRepository;
+        this.empresaRepository = empresaRepository;
     }
 
     public void adicionar(CandidaturaAdicionarRequest candidaturaAdicionarRequest) {
@@ -46,5 +51,18 @@ public class CandidaturaService {
         candidaturaRepository.buscarPorId(id).orElseThrow( () -> new CandidaturaException("Não encontrado candidatura com id: " + id));
 
         candidaturaRepository.removerPorId(id);
+    }
+
+    public void alterarEstadoCandidatura(CandidaturaAlterarStatusRequest candidaturaAlterarStatusRequest, long idUsuario) {
+        var candidatura = candidaturaRepository.buscarPorId(candidaturaAlterarStatusRequest.id()).orElseThrow( () -> new CandidaturaException("Candidatura não encontrada com o id: " + candidaturaAlterarStatusRequest.id()));
+
+        Empresa empresa = candidatura.getVaga().getEmpresa();
+
+        if(empresaRepository.existeUsuarioEmEmpresa(idUsuario, empresa.getId())){
+            throw new CandidaturaException("Usuário não tem permissão para alterar candidatura");
+        }
+
+        candidatura.setEstadoCandidatura(candidaturaAlterarStatusRequest.estadoCandidatura());
+        candidaturaRepository.salvar(candidatura);
     }
 }
