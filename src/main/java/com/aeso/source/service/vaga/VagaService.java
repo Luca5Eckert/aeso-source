@@ -2,6 +2,7 @@ package com.aeso.source.service.vaga;
 
 import com.aeso.source.model.empresa.Empresa;
 import com.aeso.source.model.vaga.Vaga;
+import com.aeso.source.model.vaga.exception.VagaException;
 import com.aeso.source.repository.EmpresaRepository;
 import com.aeso.source.repository.VagaRepository;
 
@@ -17,25 +18,25 @@ public class VagaService {
         this.empresaRepository = empresaRepository;
     }
 
-    public void adicionarVaga(Vaga vaga, long empresaId) throws Exception {
+    public void adicionarVaga(Vaga vaga, long empresaId) {
         Empresa empresa = empresaRepository.buscarPorId(empresaId);
         vaga.setEmpresa(empresa);
 
         vagaRepository.adicionar(vaga);
     }
 
-    public Vaga buscarVagaPorId(long id) throws Exception {
-        return vagaRepository.buscarPorId(id).orElseThrow( () -> new Exception("Vaga não encontrada"));
+    public Vaga buscarVagaPorId(long id){
+        return vagaRepository.buscarPorId(id).orElseThrow( () -> new VagaException("Vaga não encontrada"));
     }
 
-    public void deletarPorId(long id) throws Exception {
-        if(vagaRepository.buscarPorId(id).isEmpty()) throw new Exception("Vaga inexistente");
+    public void deletarPorId(long id){
+        if(vagaRepository.buscarPorId(id).isEmpty()) throw new VagaException("Vaga inexistente");
 
         vagaRepository.deletar(id);
     }
 
-    public void atualizarVaga(Vaga vaga) throws Exception {
-        if (vaga == null) throw new Exception("Vaga não pode ser nula");
+    public void atualizarVaga(Vaga vaga) {
+        if (vaga == null) throw new VagaException("Vaga não pode ser nula");
 
         vagaRepository.atualizar(vaga);
     }

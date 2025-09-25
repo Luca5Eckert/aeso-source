@@ -22,21 +22,21 @@ public class VagaRepositoryAdapter implements VagaRepository {
 
     @Override
     public void deletar(long id) {
-
+        vagaDao.deletar(id);
     }
 
     @Override
     public Optional<Vaga> buscarPorId(long id) {
-        return Optional.empty();
+        return vagaDao.buscarPorId(id);
     }
 
     @Override
     public List<Vaga> listarVagas() {
-        return List.of();
+        return vagaDao.listarTodas();
     }
 
     @Override
     public void atualizar(Vaga vaga) {
-
+        vagaDao.atualizar(vaga);
     }
 }
