@@ -28,7 +28,7 @@ public class CurriculoController {
 
     public CurriculoResponse buscarCurriculoPorId(long id){
         var curriculo = curriculoService.buscarCurriculoPorId(id);
-        return curriculoMapper.toResponse((Curriculo) curriculo);
+        return curriculoMapper.toResponse(curriculo);
     }
 
     public List<CurriculoResponse> buscarCurriculoPorEmail(String email){
