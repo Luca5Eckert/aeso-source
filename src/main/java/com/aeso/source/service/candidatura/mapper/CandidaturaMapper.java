@@ -18,6 +18,6 @@ public class CandidaturaMapper {
     }
 
     private VagaCandidaturaResponse toResponseVaga(Vaga vaga) {
-        return new VagaCandidaturaResponse(vaga.getId(), vaga.getNome(), vaga.getDescricao(), vaga.getAbertoAte(), vaga.getEmpresa().getNome().value());
+        return new VagaCandidaturaResponse(vaga.getId(), vaga.getTitulo(), vaga.getDescricao(), vaga.getAbertaAte(), vaga.getEmpresa().getNome().value());
     }
 }

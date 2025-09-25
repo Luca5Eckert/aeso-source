@@ -6,11 +6,11 @@ import com.aeso.source.model.candidatura.Candidatura;
 import com.aeso.source.model.candidatura.enumerator.EstadoCandidatura;
 import com.aeso.source.model.curriculo.Curriculo;
 import com.aeso.source.model.curriculo.enumerator.Escolaridade;
-import com.aeso.source.model.usuario.Usuario; // Import necessário
-import com.aeso.source.model.usuario.enumerator.TipoUsuario; // Import assumido
-import com.aeso.source.model.usuario.valueobject.Cpf; // Import assumido
-import com.aeso.source.model.usuario.valueobject.Email; // Import assumido
-import com.aeso.source.model.usuario.valueobject.Nome; // Import assumido
+import com.aeso.source.model.usuario.Usuario;
+import com.aeso.source.model.usuario.enumerator.TipoUsuario;
+import com.aeso.source.model.usuario.valueobject.Cpf;
+import com.aeso.source.model.usuario.valueobject.Email;
+import com.aeso.source.model.usuario.valueobject.Nome;
 import com.aeso.source.model.vaga.Vaga;
 import com.aeso.source.model.vaga.enumerator.ModeloDeTrabalho;
 import com.aeso.source.model.vaga.enumerator.TipoVaga;
@@ -19,6 +19,7 @@ import com.aeso.source.repository.CandidaturaRepository;
 import java.sql.*;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.LocalDateTime; // NOVO: Para dataPublicacao e atualizadoEm
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -34,20 +35,20 @@ public class CandidaturaDao implements CandidaturaRepository {
     private static final String DELETE_SQL =
             "DELETE FROM candidatura WHERE id = ?";
 
-    // SQL MODIFICADO: Adicionando JOIN com a tabela 'usuario' e selecionando todos os seus campos com aliases 'u_'.
+    // SQL CORRIGIDO: Adicionando 'v.titulo' e 'v.atualizado_em' (que é um Timestamp)
     private static final String BASE_SELECT =
             "SELECT " +
                     "c.id AS cand_id, c.estado AS cand_estado, " +
-                    "v.id AS vaga_id_fk, v.descricao AS vaga_descricao, v.modelo_de_trabalho, v.tipo_vaga, v.data_publicacao, v.aberta_ate, v.empresa_id, v.adiciona_por, v.atualizado_por, " +
+                    "v.id AS vaga_id_fk, v.titulo AS vaga_titulo, v.descricao AS vaga_descricao, v.modelo_de_trabalho, v.tipo_vaga, v.data_publicacao, v.aberta_ate, v.empresa_id, v.adiciona_por, v.atualizado_por, v.atualizado_em, " + // 'v.titulo' e 'v.atualizado_em' adicionados
                     "cur.id AS curr_id_fk, cur.formacao, cur.escolaridade, cur.descricao AS curr_descricao, " +
                     "u.id AS u_id, u.nome AS u_nome, u.email AS u_email, u.senha AS u_senha, u.tipo AS u_tipo, u.data_nascimento AS u_data_nascimento, u.cpf AS u_cpf, u.criado_em AS u_criado_em, u.atualizado_em AS u_atualizado_em " +
                     "FROM candidatura c " +
                     "JOIN vaga v ON c.vaga_id = v.id " +
                     "JOIN curriculo cur ON c.curriculo_id = cur.id " +
-                    "JOIN usuario u ON cur.usuario_id = u.id "; // NOVO JOIN AQUI
+                    "JOIN usuario u ON cur.usuario_id = u.id ";
 
     private static final String SELECT_BY_ID = BASE_SELECT + "WHERE c.id = ?";
-    private static final String SELECT_BY_USUARIO = BASE_SELECT + "WHERE u.id = ?"; // Mudança aqui
+    private static final String SELECT_BY_USUARIO = BASE_SELECT + "WHERE u.id = ?";
 
     @Override
     public void adicionar(Candidatura candidatura) {
@@ -148,31 +149,41 @@ public class CandidaturaDao implements CandidaturaRepository {
 
     private Vaga mapearVaga(ResultSet rs) throws SQLException {
         long id = rs.getLong("vaga_id_fk");
+        String titulo = rs.getString("vaga_titulo"); // CORRIGIDO: Mapeando titulo
         String descricao = rs.getString("vaga_descricao");
 
-        Date dataPublicacaoSql = rs.getDate("data_publicacao");
-        LocalDate dataPublicacao = dataPublicacaoSql != null ? dataPublicacaoSql.toLocalDate() : null;
+        // CORRIGIDO: Mapeando dataPublicacao (LocalDateTime)
+        Timestamp dataPublicacaoTs = rs.getTimestamp("data_publicacao");
+        LocalDateTime dataPublicacao = dataPublicacaoTs != null ? dataPublicacaoTs.toLocalDateTime() : null;
 
-        Date abertaAteSql = rs.getDate("aberta_ate");
-        LocalDate abertaAte = abertaAteSql != null ? abertaAteSql.toLocalDate() : null;
+        // CORRIGIDO: Mapeando abertaAte (java.util.Date)
+        java.sql.Date abertaAteSql = rs.getDate("aberta_ate");
+        java.util.Date abertaAte = abertaAteSql != null ? new java.util.Date(abertaAteSql.getTime()) : null;
 
         ModeloDeTrabalho modelo = ModeloDeTrabalho.valueOf(rs.getString("modelo_de_trabalho"));
         TipoVaga tipo = TipoVaga.valueOf(rs.getString("tipo_vaga"));
-        long adicionaPor = rs.getLong("adiciona_por");
-        long atualizadoPor = rs.getLong("atualizado_por");
+        long adicionadoPor = rs.getLong("adiciona_por");
+
+        // Embora 'atualizado_por' esteja no BD, ele não é usado no construtor da classe Vaga que você forneceu.
+        // long atualizadoPor = rs.getLong("atualizado_por");
+
+        // CORRIGIDO: Mapeando atualizadoEm (LocalDateTime)
+        Timestamp atualizadoEmTs = rs.getTimestamp("atualizado_em");
+        LocalDateTime atualizadoEm = atualizadoEmTs != null ? atualizadoEmTs.toLocalDateTime() : null;
+
         long empresaId = rs.getLong("empresa_id");
+
 
         return new Vaga(
                 id,
                 descricao,
-                dataPublicacao,
+                titulo,
                 abertaAte,
+                null,
                 modelo,
                 tipo,
-                adicionaPor,
-                atualizadoPor,
                 null,
-                empresaId
+                adicionadoPor
         );
     }
 
@@ -185,17 +196,14 @@ public class CandidaturaDao implements CandidaturaRepository {
         Usuario usuario = mapearUsuario(rs);
 
         return new Curriculo(
-                        id,
+                id,
                 usuario,
                 formacao,
                 escolaridade,
                 descricao
-                );
+        );
     }
 
-    /**
-     * Mapeia o objeto Usuario a partir dos aliases 'u_' do ResultSet.
-     */
     private Usuario mapearUsuario(ResultSet rs) throws SQLException {
         long id = rs.getLong("u_id");
         Nome nome = new Nome(rs.getString("u_nome"));
@@ -205,7 +213,6 @@ public class CandidaturaDao implements CandidaturaRepository {
         LocalDate dataNascimento = rs.getDate("u_data_nascimento").toLocalDate();
         Cpf cpf = new Cpf(rs.getString("u_cpf"));
 
-        // Colunas de timestamp podem ser nulas
         Timestamp criadoEmTs = rs.getTimestamp("u_criado_em");
         Instant criadoEm = criadoEmTs != null ? criadoEmTs.toInstant() : null;
 
