@@ -41,4 +41,10 @@ public class CandidaturaService {
     public List<Candidatura> buscarCandidaturasPorUsuario(long idUsuario) {
         return candidaturaRepository.buscarCandidaturasPorIdUsuario(idUsuario);
     }
+
+    public void remover(long id) {
+        candidaturaRepository.buscarPorId(id).orElseThrow( () -> new CandidaturaException("Não encontrado candidatura com id: " + id));
+
+        candidaturaRepository.removerPorId(id);
+    }
 }

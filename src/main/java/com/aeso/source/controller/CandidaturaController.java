@@ -22,6 +22,11 @@ public class CandidaturaController {
         candidaturaService.adicionar(candidaturaAdicionarRequest);
     }
 
+    public void remover(long id){
+        candidaturaService.remover(id);
+    }
+
+
     public List<CandidaturaResponse> buscarCandidaturasPorUsuario(long idUsuario){
         var candidaturas = candidaturaService.buscarCandidaturasPorUsuario(idUsuario);
         return candidaturas.stream().map(candidaturaMapper::toResponse).toList();
