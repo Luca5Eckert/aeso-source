@@ -1,6 +1,5 @@
 package com.aeso.source.infrastructure.persistisse.dao;
 
-import com.aeso.source.infrastructure.conexao.conexao;
 import com.aeso.source.model.vaga.Vaga;
 
 import java.sql.Connection;
