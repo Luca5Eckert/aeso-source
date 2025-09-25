@@ -31,8 +31,7 @@
 
 
     <dependencies>
-
-      <dependency>
+        <dependency>
             <groupId>commons-validator</groupId>
             <artifactId>commons-validator</artifactId>
             <version>1.8.0</version>
@@ -56,11 +55,7 @@
             <version>8.0.33</version>
         </dependency>
 
-    </dependencies>
-
-    <dependencies>
-
-      <dependency>
+        <dependency>
             <groupId>commons-validator</groupId>
             <artifactId>commons-validator</artifactId>
             <version>1.8.0</version>
