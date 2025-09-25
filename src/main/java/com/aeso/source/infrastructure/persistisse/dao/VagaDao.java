@@ -110,7 +110,7 @@ public class VagaDao {
                 psVaga.setLong(1, id);
                 int affectedRows = psVaga.executeUpdate();
                 if (affectedRows == 0) {
-                    throw new SQLException("Não foi possivel deletar, nenhuma vaga com o ID " + id + " foi encontrada.");
+                    throw new SQLException("Não foi possível deletar, nenhuma vaga com o ID " + id + " foi encontrada.");
                 }
             }
 
