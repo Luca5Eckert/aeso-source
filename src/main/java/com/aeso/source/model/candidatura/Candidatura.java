@@ -14,6 +14,13 @@ public class Candidatura {
 
     private EstadoCandidatura estadoCandidatura;
 
+    public Candidatura(Curriculo curriculo, Vaga vaga, EstadoCandidatura estadoCandidatura) {
+        this.id = -1;
+        this.curriculo = curriculo;
+        this.vaga = vaga;
+        this.estadoCandidatura = estadoCandidatura;
+    }
+
     public Candidatura(long id, Curriculo curriculo, Vaga vaga, EstadoCandidatura estadoCandidatura) {
         this.id = id;
         this.curriculo = curriculo;
