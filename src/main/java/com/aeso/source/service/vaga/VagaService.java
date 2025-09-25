@@ -1,6 +1,7 @@
 package com.aeso.source.service.vaga;
 
 import com.aeso.source.model.empresa.Empresa;
+import com.aeso.source.model.empresa.exception.EmpresaException;
 import com.aeso.source.model.vaga.Vaga;
 import com.aeso.source.model.vaga.exception.VagaException;
 import com.aeso.source.repository.EmpresaRepository;
@@ -19,7 +20,7 @@ public class VagaService {
     }
 
     public void adicionarVaga(Vaga vaga, long empresaId) {
-        Empresa empresa = empresaRepository.buscarPorId(empresaId);
+        Empresa empresa = empresaRepository.buscarPorid(empresaId).orElseThrow(() -> new EmpresaException("Empresa não encontrado com o id: " + empresaId));
         vaga.setEmpresa(empresa);
 
         vagaRepository.adicionar(vaga);

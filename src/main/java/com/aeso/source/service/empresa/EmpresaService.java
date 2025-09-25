@@ -21,7 +21,7 @@ public class EmpresaService {
 
         if (empresa == null) throw new EmpresaException("Empresa não pode ser Nula");
 
-        if (empresaRepository.buscarPorNome(empresa.getNome()).isPresent()){
+        if (empresaRepository.buscarPorNome(empresa.getNome().value()).isPresent()){
             throw new NomeException("Já existe uma empresa com este nome");
         }
         empresaRepository.adicionar(empresa);
