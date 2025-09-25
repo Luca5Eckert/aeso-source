@@ -82,4 +82,26 @@ public class TagDao {
         }
         return tags;
     }
+
+
+    public List<Tag> buscarTagsPorVagaId(long vagaId) {
+        List<Tag> requisitos = new ArrayList<>();
+        // Junta as tabelas requisitos e tag para obter o valor de cada tag
+        String sql = "SELECT t.valor FROM tag t INNER JOIN requisitos r ON t.valor = r.tag_valor WHERE r.vaga_id = ?";
+
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setLong(1, vagaId);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    requisitos.add(new Tag(rs.getString("valor")));
+                }
+            }
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao buscar requisitos da vaga: " + e.getMessage());
+        }
+        return requisitos;
+    }
 }
