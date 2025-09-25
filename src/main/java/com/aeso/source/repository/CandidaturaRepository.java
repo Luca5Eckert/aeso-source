@@ -1,4 +1,4 @@
-package com.aeso.source.service.candidatura.port;
+package com.aeso.source.repository;
 
 import com.aeso.source.model.candidatura.Candidatura;
 

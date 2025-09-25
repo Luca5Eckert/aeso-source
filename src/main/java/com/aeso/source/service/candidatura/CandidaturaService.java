@@ -11,9 +11,9 @@ import com.aeso.source.model.empresa.Empresa;
 import com.aeso.source.model.vaga.Vaga;
 import com.aeso.source.model.vaga.exception.VagaException;
 import com.aeso.source.repository.EmpresaRepository;
-import com.aeso.source.service.candidatura.port.CandidaturaRepository;
-import com.aeso.source.service.curriculo.port.CurriculoRepository;
-import com.aeso.source.service.vaga.port.VagaRepository;
+import com.aeso.source.repository.CandidaturaRepository;
+import com.aeso.source.repository.CurriculoRepository;
+import com.aeso.source.repository.VagaRepository;
 
 import java.util.List;
 

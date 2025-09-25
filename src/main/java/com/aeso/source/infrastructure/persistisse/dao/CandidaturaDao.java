@@ -9,7 +9,7 @@ import com.aeso.source.model.curriculo.enumerator.Escolaridade;
 import com.aeso.source.model.vaga.Vaga;
 import com.aeso.source.model.vaga.enumerator.ModeloDeTrabalho;
 import com.aeso.source.model.vaga.enumerator.TipoVaga;
-import com.aeso.source.service.candidatura.port.CandidaturaRepository;
+import com.aeso.source.repository.CandidaturaRepository;
 
 import java.sql.*;
 import java.time.LocalDate;

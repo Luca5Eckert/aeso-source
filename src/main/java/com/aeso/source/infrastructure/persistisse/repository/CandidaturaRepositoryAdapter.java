@@ -2,7 +2,7 @@ package com.aeso.source.infrastructure.persistisse.repository;
 
 import com.aeso.source.infrastructure.persistisse.dao.CandidaturaDao;
 import com.aeso.source.model.candidatura.Candidatura;
-import com.aeso.source.service.candidatura.port.CandidaturaRepository;
+import com.aeso.source.repository.CandidaturaRepository;
 
 import java.util.List;
 import java.util.Optional;
