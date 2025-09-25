@@ -191,7 +191,7 @@ public class VagaDao {
         vaga.setId(vagaId);
 
         vaga.setDescricao(rs.getString("descricao"));
-
+        vaga.setTitulo(rs.getString("titulo"));
         // Correção de data_publicacao para timestamp
         vaga.setDataPublicacao(rs.getTimestamp("data_publicacao").toLocalDateTime());
         vaga.setAbertaAte(rs.getDate("aberta_ate"));
