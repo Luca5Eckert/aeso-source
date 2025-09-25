@@ -31,9 +31,9 @@ public class CurriculoController {
         return curriculoMapper.toResponse((Curriculo) curriculo);
     }
 
-    public CurriculoResponse buscarCurriculoPorEmail(String email){
-        var curriculo = curriculoService.buscarCurriculoPorEmail(email);
-        return curriculoMapper.toResponse(curriculo);
+    public List<CurriculoResponse> buscarCurriculoPorEmail(String email){
+        var curriculos = curriculoService.buscarCurriculoPorEmail(email);
+        return curriculos.stream().map(curriculoMapper::toResponse).toList();
     }
 
     public void deletarPorId(long id){

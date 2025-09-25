@@ -35,8 +35,8 @@ public class CurriculoService {
         curriculoRepository.atualizar(curriculo);
     }
 
-    public Curriculo buscarCurriculoPorEmail(String email) {
-        return curriculoRepository.buscarPorEmail(email).orElseThrow(() ->  new CurriculoException("Curriculo não existe com o email: " + email));
+    public List<Curriculo> buscarCurriculoPorEmail(String email) {
+        return curriculoRepository.buscarPorEmail(email);
     }
 
     public List<Curriculo> pegarCurriculoIdUsuario(long usuario_id){
