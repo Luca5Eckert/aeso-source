@@ -6,12 +6,18 @@ import com.aeso.source.model.candidatura.Candidatura;
 import com.aeso.source.model.candidatura.enumerator.EstadoCandidatura;
 import com.aeso.source.model.curriculo.Curriculo;
 import com.aeso.source.model.curriculo.enumerator.Escolaridade;
+import com.aeso.source.model.usuario.Usuario; // Import necessário
+import com.aeso.source.model.usuario.enumerator.TipoUsuario; // Import assumido
+import com.aeso.source.model.usuario.valueobject.Cpf; // Import assumido
+import com.aeso.source.model.usuario.valueobject.Email; // Import assumido
+import com.aeso.source.model.usuario.valueobject.Nome; // Import assumido
 import com.aeso.source.model.vaga.Vaga;
 import com.aeso.source.model.vaga.enumerator.ModeloDeTrabalho;
 import com.aeso.source.model.vaga.enumerator.TipoVaga;
 import com.aeso.source.repository.CandidaturaRepository;
 
 import java.sql.*;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -28,17 +34,20 @@ public class CandidaturaDao implements CandidaturaRepository {
     private static final String DELETE_SQL =
             "DELETE FROM candidatura WHERE id = ?";
 
+    // SQL MODIFICADO: Adicionando JOIN com a tabela 'usuario' e selecionando todos os seus campos com aliases 'u_'.
     private static final String BASE_SELECT =
             "SELECT " +
                     "c.id AS cand_id, c.estado AS cand_estado, " +
                     "v.id AS vaga_id_fk, v.descricao AS vaga_descricao, v.modelo_de_trabalho, v.tipo_vaga, v.data_publicacao, v.aberta_ate, v.empresa_id, v.adiciona_por, v.atualizado_por, " +
-                    "cur.id AS curr_id_fk, cur.formacao, cur.escolaridade, cur.descricao AS curr_descricao, cur.usuario_id " +
+                    "cur.id AS curr_id_fk, cur.formacao, cur.escolaridade, cur.descricao AS curr_descricao, " +
+                    "u.id AS u_id, u.nome AS u_nome, u.email AS u_email, u.senha AS u_senha, u.tipo AS u_tipo, u.data_nascimento AS u_data_nascimento, u.cpf AS u_cpf, u.criado_em AS u_criado_em, u.atualizado_em AS u_atualizado_em " +
                     "FROM candidatura c " +
                     "JOIN vaga v ON c.vaga_id = v.id " +
-                    "JOIN curriculo cur ON c.curriculo_id = cur.id ";
+                    "JOIN curriculo cur ON c.curriculo_id = cur.id " +
+                    "JOIN usuario u ON cur.usuario_id = u.id "; // NOVO JOIN AQUI
 
     private static final String SELECT_BY_ID = BASE_SELECT + "WHERE c.id = ?";
-    private static final String SELECT_BY_USUARIO = BASE_SELECT + "WHERE cur.usuario_id = ?";
+    private static final String SELECT_BY_USUARIO = BASE_SELECT + "WHERE u.id = ?"; // Mudança aqui
 
     @Override
     public void adicionar(Candidatura candidatura) {
@@ -52,7 +61,7 @@ public class CandidaturaDao implements CandidaturaRepository {
             stmt.executeUpdate();
 
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao adicionar candidatura");
+            throw new ConexaoException("Erro ao adicionar candidatura: " + e.getMessage());
         }
     }
 
@@ -68,7 +77,7 @@ public class CandidaturaDao implements CandidaturaRepository {
                 }
             }
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao buscar candidatura por ID");
+            throw new ConexaoException("Erro ao buscar candidatura por ID: " + e.getMessage());
         }
         return Optional.empty();
     }
@@ -87,7 +96,7 @@ public class CandidaturaDao implements CandidaturaRepository {
                 }
             }
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao buscar candidaturas por ID de usuário");
+            throw new ConexaoException("Erro ao buscar candidaturas por ID de usuário: " + e.getMessage());
         }
 
         return candidaturas;
@@ -101,7 +110,7 @@ public class CandidaturaDao implements CandidaturaRepository {
             stmt.setLong(1, id);
             stmt.executeUpdate();
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao remover candidatura por ID");
+            throw new ConexaoException("Erro ao remover candidatura por ID: " + e.getMessage());
         }
     }
 
@@ -121,9 +130,11 @@ public class CandidaturaDao implements CandidaturaRepository {
 
             stmt.executeUpdate();
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao salvar (atualizar) candidatura");
+            throw new ConexaoException("Erro ao salvar (atualizar) candidatura: " + e.getMessage());
         }
     }
+
+    // --- MÉTODOS DE MAPEAMENTO ---
 
     private Candidatura mapearCandidaturaCompleta(ResultSet rs) throws SQLException {
         Vaga vaga = mapearVaga(rs);
@@ -170,14 +181,37 @@ public class CandidaturaDao implements CandidaturaRepository {
         String formacao = rs.getString("formacao");
         Escolaridade escolaridade = Escolaridade.valueOf(rs.getString("escolaridade"));
         String descricao = rs.getString("curr_descricao");
-        long usuarioId = rs.getLong("usuario_id");
+
+        Usuario usuario = mapearUsuario(rs);
 
         return new Curriculo(
-                id,
+                        id,
+                usuario,
                 formacao,
                 escolaridade,
-                descricao,
-                usuarioId
-        );
+                descricao
+                );
+    }
+
+    /**
+     * Mapeia o objeto Usuario a partir dos aliases 'u_' do ResultSet.
+     */
+    private Usuario mapearUsuario(ResultSet rs) throws SQLException {
+        long id = rs.getLong("u_id");
+        Nome nome = new Nome(rs.getString("u_nome"));
+        Email email = new Email(rs.getString("u_email"));
+        String senha = rs.getString("u_senha");
+        TipoUsuario tipo = TipoUsuario.valueOf(rs.getString("u_tipo"));
+        LocalDate dataNascimento = rs.getDate("u_data_nascimento").toLocalDate();
+        Cpf cpf = new Cpf(rs.getString("u_cpf"));
+
+        // Colunas de timestamp podem ser nulas
+        Timestamp criadoEmTs = rs.getTimestamp("u_criado_em");
+        Instant criadoEm = criadoEmTs != null ? criadoEmTs.toInstant() : null;
+
+        Timestamp atualizadoEmTs = rs.getTimestamp("u_atualizado_em");
+        Instant atualizadoEm = atualizadoEmTs != null ? atualizadoEmTs.toInstant() : null;
+
+        return new Usuario(id, nome, email, cpf, senha, tipo, dataNascimento, criadoEm, atualizadoEm);
     }
 }
