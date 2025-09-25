@@ -127,10 +127,6 @@ public class CurriculoDao {
         }
     }
 
-    public void criar(Curriculo curriculo) {
-        adicionar(curriculo);
-    }
-
     public List<Curriculo> buscarPorEmail(String email) {
         List<Curriculo> curriculos = new ArrayList<>();
         String sql = """
