@@ -10,7 +10,7 @@ public interface VagaRepository{
     void adicionar(Vaga vaga);
     void deletar(long id);
     Optional<Vaga> buscarPorId(long id);
-    List<Vaga>pegarVagas();
+    List<Vaga> listarVagas();
     void atualizar(Vaga vaga);
 
 }

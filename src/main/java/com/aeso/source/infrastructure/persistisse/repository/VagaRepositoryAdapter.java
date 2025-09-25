@@ -31,7 +31,7 @@ public class VagaRepositoryAdapter implements VagaRepository {
     }
 
     @Override
-    public List<Vaga> pegarVagas() {
+    public List<Vaga> listarVagas() {
         return List.of();
     }
 

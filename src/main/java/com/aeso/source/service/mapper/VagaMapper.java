@@ -1,6 +1,7 @@
 package com.aeso.source.service.mapper;
 
 import com.aeso.source.dto.vaga.VagaAdicionarRequest;
+import com.aeso.source.dto.vaga.VagaResponse;
 import com.aeso.source.model.empresa.Empresa;
 import com.aeso.source.model.vaga.Vaga;
 
@@ -24,5 +25,9 @@ public class VagaMapper {
         vaga.setRequisitos(vagaAdicionarRequest.requisitos());
 
         return vaga;
+    }
+
+    public VagaResponse toResponse(Vaga vaga){
+        return new VagaResponse(vaga.getId(), vaga.getTitulo(), vaga.getDescricao(), vaga.getDataPublicacao(), vaga.getAbertaAte(), vaga.getEmpresa(), vaga.getModeloDeTrabalho(), vaga.getTipoVaga(), vaga.getRequisitos(), vaga.getAdicionadoPor(), vaga.getAtualizadoEm());
     }
 }
