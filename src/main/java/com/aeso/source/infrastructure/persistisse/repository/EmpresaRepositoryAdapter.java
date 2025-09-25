@@ -50,4 +50,11 @@ public class EmpresaRepositoryAdapter implements EmpresaRepository {
 
     @Override
     public List<Empresa> buscarEmpresasIdUsuario(long id) { return empresaDao.pegarEmpresaIdUsuario(id); }
+
+
+    @Override
+    public boolean existeUsuarioEmEmpresa(long idUsuario, long id){
+        return empresaDao.existeUsuarioEmEmpresa(idUsuario, id);
+    }
+
 }
