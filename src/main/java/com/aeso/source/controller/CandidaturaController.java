@@ -1,8 +1,11 @@
 package com.aeso.source.controller;
 
 import com.aeso.source.dto.candidatura.CandidaturaAdicionarRequest;
+import com.aeso.source.dto.candidatura.CandidaturaResponse;
 import com.aeso.source.service.candidatura.mapper.CandidaturaMapper;
 import com.aeso.source.service.candidatura.CandidaturaService;
+
+import java.util.List;
 
 public class CandidaturaController {
 
@@ -17,6 +20,11 @@ public class CandidaturaController {
 
     public void adicionar(CandidaturaAdicionarRequest candidaturaAdicionarRequest){
         candidaturaService.adicionar(candidaturaAdicionarRequest);
+    }
+
+    public List<CandidaturaResponse> buscarCandidaturasPorUsuario(long idUsuario){
+        var candidaturas = candidaturaService.buscarCandidaturasPorUsuario(idUsuario);
+        return candidaturas.stream().map(candidaturaMapper::toResponse).toList();
     }
 
 

@@ -12,9 +12,12 @@ import com.aeso.source.service.candidatura.port.CandidaturaRepository;
 import com.aeso.source.service.curriculo.port.CurriculoRepository;
 import com.aeso.source.service.vaga.port.VagaRepository;
 
+import java.util.List;
+
 public class CandidaturaService {
 
     private final CandidaturaRepository candidaturaRepository;
+
     private final VagaRepository vagaRepository;
     private final CurriculoRepository curriculoRepository;
 
@@ -33,5 +36,9 @@ public class CandidaturaService {
         Candidatura candidatura = new Candidatura(curriculo, vaga, EstadoCandidatura.EM_ENVIO);
 
         candidaturaRepository.adicionar(candidatura);
+    }
+
+    public List<Candidatura> buscarCandidaturasPorUsuario(long idUsuario) {
+        return candidaturaRepository.buscarCandidaturasPorIdUsuario(idUsuario);
     }
 }
