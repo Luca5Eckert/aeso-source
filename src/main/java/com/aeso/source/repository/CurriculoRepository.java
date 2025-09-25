@@ -1,4 +1,4 @@
-package com.aeso.source.repository.curriculo;
+package com.aeso.source.repository;
 
 import com.aeso.source.model.curriculo.Curriculo;
 import java.util.List;
@@ -18,7 +18,7 @@ public interface CurriculoRepository {
 
     void criar(Curriculo curriculo);
 
-    Optional<Curriculo> buscarPorEmail(String email);
+    List<Curriculo> buscarPorEmail(String email);
 
     List<Curriculo> buscarCurriculoIdUsuario( long usuario_id);
 

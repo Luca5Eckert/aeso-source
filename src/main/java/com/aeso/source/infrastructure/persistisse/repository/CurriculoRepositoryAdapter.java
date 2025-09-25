@@ -1,49 +1,57 @@
 package com.aeso.source.infrastructure.persistisse.repository;
 
+import com.aeso.source.infrastructure.persistisse.dao.CurriculoDao;
 import com.aeso.source.model.curriculo.Curriculo;
-import com.aeso.source.repository.curriculo.CurriculoRepository;
+import com.aeso.source.repository.CurriculoRepository;
 
 import java.util.List;
 import java.util.Optional;
 
 public class CurriculoRepositoryAdapter implements CurriculoRepository {
+
+    private final CurriculoDao curriculoDao;
+
+    public CurriculoRepositoryAdapter(CurriculoDao curriculoDao) {
+        this.curriculoDao = curriculoDao;
+    }
+
     @Override
     public void adicionar(Curriculo curriculo) {
-
+        curriculoDao.adicionar(curriculo);
     }
 
     @Override
     public Optional<Curriculo> buscarPorId(long id) {
-        return Optional.empty();
+        return curriculoDao.buscarPorId(id);
     }
 
     @Override
     public List<Curriculo> buscarTodos() {
-        return List.of();
+        return curriculoDao.buscarTodos();
     }
 
     @Override
     public void atualizar(Curriculo curriculo) {
-
+        curriculoDao.atualizar(curriculo);
     }
 
     @Override
     public void deletar(long id) {
-
+        curriculoDao.deletar(id);
     }
 
     @Override
     public void criar(Curriculo curriculo) {
-
+        curriculoDao.criar(curriculo);
     }
 
     @Override
-    public Optional<Curriculo> buscarPorEmail(String email) {
-        return Optional.empty();
+    public List<Curriculo> buscarPorEmail(String email) {
+        return curriculoDao.buscarPorEmail(email);
     }
 
     @Override
-    public List<Curriculo> buscarCurriculoIdUsuario(long usuario_id) {
-        return List.of();
+    public List<Curriculo> buscarCurriculoIdUsuario(long usuarioId) {
+        return curriculoDao.buscarCurriculoIdUsuario(usuarioId);
     }
 }

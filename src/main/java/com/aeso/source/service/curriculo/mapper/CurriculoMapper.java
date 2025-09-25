@@ -28,7 +28,7 @@ public class CurriculoMapper {
     }
 
     public CurriculoResponse toResponse(Curriculo curriculo){
-        return new CurriculoResponse(curriculo.getFormacao(), curriculo.getDescricao(), curriculo.getEscolaridade());
+        return new CurriculoResponse(curriculo.getId(), curriculo.getFormacao(), curriculo.getDescricao(), curriculo.getEscolaridade(), curriculo.getUsuario().getId());
     }
 
 

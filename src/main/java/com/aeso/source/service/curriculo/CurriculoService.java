@@ -1,7 +1,7 @@
 package com.aeso.source.service.curriculo;
 
 import com.aeso.source.model.curriculo.exception.CurriculoException;
-import com.aeso.source.repository.curriculo.CurriculoRepository;
+import com.aeso.source.repository.CurriculoRepository;
 import com.aeso.source.model.curriculo.Curriculo;
 
 import java.util.List;
