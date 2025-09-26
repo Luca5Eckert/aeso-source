@@ -4,7 +4,7 @@ import java.util.List;
 
 public enum TipoVaga {
     EFETIVO,
-    ESTAGIARIO;
+    ESTAGIO;
 
     public static List<TipoVaga> pegarLista() {
         return List.of(TipoVaga.values());
