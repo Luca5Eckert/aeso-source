@@ -12,7 +12,7 @@ public class ConsoleUtil {
             return;
         }
 
-        int contador = 0;
+        int contador = 1;
 
         for(Object item : lista){
             System.out.println(" " + contador + " - " + item.toString());
