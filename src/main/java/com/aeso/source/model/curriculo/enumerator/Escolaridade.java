@@ -26,6 +26,7 @@ public enum Escolaridade {
         return descricao;
     }
 
+    // public Escolaridade pegarEscolidadasAEDasd(int opcao){opcao--;}
 
     @Override
     public String toString() {
