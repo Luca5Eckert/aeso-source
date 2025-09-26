@@ -185,6 +185,8 @@ public class VagaDao {
     }
 
 
+
+
     private Vaga mapearVaga(ResultSet rs) throws SQLException {
         Vaga vaga = new Vaga();
         long vagaId = rs.getLong("id");

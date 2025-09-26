@@ -16,6 +16,5 @@ public class MenuPrincipalRecrutador extends Menu {
     @Override
     public void executarMenu() {
         System.out.println("Bem vindo Recrutador");
-
     }
 }

@@ -45,4 +45,8 @@ public class VagaService {
     public List<Vaga> listarVaga(){
         return vagaRepository.listarVagas();
     }
+
+    public List<Vaga> listaVagaPorEmpresa() {
+        return vagaRepository.listarVagaPorEmpresa();
+    }
 }
