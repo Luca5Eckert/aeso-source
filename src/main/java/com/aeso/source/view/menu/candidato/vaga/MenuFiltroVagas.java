@@ -1,11 +1,12 @@
 package com.aeso.source.view.menu.candidato.vaga;
 
+import com.aeso.source.controller.TagController;
 import com.aeso.source.controller.VagaController;
 import com.aeso.source.dto.filtro.Filtro;
-import com.aeso.source.dto.vaga.VagaResponse;
 import com.aeso.source.infrastructure.util.ConsoleUtil;
-import com.aeso.source.infrastructure.util.beans.VagaBeansUtil;
-import com.aeso.source.service.filtro.enumerator.TipoFiltro;
+import com.aeso.source.view.filtro.FiltroContexto;
+import com.aeso.source.view.filtro.FiltroParaApagar;
+import com.aeso.source.view.filtro.TipoFiltro;
 import com.aeso.source.view.Leitor;
 import com.aeso.source.view.SessaoUsuario;
 import com.aeso.source.view.menu.Menu;
@@ -13,16 +14,20 @@ import org.apache.commons.lang3.math.NumberUtils;
 
 import java.util.List;
 
+import static com.aeso.source.infrastructure.util.ConsoleUtil.imprimirLista;
+
 public class MenuFiltroVagas extends Menu {
 
     private final VagaController vagaController;
+    private final TagController tagController;
     private final SessaoUsuario sessaoUsuario;
 
     private final Filtro filtro;
 
-    public MenuFiltroVagas(Leitor leitor, VagaController vagaController, SessaoUsuario sessaoUsuario, Filtro filtro) {
+    public MenuFiltroVagas(Leitor leitor, VagaController vagaController, TagController tagController, SessaoUsuario sessaoUsuario, Filtro filtro) {
         super(leitor);
         this.vagaController = vagaController;
+        this.tagController = tagController;
         this.sessaoUsuario = sessaoUsuario;
         this.filtro = filtro;
     }
@@ -32,28 +37,20 @@ public class MenuFiltroVagas extends Menu {
     public void executarMenu() {
         String entrada = chamarMenu();
 
-        if(verificarSeUsuarioVoltou(entrada)){
-            return;
+        if(verificarSeUsuarioEscolheuTipoFiltro(entrada)){
+            int num = Integer.parseInt(entrada);
+            var tipoFitro = TipoFiltro.pegarTipoVaga(num);
+
+            mostrarMenuFiltro(tipoFitro);
         }
 
-        if (verificarSeUsuarioEscolheuTipoFiltro(entrada)) {
-
+        switch(entrada) {
+            case "0" -> voltar();
+            case "L" -> filtro.limparFiltro();
+            case "V" -> visualizarFiltrosAntigos();
+            default -> setProximoMenu(this);
         }
 
-    }
-
-    private boolean verificarSeUsuarioEscolheuTipoFiltro(String entrada) {
-        if(NumberUtils.isCreatable(entrada)) return false;
-
-        int num = Integer.parseInt(entrada);
-
-        if(num <= 2 && num > 0){
-            var tipoFiltro = TipoFiltro.values()[num];
-
-            return true;
-        }
-
-        return false;
     }
 
     private String chamarMenu() {
@@ -62,23 +59,101 @@ public class MenuFiltroVagas extends Menu {
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" 0 - Voltar");
         System.out.println("--------------------------------------------------------------------------------");
-        System.out.println(" A - Adicionar Filtro                                L - Limpar Filtros");
+        System.out.println(" L - Limpar Filtros");
+        System.out.println(" V - Visualizar filtros ativos");
         System.out.println(" Selecione um tipo de filtro: ");
 
-        //fazer o enumerator listar
-        System.out.println(" 1 - Modelo de trabalho");
-        System.out.println(" 2 - Tipo vaga");
+        var tiposFitrosVagas = TipoFiltro.pegarListaVagas();
+        imprimirLista(tiposFitrosVagas);
 
         System.out.println("--------------------------------------------------------------------------------");
 
         return getLeitor().nextLine();
     }
 
-    private boolean verificarSeUsuarioVoltou(String entrada) {
-        if(entrada.equalsIgnoreCase("0")){
-            setProximoMenu(new MenuVagasCandidatos(getLeitor(), vagaController, sessaoUsuario, filtro));
-            return true;
+    private void mostrarMenuFiltro(TipoFiltro tipoFitro) {
+        FiltroContexto filtroContexto = new FiltroContexto(tagController);
+        var lista = tipoFitro.obterOpcoes(filtroContexto);
+
+        System.out.println("--------------------------------------------------------------------------------");
+        System.out.println("                                FILTROS");
+        System.out.println("--------------------------------------------------------------------------------");
+        System.out.println(" 0 - Voltar");
+        System.out.println("--------------------------------------------------------------------------------");
+        System.out.println(" Selecione um para adicionar: ");
+
+        imprimirLista(lista);
+
+        System.out.println("--------------------------------------------------------------------------------");
+
+        String entrada = getLeitor().nextLine();
+
+        if(entrada.equalsIgnoreCase("S")) return;
+
+        if(verificarSeUsuarioEscolheuFiltro(entrada, lista.size())){
+            var escolhido = lista.get(Integer.parseInt(entrada));
+
+            filtro.adicionarFiltro(tipoFitro.getBancoDados(), escolhido.toString());
         }
-        return false;
+
     }
+
+    private void visualizarFiltrosAntigos() {
+        System.out.println("--------------------------------------------------------------------------------");
+        System.out.println("                                FILTROS");
+        System.out.println("--------------------------------------------------------------------------------");
+        System.out.println(" 0 - Voltar");
+        System.out.println("--------------------------------------------------------------------------------");
+        System.out.println(" Selecione um para apagar: ");
+
+        var listaParaApagar = filtro.pegarListaPlana();
+
+        if (listaParaApagar == null) {
+            System.out.println(" Nenhum filtro aplicado.");
+            System.out.println("--------------------------------------------------------------------------------");
+            return;
+        }
+
+        ConsoleUtil.imprimirLista(listaParaApagar);
+
+        System.out.println("--------------------------------------------------------------------------------");
+
+        processarEscolhaDeExclusao(listaParaApagar);
+    }
+
+    private void processarEscolhaDeExclusao(List<FiltroParaApagar> listaParaApagar) {
+
+        String entrada = getLeitor().nextLine();
+
+        if(entrada.equalsIgnoreCase("0") || !verificarSeUsuarioEscolheuFiltro(entrada, listaParaApagar.size())){
+            System.out.println("| Saindo");
+            return;
+        }
+
+        var filtroEscolhido = listaParaApagar.get(Integer.parseInt(entrada));
+
+        filtro.removerFiltro(filtroEscolhido.chave(), filtroEscolhido.valor());
+
+        System.out.println("| Filtro removido");
+
+    }
+
+
+    private boolean verificarSeUsuarioEscolheuFiltro(String entrada, int tamanho) {
+        if(!NumberUtils.isCreatable(entrada)) return false;
+
+        int num = Integer.parseInt(entrada);
+
+        return num > 0 && num <= tamanho;
+    }
+
+    private boolean verificarSeUsuarioEscolheuTipoFiltro(String entrada) {
+        return NumberUtils.isCreatable(entrada);
+    }
+
+    private void voltar() {
+        setProximoMenu(new MenuVagasCandidatos(getLeitor(), vagaController, sessaoUsuario, filtro));
+    }
+
+
 }
