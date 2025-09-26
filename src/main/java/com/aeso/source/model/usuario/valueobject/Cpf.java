@@ -12,13 +12,18 @@ public record Cpf(String value) {
         if (value == null || value.isBlank()) {
             throw new CpfException("CPF não pode ser nulo ou em branco.");
         }
-        if (value.length() > 18) {
-            throw new CpfException("CPF inválido, tamanho excessivo.");
+
+        String unformattedValue = value.replaceAll("[^0-9]", "");
+
+        if (unformattedValue.length() != 11) {
+            throw new CpfException("O CPF deve conter exatamente 11 dígitos.");
         }
-        if (!isValid(value)) {
+
+        if (!isValid(unformattedValue)) {
             throw new CpfException("O número do CPF fornecido não é válido.");
         }
-        this.value = format(value);
+
+        this.value = format(unformattedValue);
     }
 
     public String getUnformattedValue() {
