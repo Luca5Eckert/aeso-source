@@ -1,12 +1,16 @@
 package com.aeso.source.view.menu.recrutador;
 
 import com.aeso.source.view.Leitor;
+import com.aeso.source.view.SessaoUsuario;
 import com.aeso.source.view.menu.Menu;
 
 public class MenuPrincipalRecrutador extends Menu {
 
-    public MenuPrincipalRecrutador(Leitor leitor) {
+    private final SessaoUsuario sessaoUsuario;
+
+    public MenuPrincipalRecrutador(Leitor leitor, SessaoUsuario sessaoUsuario) {
         super(leitor);
+        this.sessaoUsuario = sessaoUsuario;
     }
 
     @Override
