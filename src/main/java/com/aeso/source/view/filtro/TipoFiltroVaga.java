@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Arrays;
 
 public enum TipoFiltroVaga {
-    MODELO_DE_TRABALHO("modelo_de_trabalho") {
+    MODELO_DE_TRABALHO("modelo_trabalho") {
         @Override
         public List<?> obterOpcoes(FiltroContexto contexto) {
             return ModeloDeTrabalho.pegarLista();
@@ -21,16 +21,10 @@ public enum TipoFiltroVaga {
             return TipoVaga.pegarLista();
         }
     },
-    TAGS("tag_valor") {
+    TAGS("tag") {
         @Override
         public List<?> obterOpcoes(FiltroContexto contexto) {
             return contexto.getTagController().buscarTags();
-        }
-    },
-    EMPRESAS("empresa_id") {
-        @Override
-        public List<?> obterOpcoes(FiltroContexto contexto) {
-            return contexto.getEmpresaController().pegarEmpresas();
         }
     };
 
