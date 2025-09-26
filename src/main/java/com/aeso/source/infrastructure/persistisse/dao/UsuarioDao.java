@@ -29,7 +29,7 @@ public class UsuarioDao {
             ps.setString(3, usuario.getSenha()); // Assumindo que a senha já está hasheada
             ps.setString(4, usuario.getTipo().name());
             ps.setDate(5, Date.valueOf(usuario.getDataNascimento()));
-            ps.setString(6, usuario.getCpf().getUnformattedValue()); // Salva o CPF sem formatação
+            ps.setString(6, usuario.getCpf().value()); // Salva o CPF com formatação
 
             ps.executeUpdate();
         } catch (SQLException e) {
@@ -110,7 +110,7 @@ public class UsuarioDao {
             ps.setString(3, usuario.getSenha());
             ps.setString(4, usuario.getTipo().name());
             ps.setDate(5, Date.valueOf(usuario.getDataNascimento()));
-            ps.setString(6, usuario.getCpf().getUnformattedValue());
+            ps.setString(6, usuario.getCpf().value());
             ps.setLong(7, usuario.getId());
 
             ps.executeUpdate();
