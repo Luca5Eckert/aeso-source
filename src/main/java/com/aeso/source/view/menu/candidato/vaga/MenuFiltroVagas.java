@@ -6,7 +6,7 @@ import com.aeso.source.dto.filtro.Filtro;
 import com.aeso.source.infrastructure.util.ConsoleUtil;
 import com.aeso.source.view.filtro.FiltroContexto;
 import com.aeso.source.view.filtro.FiltroParaApagar;
-import com.aeso.source.view.filtro.TipoFiltro;
+import com.aeso.source.view.filtro.TipoFiltroVaga;
 import com.aeso.source.view.Leitor;
 import com.aeso.source.view.SessaoUsuario;
 import com.aeso.source.view.menu.Menu;
@@ -39,7 +39,7 @@ public class MenuFiltroVagas extends Menu {
 
         if(verificarSeUsuarioEscolheuTipoFiltro(entrada)){
             int num = Integer.parseInt(entrada);
-            var tipoFitro = TipoFiltro.pegarTipoVaga(num);
+            var tipoFitro = TipoFiltroVaga.pegarTipoVaga(num);
 
             mostrarMenuFiltro(tipoFitro);
         }
@@ -63,7 +63,7 @@ public class MenuFiltroVagas extends Menu {
         System.out.println(" V - Visualizar filtros ativos");
         System.out.println(" Selecione um tipo de filtro: ");
 
-        var tiposFitrosVagas = TipoFiltro.pegarListaVagas();
+        var tiposFitrosVagas = TipoFiltroVaga.pegarListaVagas();
         imprimirLista(tiposFitrosVagas);
 
         System.out.println("--------------------------------------------------------------------------------");
@@ -71,7 +71,7 @@ public class MenuFiltroVagas extends Menu {
         return getLeitor().nextLine();
     }
 
-    private void mostrarMenuFiltro(TipoFiltro tipoFitro) {
+    private void mostrarMenuFiltro(TipoFiltroVaga tipoFitro) {
         FiltroContexto filtroContexto = new FiltroContexto(tagController);
         var lista = tipoFitro.obterOpcoes(filtroContexto);
 
