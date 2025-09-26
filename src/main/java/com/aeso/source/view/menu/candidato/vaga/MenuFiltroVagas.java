@@ -4,6 +4,10 @@ import com.aeso.source.controller.TagController;
 import com.aeso.source.controller.VagaController;
 import com.aeso.source.dto.filtro.Filtro;
 import com.aeso.source.infrastructure.util.ConsoleUtil;
+import com.aeso.source.infrastructure.util.beans.TagBeansUtil;
+import com.aeso.source.infrastructure.util.beans.VagaBeansUtil;
+import com.aeso.source.view.MenuManager;
+import com.aeso.source.view.MenuProvider;
 import com.aeso.source.view.filtro.FiltroContexto;
 import com.aeso.source.view.filtro.FiltroParaApagar;
 import com.aeso.source.view.filtro.TipoFiltroVaga;
@@ -12,6 +16,7 @@ import com.aeso.source.view.SessaoUsuario;
 import com.aeso.source.view.menu.Menu;
 import org.apache.commons.lang3.math.NumberUtils;
 
+import java.util.HashMap;
 import java.util.List;
 
 import static com.aeso.source.infrastructure.util.ConsoleUtil.imprimirLista;
@@ -38,13 +43,13 @@ public class MenuFiltroVagas extends Menu {
         String entrada = chamarMenu();
 
         if(verificarSeUsuarioEscolheuTipoFiltro(entrada)){
-            int num = Integer.parseInt(entrada);
+            int num = Integer.parseInt(entrada)-1;
             var tipoFitro = TipoFiltroVaga.pegarTipoVaga(num);
 
             mostrarMenuFiltro(tipoFitro);
         }
 
-        switch(entrada) {
+        switch(entrada.toUpperCase()) {
             case "0" -> voltar();
             case "L" -> filtro.limparFiltro();
             case "V" -> visualizarFiltrosAntigos();
@@ -91,7 +96,7 @@ public class MenuFiltroVagas extends Menu {
         if(entrada.equalsIgnoreCase("S")) return;
 
         if(verificarSeUsuarioEscolheuFiltro(entrada, lista.size())){
-            var escolhido = lista.get(Integer.parseInt(entrada));
+            var escolhido = lista.get(Integer.parseInt(entrada)-1);
 
             filtro.adicionarFiltro(tipoFitro.getBancoDados(), escolhido.toString());
         }
@@ -130,7 +135,7 @@ public class MenuFiltroVagas extends Menu {
             return;
         }
 
-        var filtroEscolhido = listaParaApagar.get(Integer.parseInt(entrada));
+        var filtroEscolhido = listaParaApagar.get(Integer.parseInt(entrada)-1);
 
         filtro.removerFiltro(filtroEscolhido.chave(), filtroEscolhido.valor());
 
@@ -156,4 +161,9 @@ public class MenuFiltroVagas extends Menu {
     }
 
 
+    public static void main(String[] args) {
+
+        MenuManager menuManager = new MenuManager(new MenuProvider(new MenuFiltroVagas(new Leitor(), VagaBeansUtil.pegarVagaController(), TagBeansUtil.pegarInstanciaDeTagController(), new SessaoUsuario(1), new Filtro(new HashMap<>()))));
+        menuManager.iniciarFluxo();
+    }
 }
