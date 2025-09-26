@@ -18,7 +18,7 @@ public class MenuGeral extends Menu {
         var menu = switch (entrada){
             case "1" -> new MenuLogin(getLeitor(), AutenticacaoBeansUtil.pegarAutenticacaoController());
             case "2" -> new MenuCadastro(getLeitor(), AutenticacaoBeansUtil.pegarAutenticacaoController());
-            case "3" -> null;
+            case "0" -> null;
             default -> this;
         };
 
