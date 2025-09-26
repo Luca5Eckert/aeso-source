@@ -7,7 +7,10 @@ import java.util.*;
 public record Filtro(HashMap<String, Set<String>> filtros) {
 
     public void adicionarFiltro(String chave, String valor){
-        var filtroLista = filtros.getOrDefault(chave, new HashSet<>());
+        if(!filtros.containsKey(chave)) {
+            filtros.put(chave, new HashSet<>());
+        }
+        var filtroLista = filtros.get(chave);
 
         if(filtroLista.contains(valor)) throw new RuntimeException("| Filtro já adicionado");
 
@@ -32,7 +35,7 @@ public record Filtro(HashMap<String, Set<String>> filtros) {
         }
 
         List<FiltroParaApagar> listaParaApagar = new ArrayList<>();
-        for (Map.Entry<String, Set<String>> entry : filtro.pegarIteracao()) {
+        for (Map.Entry<String, Set<String>> entry : pegarIteracao()) {
             String chave = entry.getKey();
             for (String valor : entry.getValue()) {
                 listaParaApagar.add(new FiltroParaApagar(chave, valor));
