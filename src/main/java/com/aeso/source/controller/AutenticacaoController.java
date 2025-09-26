@@ -1,6 +1,6 @@
 package com.aeso.source.controller;
 
-import com.aeso.source.dto.autenticacao.UsuarioAutenticarRequest;
+import com.aeso.source.dto.autenticacao.UsuarioLoginRequest;
 import com.aeso.source.dto.autenticacao.UsuarioCadastrarRequest;
 import com.aeso.source.infrastructure.autenticacao.UsuarioDetalhes;
 import com.aeso.source.service.autenticacao.AutenticacaoService;
@@ -16,7 +16,7 @@ public class AutenticacaoController {
         this.autenticacaoMapper = autenticacaoMapper;
     }
 
-    public UsuarioDetalhes login(UsuarioAutenticarRequest usuarioAutenticarRequest){
+    public UsuarioDetalhes login(UsuarioLoginRequest usuarioAutenticarRequest){
         return autenticacaoService.login(usuarioAutenticarRequest.email(), usuarioAutenticarRequest.senha());
     }
 

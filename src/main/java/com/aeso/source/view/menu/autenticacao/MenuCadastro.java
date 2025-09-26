@@ -1,4 +1,4 @@
-package com.aeso.source.view.menu.autenticao;
+package com.aeso.source.view.menu.autenticacao;
 
 import com.aeso.source.controller.AutenticacaoController;
 import com.aeso.source.dto.autenticacao.UsuarioCadastrarRequest;
@@ -14,10 +14,9 @@ import java.time.format.DateTimeParseException;
 public class MenuCadastro extends Menu {
 
     private final AutenticacaoController autenticacaoController;
-    // O FORMATADOR_DATA deve ser "dd/MM/yyyy" para corresponder ao que você está usando no código,
-    // mas a mensagem de erro e o prompt devem ser alinhados.
+
     private static final DateTimeFormatter FORMATADOR_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-    private static final String FORMATO_DISPLAY = "dd/MM/yyyy"; // Alinhando a exibição com o FORMATADOR
+    private static final String FORMATO_DISPLAY = "dd/MM/yyyy";
 
     public MenuCadastro(Leitor leitor, AutenticacaoController autenticacaoController) {
         super(leitor);
@@ -51,9 +50,7 @@ public class MenuCadastro extends Menu {
         System.out.print("\n Nome: ");
         String nome = getLeitor().nextLine();
 
-        if(nome.equals("0")){
-            return null;
-        }
+        if(nome.equals("0")) return null;
 
         System.out.print(" Email: ");
         String email = getLeitor().nextLine();
@@ -86,8 +83,4 @@ public class MenuCadastro extends Menu {
         }
     }
 
-    public static void main(String[] args) {
-        Menu menu = new MenuCadastro(new Leitor(), AutenticacaoBeansUtil.pegarAutenticacaoController());
-        menu.executarMenu();
-    }
 }
