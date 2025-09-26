@@ -3,6 +3,7 @@ package com.aeso.source.infrastructure.persistisse.dao;
 import com.aeso.source.exception.ConexaoException;
 import com.aeso.source.infrastructure.conexao.Conexao;
 import com.aeso.source.model.empresa.Empresa;
+import com.aeso.source.model.empresa.valueobject.Nome;
 import com.aeso.source.model.tag.Tag;
 import com.aeso.source.model.vaga.Vaga;
 import com.aeso.source.model.vaga.enumerator.ModeloDeTrabalho;
@@ -186,6 +187,37 @@ public class VagaDao {
     }
 
 
+    public List<Vaga> listarVagaPorEmpresa() {
+        String sql = """
+                SELECT vaga.titulo AS titulo_vaga
+                ,empresa.nome AS nome_empresa 
+                FROM vaga JOIN empresa ON vaga.empresa_id = empresa.id;
+                """;
+
+        List<Vaga> vagas = new ArrayList<>();
+
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                String tituloVaga = rs.getString("titulo_vaga");
+                String nomeEmpresa = rs.getString("nome_empresa");
+
+                Empresa empresa = new Empresa();
+                empresa.setNome(new Nome(nomeEmpresa));
+                Vaga vaga = new Vaga();
+                vaga.setTitulo(tituloVaga);
+                vaga.setEmpresa(empresa);
+                vagas.add(vaga);
+            }
+
+            return vagas;
+
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao listar vagas por empresa: " + e.getMessage());
+        }
+    }
 
 
     private Vaga mapearVaga(ResultSet rs) throws SQLException {
