@@ -11,6 +11,7 @@ public interface VagaRepository{
     void deletar(long id);
     Optional<Vaga> buscarPorId(long id);
     List<Vaga> listarVagas();
+    List<Vaga>listarVagaPorEmpresa();
     void atualizar(Vaga vaga);
 
 }
