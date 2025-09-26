@@ -6,9 +6,8 @@ import com.aeso.source.model.vaga.enumerator.TipoVaga;
 
 import java.util.List;
 import java.util.Arrays;
-import java.util.stream.Collectors;
 
-public enum TipoFiltro {
+public enum TipoFiltroVaga {
     MODELO_DE_TRABALHO("modelo_trabalho") {
         @Override
         public List<?> obterOpcoes(FiltroContexto contexto) {
@@ -31,7 +30,7 @@ public enum TipoFiltro {
 
     private final String bancoDados;
 
-    TipoFiltro(String bancoDados) {
+    TipoFiltroVaga(String bancoDados) {
         this.bancoDados = bancoDados;
     }
 
@@ -41,11 +40,11 @@ public enum TipoFiltro {
 
     public abstract List<?> obterOpcoes(FiltroContexto contexto);
 
-    public static TipoFiltro pegarTipoVaga(int num) {
+    public static TipoFiltroVaga pegarTipoVaga(int num) {
         return values()[num];
     }
 
-    public static List<TipoFiltro> pegarListaVagas() {
+    public static List<TipoFiltroVaga> pegarListaVagas() {
         return Arrays.asList(values());
     }
 }
