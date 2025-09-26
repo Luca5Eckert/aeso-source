@@ -1,18 +1,11 @@
 package com.aeso.source.dto.filtro;
 
-import com.aeso.source.view.filtro.FiltroParaApagar;
-
 import java.util.*;
 
-public record Filtro(HashMap<String, Set<String>> filtros) {
+public record Filtro(HashMap<String, List<String>> filtros) {
 
     public void adicionarFiltro(String chave, String valor){
-        verificarSeContemChave(chave);
-
-        var filtroLista = filtros.get(chave);
-
-        if(filtroLista.contains(valor)) throw new RuntimeException("| Filtro já adicionado");
-
+        var filtroLista = filtros.getOrDefault(chave, new ArrayList<>());
         filtroLista.add(valor);
     }
 
@@ -21,42 +14,15 @@ public record Filtro(HashMap<String, Set<String>> filtros) {
     }
 
     public List<String> pegarFiltrosDe(String chave){
-        verificarSeContemChave(chave);
-        return filtros.get(chave).stream().toList();
+        return filtros.get(chave);
     }
 
-    public Set<Map.Entry<String, Set<String>>> pegarIteracao(){
+    public Set<Map.Entry<String, List<String>>> pegarIteracao(){
         return filtros.entrySet();
     }
 
-    public List<FiltroParaApagar> pegarListaPlana(){
-        if(filtros.isEmpty()){
-            return null;
-        }
-
-        List<FiltroParaApagar> listaParaApagar = new ArrayList<>();
-        for (Map.Entry<String, Set<String>> entry : pegarIteracao()) {
-            String chave = entry.getKey();
-            for (String valor : entry.getValue()) {
-                listaParaApagar.add(new FiltroParaApagar(chave, valor));
-            }
-        }
-
-        return listaParaApagar;
-    }
 
     public Set<String> pegarTiposDeFiltro() {
         return filtros.keySet();
-    }
-
-    public void removerFiltro(String chave, String valor) {
-        filtros.get(chave).remove(valor);
-    }
-
-
-    private void verificarSeContemChave(String chave){
-        if(!filtros.containsKey(chave)) {
-            filtros.put(chave, new HashSet<>());
-        }
     }
 }
