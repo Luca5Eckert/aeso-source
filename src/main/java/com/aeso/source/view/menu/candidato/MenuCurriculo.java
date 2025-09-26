@@ -2,7 +2,9 @@ package com.aeso.source.view.menu.candidato;
 
 import com.aeso.source.controller.CurriculoController;
 import com.aeso.source.controller.UsuarioController;
+import com.aeso.source.dto.curriculo.CurriculoAdicionarRequest;
 import com.aeso.source.dto.curriculo.CurriculoResponse;
+import com.aeso.source.model.curriculo.enumerator.Escolaridade;
 import com.aeso.source.view.Leitor;
 import com.aeso.source.view.menu.Menu;
 import com.aeso.source.view.SessaoUsuario;
@@ -28,13 +30,13 @@ public class MenuCurriculo extends Menu {
        menuCurriculo(curriculos);
     }
 
-    private int verificarEntrada(String entrada){
+    private Integer verificarEntrada(String entrada){
         int numero = 0;
         try {
             numero = Integer.parseInt(entrada);
             return numero;
         } catch (NumberFormatException erro ){
-           return 0;
+           return null;
         }
     }
 
@@ -52,8 +54,18 @@ public class MenuCurriculo extends Menu {
 
     }
 
-    private void adicionarCurriculo(){}
+    private void adicionarCurriculo (){
+        System.out.println("--------------------------------------------------------------------------------");
+        System.out.println("                              ADICIONAR CURRICULO");
+        System.out.println("--------------------------------------------------------------------------------");
 
 
+    }
 
+    private void selecionarEscolaridade(){
+        System.out.println("Selecione seu nivel de scolaridade: ");
+
+        String entrada = getLeitor().nextLine();
+
+    }
 }
