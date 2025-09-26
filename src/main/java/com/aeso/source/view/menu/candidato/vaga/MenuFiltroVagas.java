@@ -65,6 +65,7 @@ public class MenuFiltroVagas extends Menu {
         System.out.println(" A - Adicionar Filtro                                L - Limpar Filtros");
         System.out.println(" Selecione um tipo de filtro: ");
 
+        //fazer o enumerator listar
         System.out.println(" 1 - Modelo de trabalho");
         System.out.println(" 2 - Tipo vaga");
 
