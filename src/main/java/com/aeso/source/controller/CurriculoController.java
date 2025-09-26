@@ -20,7 +20,6 @@ public class CurriculoController {
         this.curriculoMapper = curriculomapper;
     }
 
-
     public void adicionarCurriculo(CurriculoAdicionarRequest curriculoAdicionarRequest){
         var curriculo = curriculoMapper.toEntity(curriculoAdicionarRequest);
         curriculoService.adicionarCurriculo(curriculo);

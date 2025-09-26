@@ -25,8 +25,7 @@ public class MenuCurriculo extends Menu {
     public void executarMenu() {
        var curriculos = curriculoController.pegarCurriculoIdUsuario(sessaoUsuario.getIdSessao());
 
-       menuPrincipal(curriculos);
-
+       menuCurriculo(curriculos);
     }
 
     private int verificarEntrada(String entrada){
@@ -39,18 +38,22 @@ public class MenuCurriculo extends Menu {
         }
     }
 
-    private void menuPrincipal(List<CurriculoResponse> curriculos){
+    private void menuCurriculo(List<CurriculoResponse> curriculos){
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println("                               CURRICULO");
         System.out.println("--------------------------------------------------------------------------------");
+        curriculoController.pegarCurriculoIdUsuario(sessaoUsuario.getIdSessao());
         System.out.println("--------------------------------------------------------------------------------");
-        System.out.println(" 1 - Selecionar curriculo\n 2 - Adicionar curriculo\n 3 - Voltar");
+        System.out.println(" 1 - Adicionar curriculo\n 2 - Remover curriculo\n 3 - Adicionar curriculo\n 0 - Voltar");
         String entrada = getLeitor().nextLine();
 
         switch (entrada){
         }
 
     }
+
+    private void adicionarCurriculo(){}
+
 
 
 }

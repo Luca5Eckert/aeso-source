@@ -1,6 +1,8 @@
 package com.aeso.source.view.menu;
 
+import com.aeso.source.dto.curriculo.CurriculoAdicionarRequest;
 import com.aeso.source.infrastructure.util.beans.AutenticacaoBeansUtil;
+import com.aeso.source.model.curriculo.Curriculo;
 import com.aeso.source.view.Leitor;
 import com.aeso.source.view.menu.autenticacao.MenuCadastro;
 import com.aeso.source.view.menu.autenticacao.MenuLogin;
@@ -35,7 +37,6 @@ public class MenuGeral extends Menu {
         System.out.println("--------------------------------------------------------------------------------");
 
         return getLeitor().nextLine();
-
     }
 
 }
