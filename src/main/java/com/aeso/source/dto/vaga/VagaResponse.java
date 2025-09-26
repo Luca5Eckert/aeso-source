@@ -19,6 +19,12 @@ public record VagaResponse(long id,
                            TipoVaga tipoVaga,
                            List<Tag> requisitos,
                            long adicionadoPor,
-                           LocalDateTime atualizadoEm){}
+                           LocalDateTime atualizadoEm){
+
+    @Override
+    public String toString() {
+        return titulo + "    | " + tipoVaga;
+    }
+}
 
 
