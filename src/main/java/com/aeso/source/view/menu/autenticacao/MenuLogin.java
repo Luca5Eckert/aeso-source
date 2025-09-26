@@ -4,6 +4,7 @@ import com.aeso.source.controller.AutenticacaoController;
 import com.aeso.source.dto.autenticacao.UsuarioLoginRequest;
 import com.aeso.source.infrastructure.util.beans.AutenticacaoBeansUtil;
 import com.aeso.source.view.Leitor;
+import com.aeso.source.view.SessaoUsuario;
 import com.aeso.source.view.menu.Menu;
 import com.aeso.source.view.menu.MenuGeral;
 import com.aeso.source.view.menu.candidato.MenuPrincipalCandidato;
@@ -34,9 +35,11 @@ public class MenuLogin extends Menu {
 
         System.out.println("--------------------------------------------------------------------------------");
 
-        Menu menu = switch(usuarioLoginResponse.tipo()){
-            case CANDIDATO -> new MenuPrincipalCandidato(getLeitor());
-            case RECRUTADOR -> new MenuPrincipalRecrutador(getLeitor());
+        SessaoUsuario sessaoUsuario = new SessaoUsuario(usuarioLoginResponse.usuarioId());
+
+        Menu menu = switch(usuarioLoginResponse.tipoUsuario()){
+            case CANDIDATO -> new MenuPrincipalCandidato(getLeitor(), sessaoUsuario);
+            case RECRUTADOR -> new MenuPrincipalRecrutador(getLeitor(), sessaoUsuario);
         };
 
         setProximoMenu(menu);

@@ -1,6 +1,8 @@
 package com.aeso.source.service.autenticacao.mapper;
 
 import com.aeso.source.dto.autenticacao.UsuarioCadastrarRequest;
+import com.aeso.source.dto.autenticacao.UsuarioLoginResponse;
+import com.aeso.source.infrastructure.autenticacao.UsuarioDetalhes;
 import com.aeso.source.model.usuario.Usuario;
 import com.aeso.source.model.usuario.enumerator.TipoUsuario;
 import com.aeso.source.model.usuario.valueobject.Cpf;
@@ -23,6 +25,10 @@ public class AutenticacaoMapper {
         usuario.setDataNascimento(usuarioCadastrarRequest.dataNascimento());
 
         return usuario;
+
     }
 
+    public UsuarioLoginResponse toResponse(UsuarioDetalhes usuarioDetalhes) {
+        return new UsuarioLoginResponse(usuarioDetalhes.idUsuario(), usuarioDetalhes.tipo());
+    }
 }
