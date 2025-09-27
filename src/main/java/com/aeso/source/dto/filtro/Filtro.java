@@ -7,9 +7,8 @@ import java.util.*;
 public record Filtro(HashMap<String, Set<String>> filtros) {
 
     public void adicionarFiltro(String chave, String valor){
-        if(!filtros.containsKey(chave)) {
-            filtros.put(chave, new HashSet<>());
-        }
+        verificarSeContemChave(chave);
+
         var filtroLista = filtros.get(chave);
 
         if(filtroLista.contains(valor)) throw new RuntimeException("| Filtro já adicionado");
@@ -21,8 +20,9 @@ public record Filtro(HashMap<String, Set<String>> filtros) {
         filtros.clear();
     }
 
-    public Set<String> pegarFiltrosDe(String chave){
-        return filtros.get(chave);
+    public List<String> pegarFiltrosDe(String chave){
+        verificarSeContemChave(chave);
+        return filtros.get(chave).stream().toList();
     }
 
     public Set<Map.Entry<String, Set<String>>> pegarIteracao(){
@@ -51,5 +51,12 @@ public record Filtro(HashMap<String, Set<String>> filtros) {
 
     public void removerFiltro(String chave, String valor) {
         filtros.get(chave).remove(valor);
+    }
+
+
+    private void verificarSeContemChave(String chave){
+        if(!filtros.containsKey(chave)) {
+            filtros.put(chave, new HashSet<>());
+        }
     }
 }
