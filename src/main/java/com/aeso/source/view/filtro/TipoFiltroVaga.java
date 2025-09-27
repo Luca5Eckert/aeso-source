@@ -26,6 +26,12 @@ public enum TipoFiltroVaga {
         public List<?> obterOpcoes(FiltroContexto contexto) {
             return contexto.getTagController().buscarTags();
         }
+    },
+    EMPRESAS("empresa") {
+        @Override
+        public List<?> obterOpcoes(FiltroContexto contexto) {
+            return contexto.getEmpresaController().pegarEmpresas();
+        }
     };
 
     private final String bancoDados;

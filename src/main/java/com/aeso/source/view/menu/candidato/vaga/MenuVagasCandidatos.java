@@ -4,6 +4,7 @@ import com.aeso.source.controller.VagaController;
 import com.aeso.source.dto.filtro.Filtro;
 import com.aeso.source.dto.vaga.VagaResponse;
 import com.aeso.source.infrastructure.util.ConsoleUtil;
+import com.aeso.source.infrastructure.util.beans.EmpresaBeansUtil;
 import com.aeso.source.infrastructure.util.beans.TagBeansUtil;
 import com.aeso.source.infrastructure.util.beans.VagaBeansUtil;
 import com.aeso.source.view.Leitor;
@@ -79,7 +80,7 @@ public class MenuVagasCandidatos extends Menu {
 
     private boolean verificarSeUsuarioEscolheuFiltro(String entrada) {
         if(entrada.equalsIgnoreCase("F")){
-            setProximoMenu(new MenuFiltroVagas(getLeitor() , vagaController, TagBeansUtil.pegarInstanciaDeTagController(), sessaoUsuario, filtro));
+            setProximoMenu(new MenuFiltroVagas(getLeitor() , vagaController, TagBeansUtil.pegarInstanciaDeTagController(), EmpresaBeansUtil.pegarInstanciaEmpresaController(), sessaoUsuario, filtro));
             return true;
         }
         return false;
