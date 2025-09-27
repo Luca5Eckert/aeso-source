@@ -3,7 +3,10 @@ package com.aeso.source.controller;
 import com.aeso.source.dto.filtro.Filtro;
 import com.aeso.source.dto.candidatura.CandidaturaResponse;
 import com.aeso.source.dto.filtro.Filtro;
-import com.aeso.source.dto.vaga.*;
+import com.aeso.source.dto.vaga.VagaAdicionarRequest;
+import com.aeso.source.dto.vaga.VagaAtualizarRequest;
+import com.aeso.source.dto.vaga.VagaResponse;
+import com.aeso.source.dto.vaga.VizualizarVagasRelacionadasResponse;
 import com.aeso.source.service.vaga.VagaService;
 import com.aeso.source.service.vaga.mapper.VagaMapper;
 
@@ -58,8 +61,8 @@ public class VagaController {
                 .map(vagaMapper::toVizualizarVagasRelacionadasResponse)
                 .collect(Collectors.toList());
     }
-    public List<VagaListarResponse> pegarVagasComFiltro(Filtro filtro) {
+    public List<VagaResponse> pegarVagasComFiltro(Filtro filtro) {
         var vagas = vagaService.pegarVagasComFiltro(filtro);
-        return vagas.stream().map(vagaMapper::toListarResponse).toList();
+        return vagas.stream().map(vagaMapper::toResponse).toList();
     }
 }
