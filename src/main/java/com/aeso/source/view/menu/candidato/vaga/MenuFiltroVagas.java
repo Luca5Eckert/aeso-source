@@ -20,6 +20,8 @@ import org.apache.commons.lang3.math.NumberUtils;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 
 import static com.aeso.source.infrastructure.util.ConsoleUtil.imprimirLista;
 
@@ -47,19 +49,27 @@ public class MenuFiltroVagas extends Menu {
     public void executarMenu() {
         String entrada = chamarMenu();
 
-        if(verificarSeUsuarioEscolheuTipoFiltro(entrada)){
-            int num = Integer.parseInt(entrada)-1;
-            var tipoFitro = TipoFiltroVaga.pegarTipoVaga(num);
-
-            mostrarMenuFiltro(tipoFitro);
-        }
-
         switch(entrada.toUpperCase()) {
-            case "0" -> voltar();
-            case "L" -> filtro.limparFiltro();
-            case "V" -> visualizarFiltrosAntigos();
-            default -> setProximoMenu(this);
+            case "0" -> {
+                voltar();
+                return;
+            }
+            case "1" -> adicionarFiltro();
+            case "3" -> filtro.limparFiltro();
+            case "2" -> visualizarFiltrosAtivos();
         }
+
+        setProximoMenu(this);
+
+    }
+
+    private void adicionarFiltro() {
+
+        TipoFiltroVaga tipo = mostrarOpcoesTipoFiltro();
+
+        if(tipo == null) return;
+
+        mostrarMenuAdicionarFiltro(tipo);
 
     }
 
@@ -69,8 +79,20 @@ public class MenuFiltroVagas extends Menu {
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" 0 - Voltar");
         System.out.println("--------------------------------------------------------------------------------");
-        System.out.println(" L - Limpar Filtros");
-        System.out.println(" V - Visualizar filtros ativos");
+        System.out.println(" 1 - Adicionar filtro");
+        System.out.println(" 2 - Visualizar filtros ativos");
+
+        System.out.println("\n 3 - Limpar Filtros");
+        System.out.println("--------------------------------------------------------------------------------");
+
+        return getLeitor().nextLine();
+    }
+
+    private TipoFiltroVaga mostrarOpcoesTipoFiltro() {
+        System.out.println("--------------------------------------------------------------------------------");
+        System.out.println("                                FILTROS");
+        System.out.println("--------------------------------------------------------------------------------");
+        System.out.println(" 0 - Voltar");
         System.out.println(" Selecione um tipo de filtro: ");
 
         var tiposFitrosVagas = TipoFiltroVaga.pegarListaVagas();
@@ -78,10 +100,21 @@ public class MenuFiltroVagas extends Menu {
 
         System.out.println("--------------------------------------------------------------------------------");
 
-        return getLeitor().nextLine();
+        String entrada = getLeitor().nextLine();
+
+        if(Objects.equals(entrada, "0")) return null;
+
+        if(verificarSeUsuarioEscolheuTipoFiltro(entrada)){
+            int num = Integer.parseInt(entrada)-1;
+            return TipoFiltroVaga.pegarTipoVaga(num);
+        }
+
+        return null;
     }
 
-    private void mostrarMenuFiltro(TipoFiltroVaga tipoFitro) {
+
+
+    private void mostrarMenuAdicionarFiltro(TipoFiltroVaga tipoFitro) {
         FiltroContexto filtroContexto = new FiltroContexto(tagController, empresaController);
         var lista = tipoFitro.obterOpcoes(filtroContexto);
 
@@ -98,7 +131,7 @@ public class MenuFiltroVagas extends Menu {
 
         String entrada = getLeitor().nextLine();
 
-        if(entrada.equalsIgnoreCase("S")) return;
+        if(entrada.equalsIgnoreCase("0")) return;
 
         if(verificarSeUsuarioEscolheuFiltro(entrada, lista.size())){
             var escolhido = lista.get(Integer.parseInt(entrada)-1);
@@ -108,7 +141,20 @@ public class MenuFiltroVagas extends Menu {
 
     }
 
-    private void visualizarFiltrosAntigos() {
+    private void visualizarFiltrosAtivos() {
+
+        TipoFiltroVaga tipo = mostrarOpcoesTipoFiltro();
+
+        if(tipo == null) return;
+
+        mostrarMenuRemoverFiltro(tipo);
+
+
+        System.out.println("--------------------------------------------------------------------------------");
+
+    }
+
+    private void mostrarMenuRemoverFiltro(TipoFiltroVaga tipo) {
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println("                                FILTROS");
         System.out.println("--------------------------------------------------------------------------------");
@@ -116,35 +162,24 @@ public class MenuFiltroVagas extends Menu {
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" Selecione um para apagar: ");
 
-        var listaParaApagar = filtro.pegarListaPlana();
+        var lista = filtro.pegarFiltrosDe(tipo.getBancoDados());
 
-        if (listaParaApagar == null) {
+        if (lista == null) {
             System.out.println(" Nenhum filtro aplicado.");
             System.out.println("--------------------------------------------------------------------------------");
             return;
         }
 
-        ConsoleUtil.imprimirLista(listaParaApagar);
+        ConsoleUtil.imprimirLista(lista);
 
-        System.out.println("--------------------------------------------------------------------------------");
+        var entrada = getLeitor().nextLine();
 
-        processarEscolhaDeExclusao(listaParaApagar);
-    }
+        if(verificarSeUsuarioEscolheuFiltro(entrada, lista.size())){
+            var filtroEscolhido = lista.get(Integer.parseInt(entrada)-1);
+            filtro.removerFiltro(tipo.getBancoDados(), filtroEscolhido);
 
-    private void processarEscolhaDeExclusao(List<FiltroParaApagar> listaParaApagar) {
-
-        String entrada = getLeitor().nextLine();
-
-        if(entrada.equalsIgnoreCase("0") || !verificarSeUsuarioEscolheuFiltro(entrada, listaParaApagar.size())){
-            System.out.println("| Saindo");
-            return;
+            System.out.println("| Filtro removido");
         }
-
-        var filtroEscolhido = listaParaApagar.get(Integer.parseInt(entrada)-1);
-
-        filtro.removerFiltro(filtroEscolhido.chave(), filtroEscolhido.valor());
-
-        System.out.println("| Filtro removido");
 
     }
 
@@ -171,4 +206,5 @@ public class MenuFiltroVagas extends Menu {
         MenuManager menuManager = new MenuManager(new MenuProvider(new MenuFiltroVagas(new Leitor(), VagaBeansUtil.pegarVagaController(), TagBeansUtil.pegarInstanciaDeTagController(), EmpresaBeansUtil.pegarInstanciaEmpresaController(), new SessaoUsuario(1), new Filtro(new HashMap<>()))));
         menuManager.iniciarFluxo();
     }
+
 }
