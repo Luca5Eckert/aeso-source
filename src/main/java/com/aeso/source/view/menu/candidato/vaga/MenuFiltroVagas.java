@@ -1,9 +1,11 @@
 package com.aeso.source.view.menu.candidato.vaga;
 
+import com.aeso.source.controller.EmpresaController;
 import com.aeso.source.controller.TagController;
 import com.aeso.source.controller.VagaController;
 import com.aeso.source.dto.filtro.Filtro;
 import com.aeso.source.infrastructure.util.ConsoleUtil;
+import com.aeso.source.infrastructure.util.beans.EmpresaBeansUtil;
 import com.aeso.source.infrastructure.util.beans.TagBeansUtil;
 import com.aeso.source.infrastructure.util.beans.VagaBeansUtil;
 import com.aeso.source.view.MenuManager;
@@ -25,14 +27,17 @@ public class MenuFiltroVagas extends Menu {
 
     private final VagaController vagaController;
     private final TagController tagController;
+    private final EmpresaController empresaController;
+
     private final SessaoUsuario sessaoUsuario;
 
     private final Filtro filtro;
 
-    public MenuFiltroVagas(Leitor leitor, VagaController vagaController, TagController tagController, SessaoUsuario sessaoUsuario, Filtro filtro) {
+    public MenuFiltroVagas(Leitor leitor, VagaController vagaController, TagController tagController, EmpresaController empresaController, SessaoUsuario sessaoUsuario, Filtro filtro) {
         super(leitor);
         this.vagaController = vagaController;
         this.tagController = tagController;
+        this.empresaController = empresaController;
         this.sessaoUsuario = sessaoUsuario;
         this.filtro = filtro;
     }
@@ -77,7 +82,7 @@ public class MenuFiltroVagas extends Menu {
     }
 
     private void mostrarMenuFiltro(TipoFiltroVaga tipoFitro) {
-        FiltroContexto filtroContexto = new FiltroContexto(tagController);
+        FiltroContexto filtroContexto = new FiltroContexto(tagController, empresaController);
         var lista = tipoFitro.obterOpcoes(filtroContexto);
 
         System.out.println("--------------------------------------------------------------------------------");
@@ -163,7 +168,7 @@ public class MenuFiltroVagas extends Menu {
 
     public static void main(String[] args) {
 
-        MenuManager menuManager = new MenuManager(new MenuProvider(new MenuFiltroVagas(new Leitor(), VagaBeansUtil.pegarVagaController(), TagBeansUtil.pegarInstanciaDeTagController(), new SessaoUsuario(1), new Filtro(new HashMap<>()))));
+        MenuManager menuManager = new MenuManager(new MenuProvider(new MenuFiltroVagas(new Leitor(), VagaBeansUtil.pegarVagaController(), TagBeansUtil.pegarInstanciaDeTagController(), EmpresaBeansUtil.pegarInstanciaEmpresaController(), new SessaoUsuario(1), new Filtro(new HashMap<>()))));
         menuManager.iniciarFluxo();
     }
 }
