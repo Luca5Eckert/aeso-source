@@ -3,6 +3,7 @@ package com.aeso.source.infrastructure.persistisse.repository;
 import com.aeso.source.infrastructure.persistisse.dao.VagaDao;
 import com.aeso.source.model.vaga.Vaga;
 import com.aeso.source.repository.VagaRepository;
+import com.aeso.source.service.filtro.ConsultaSpecification;
 
 import java.util.List;
 import java.util.Optional;
@@ -43,5 +44,10 @@ public class VagaRepositoryAdapter implements VagaRepository {
     @Override
     public void atualizar(Vaga vaga) {
         vagaDao.atualizar(vaga);
+    }
+
+    @Override
+    public List<Vaga> pegarVagasComFiltro(ConsultaSpecification consultaSpecification) {
+        return vagaDao.pegarVagasComFiltro(consultaSpecification);
     }
 }

@@ -1,11 +1,14 @@
 package com.aeso.source.service.vaga;
 
+import com.aeso.source.dto.filtro.Filtro;
 import com.aeso.source.model.empresa.Empresa;
 import com.aeso.source.model.empresa.exception.EmpresaException;
 import com.aeso.source.model.vaga.Vaga;
 import com.aeso.source.model.vaga.exception.VagaException;
 import com.aeso.source.repository.EmpresaRepository;
 import com.aeso.source.repository.VagaRepository;
+import com.aeso.source.service.filtro.ConsultaProvider;
+import com.aeso.source.service.filtro.ConsultaSpecification;
 
 import java.util.List;
 
@@ -48,5 +51,12 @@ public class VagaService {
 
     public List<Vaga> listaVagaPorEmpresa() {
         return vagaRepository.listarVagaPorEmpresa();
+    }
+
+    public List<Vaga> pegarVagasComFiltro(Filtro filtro) {
+        ConsultaProvider consultaProvider = new ConsultaProvider();
+        ConsultaSpecification consultaSpecification = consultaProvider.criarConsulta(filtro);
+
+        return vagaRepository.pegarVagasComFiltro(consultaSpecification);
     }
 }

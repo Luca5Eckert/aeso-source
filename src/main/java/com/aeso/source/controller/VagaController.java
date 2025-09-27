@@ -1,5 +1,6 @@
 package com.aeso.source.controller;
 
+import com.aeso.source.dto.filtro.Filtro;
 import com.aeso.source.dto.vaga.VagaAdicionarRequest;
 import com.aeso.source.dto.vaga.VagaAtualizarRequest;
 import com.aeso.source.dto.vaga.VagaResponse;
@@ -51,4 +52,8 @@ public class VagaController {
     }
 
 
+    public List<VagaResponse> pegarVagasComFiltro(Filtro filtro) {
+        var vagas = vagaService.pegarVagasComFiltro(filtro);
+        return vagas.stream().map(vagaMapper::toResponse).toList();
+    }
 }

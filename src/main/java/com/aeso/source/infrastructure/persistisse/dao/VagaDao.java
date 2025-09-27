@@ -7,6 +7,7 @@ import com.aeso.source.model.tag.Tag;
 import com.aeso.source.model.vaga.Vaga;
 import com.aeso.source.model.vaga.enumerator.ModeloDeTrabalho;
 import com.aeso.source.model.vaga.enumerator.TipoVaga;
+import com.aeso.source.service.filtro.ConsultaSpecification;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -217,5 +218,45 @@ public class VagaDao {
         vaga.setRequisitos(requisitos);
 
         return vaga;
+    }
+
+    public List<Vaga> pegarVagasComFiltro(ConsultaSpecification spec) {
+        // 1. Comece com a base da sua query.
+        String baseQuery = "SELECT DISTINCT v.* FROM vaga v";
+
+        // 2. Anexe os JOINs e o WHERE gerados dinamicamente.
+        String finalQuery = baseQuery + spec.getJoins() + " WHERE " + spec.getWhereClause();
+
+        // Se não houver cláusula WHERE, removemos o "WHERE" adicionado.
+        if (spec.getWhereClause().isEmpty()) {
+            finalQuery = baseQuery + spec.getJoins();
+        }
+
+        List<Vaga> vagas = new ArrayList<>();
+
+        try (Connection conn = Conexao.conectar(); //
+             PreparedStatement stmt = conn.prepareStatement(finalQuery)) {
+
+            // 3. Preencha os parâmetros do PreparedStatement de forma segura.
+            List<Object> params = spec.getParams();
+            for (int i = 0; i < params.size(); i++) {
+                // O índice do PreparedStatement começa em 1.
+                stmt.setObject(i + 1, params.get(i));
+            }
+
+            System.out.println("Executando Query: " + stmt.toString()); // Ótimo para depuração
+
+            // 4. Execute a query e processe os resultados.
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    vagas.add(mapearVaga(rs));
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao atualizar vaga: " + e.getMessage());
+        }
+
+        return vagas;
     }
 }

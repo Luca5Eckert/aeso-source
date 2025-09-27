@@ -31,7 +31,7 @@ public class MenuVagasCandidatos extends Menu {
 
     @Override
     public void executarMenu() {
-        var vagas = vagaController.pegarVagas();
+        var vagas = vagaController.pegarVagasComFiltro(filtro);
 
         var entrada = chamarMenu(vagas);
 
