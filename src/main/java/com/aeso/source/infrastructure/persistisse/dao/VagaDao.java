@@ -5,6 +5,9 @@ import com.aeso.source.infrastructure.conexao.Conexao;
 import com.aeso.source.model.candidatura.Candidatura;
 import com.aeso.source.model.candidatura.enumerator.EstadoCandidatura;
 import com.aeso.source.model.curriculo.Curriculo;
+import com.aeso.source.model.candidatura.Candidatura;
+import com.aeso.source.model.candidatura.enumerator.EstadoCandidatura;
+import com.aeso.source.model.curriculo.Curriculo;
 import com.aeso.source.model.empresa.Empresa;
 import com.aeso.source.model.empresa.valueobject.Nome;
 import com.aeso.source.model.tag.Tag;
@@ -122,6 +125,7 @@ public class VagaDao {
             conn.commit();
         } catch (SQLException e) {
             throw new ConexaoException("Erro ao se conectar no banco de dados");
+
         }
     }
 
@@ -162,7 +166,7 @@ public class VagaDao {
                 vagas.add(mapearVaga(rs));
             }
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao buscar todas as vagas: " + e.getMessage());
+            throw new ConexaoException("Erro ao se conectar no banco de dados");
         }
         return vagas;
     }
@@ -256,7 +260,6 @@ public class VagaDao {
 
         vaga.setDescricao(rs.getString("descricao"));
         vaga.setTitulo(rs.getString("titulo"));
-        // Correção de data_publicacao para timestamp
         vaga.setDataPublicacao(rs.getTimestamp("data_publicacao").toLocalDateTime());
         vaga.setAbertaAte(rs.getDate("aberta_ate"));
         vaga.setModeloDeTrabalho(ModeloDeTrabalho.valueOf(rs.getString("modelo_de_trabalho")));
@@ -305,7 +308,6 @@ public class VagaDao {
                 stmt.setObject(i + 1, params.get(i));
             }
 
-            System.out.println("Executando Query: " + stmt.toString()); // Ótimo para depuração
 
             // 4. Execute a query e processe os resultados.
             try (ResultSet rs = stmt.executeQuery()) {
@@ -315,7 +317,7 @@ public class VagaDao {
             }
 
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao atualizar vaga: " + e.getMessage());
+            throw new ConexaoException("Erro ao se conectar no banco de dados");
         }
 
         return vagas;
@@ -353,6 +355,76 @@ public class VagaDao {
         } catch (SQLException e) {
             throw new ConexaoException("Erro ao buscar vagas por recrutador: " + e.getMessage());
         }
+import com.aeso.source.model.empresa.valueobject.Nome;
+            throw new ConexaoException("Erro ao se conectar no banco de dados");
+    public List<Vaga> listarVagaPorEmpresa() {
+        String sql = """
+                SELECT vaga.titulo AS titulo_vaga
+                ,empresa.nome AS nome_empresa 
+                FROM vaga JOIN empresa ON vaga.empresa_id = empresa.id;
+                """;
+
+        List<Vaga> vagas = new ArrayList<>();
+
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                String tituloVaga = rs.getString("titulo_vaga");
+                String nomeEmpresa = rs.getString("nome_empresa");
+
+                Empresa empresa = new Empresa();
+                empresa.setNome(new Nome(nomeEmpresa));
+                Vaga vaga = new Vaga();
+                vaga.setTitulo(tituloVaga);
+                vaga.setEmpresa(empresa);
+                vagas.add(vaga);
+            }
+
+            return vagas;
+
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao listar vagas por empresa: " + e.getMessage());
+        }
+    }
         return vagas;
     }
+
+    public List<Vaga> pegarVagasPorRecrutador(long idSessao) {
+        List<Vaga> vagas = new ArrayList<>();
+        String sql = """
+                SELECT vaga.id
+                ,vaga.titulo
+                ,empresa.nome AS nome_empresa
+                FROM vaga
+                JOIN empresa ON vaga.empresa_id = empresa.id
+                JOIN usuario_empresa ON empresa.id = usuario_empresa.empresa_id
+                WHERE usuario_empresa.usuario_id = ?
+                """;
+
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setLong(1, idSessao);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Vaga vaga = new Vaga();
+                    vaga.setId(rs.getLong("id"));
+                    vaga.setTitulo(rs.getString("titulo"));
+                    Nome nome = new Nome(rs.getString("nome_empresa"));
+                    Empresa empresa  = new Empresa(nome);
+
+                    vaga.setEmpresa(empresa);
+                    vagas.add(vaga);
+                }
+            }
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao buscar vagas por recrutador: " + e.getMessage());
+        }
+        return vagas;
+    }
+
+
 }
