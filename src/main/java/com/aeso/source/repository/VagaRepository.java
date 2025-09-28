@@ -1,7 +1,6 @@
 package com.aeso.source.repository;
 
 import com.aeso.source.model.vaga.Vaga;
-import com.aeso.source.service.filtro.ConsultaSpecification;
 
 import java.util.List;
 import java.util.Optional;
