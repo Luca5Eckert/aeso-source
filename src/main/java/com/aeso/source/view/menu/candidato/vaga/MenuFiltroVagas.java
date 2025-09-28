@@ -136,7 +136,7 @@ public class MenuFiltroVagas extends Menu {
         if(verificarSeUsuarioEscolheuFiltro(entrada, lista.size())){
             var escolhido = lista.get(Integer.parseInt(entrada)-1);
 
-            filtro.adicionarFiltro(tipoFitro.getBancoDados(), escolhido.toString());
+            filtro.adicionarFiltro(tipoFitro.getBancoDados(), escolhido.toString().trim());
         }
 
     }
