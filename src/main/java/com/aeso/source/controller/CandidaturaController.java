@@ -3,6 +3,7 @@ package com.aeso.source.controller;
 import com.aeso.source.dto.candidatura.CandidaturaAdicionarRequest;
 import com.aeso.source.dto.candidatura.CandidaturaAlterarStatusRequest;
 import com.aeso.source.dto.candidatura.CandidaturaResponse;
+import com.aeso.source.dto.vaga.VagaResponse;
 import com.aeso.source.service.candidatura.mapper.CandidaturaMapper;
 import com.aeso.source.service.candidatura.CandidaturaService;
 

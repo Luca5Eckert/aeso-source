@@ -61,4 +61,5 @@ public class VagaRepositoryAdapter implements VagaRepository {
     }
 
 
+
 }

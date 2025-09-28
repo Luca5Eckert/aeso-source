@@ -223,6 +223,7 @@ public class VagaDao {
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao buscar candidaturas por vaga", e);
         }
+
         return candidaturas;
     }
 

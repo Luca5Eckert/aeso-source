@@ -108,5 +108,6 @@ public class MenuVizualizarVagasRelacionadas extends Menu {
         // Inicia o fluxo
         manager.iniciarFluxo();
     }
+
 }
 

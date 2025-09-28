@@ -158,6 +158,7 @@ public class CandidaturaDao {
         return false;
     }
 
+
     // --- MÉTODOS DE MAPEAMENTO ---
 
     private Candidatura mapearCandidaturaCompleta(ResultSet rs) throws SQLException {
