@@ -71,7 +71,7 @@ public class VagaDao {
             conn.commit();
 
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao acessar banco de dados: " + e.getMessage());
+            throw new ConexaoException("Erro ao se conectar no banco de dados");
         }
     }
 
@@ -87,7 +87,7 @@ public class VagaDao {
                 }
             }
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao buscar vaga por ID: " + e.getMessage());
+            throw new ConexaoException("Erro ao se conectar no banco de dados");
         }
         return Optional.empty();
     }
@@ -117,7 +117,7 @@ public class VagaDao {
 
             conn.commit();
         } catch (SQLException e) {
-           throw new ConexaoException("Erro ao acessar banco de dados: " + e.getMessage());
+            throw new ConexaoException("Erro ao se conectar no banco de dados");
         }
     }
 
@@ -132,7 +132,7 @@ public class VagaDao {
                 vagas.add(mapearVaga(rs));
             }
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao buscar todas as vagas: " + e.getMessage());
+            throw new ConexaoException("Erro ao se conectar no banco de dados");
         }
         return vagas;
     }
@@ -181,7 +181,7 @@ public class VagaDao {
             conn.commit();
 
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao atualizar vaga: " + e.getMessage());
+            throw new ConexaoException("Erro ao se conectar no banco de dados");
         }
     }
 
@@ -195,7 +195,6 @@ public class VagaDao {
 
         vaga.setDescricao(rs.getString("descricao"));
         vaga.setTitulo(rs.getString("titulo"));
-        // Correção de data_publicacao para timestamp
         vaga.setDataPublicacao(rs.getTimestamp("data_publicacao").toLocalDateTime());
         vaga.setAbertaAte(rs.getDate("aberta_ate"));
         vaga.setModeloDeTrabalho(ModeloDeTrabalho.valueOf(rs.getString("modelo_de_trabalho")));
@@ -244,7 +243,6 @@ public class VagaDao {
                 stmt.setObject(i + 1, params.get(i));
             }
 
-            System.out.println("Executando Query: " + stmt.toString()); // Ótimo para depuração
 
             // 4. Execute a query e processe os resultados.
             try (ResultSet rs = stmt.executeQuery()) {
@@ -254,7 +252,7 @@ public class VagaDao {
             }
 
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao atualizar vaga: " + e.getMessage());
+            throw new ConexaoException("Erro ao se conectar no banco de dados");
         }
 
         return vagas;
