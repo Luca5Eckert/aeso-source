@@ -22,17 +22,27 @@ public class ConsoleUtil {
 
     public static void imprimirListaSet(Set<String> listaSet) {
 
-        if(listaSet.isEmpty()){
-            System.out.println("| Lista Vazia");
-            return;
+    }
+
+    public static String formatarTexto(String texto, int inicioPrimeira, int limite) {
+        if (texto == null || texto.isEmpty()) return "";
+
+        StringBuilder resultado = new StringBuilder();
+        int indice = 0;
+        int indentacao = inicioPrimeira;
+
+        while (indice < texto.length()) {
+            if (indice > 0) {
+                resultado.append("\n");
+                indentacao = 1;
+            }
+
+            resultado.append(" ".repeat(indentacao));
+
+            int fim = Math.min(indice + (limite - indentacao), texto.length());
+            resultado.append(texto, indice, fim);
+            indice = fim;
         }
-
-        int contador = 1;
-
-        for(Object item : listaSet){
-            System.out.println(" " + contador + " - " + item.toString());
-            contador++;
-        }
-
+        return resultado.toString();
     }
 }
