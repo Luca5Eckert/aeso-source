@@ -135,6 +135,7 @@ public class CandidaturaDao implements CandidaturaRepository {
         }
     }
 
+
     // --- MÉTODOS DE MAPEAMENTO ---
 
     private Candidatura mapearCandidaturaCompleta(ResultSet rs) throws SQLException {
@@ -203,6 +204,7 @@ public class CandidaturaDao implements CandidaturaRepository {
                 descricao
         );
     }
+
 
     private Usuario mapearUsuario(ResultSet rs) throws SQLException {
         long id = rs.getLong("u_id");

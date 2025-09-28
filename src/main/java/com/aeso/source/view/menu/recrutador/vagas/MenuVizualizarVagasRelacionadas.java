@@ -88,4 +88,5 @@ public class MenuVizualizarVagasRelacionadas extends Menu {
             }
         }
     }
+
 }

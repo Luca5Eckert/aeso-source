@@ -1,6 +1,7 @@
 package com.aeso.source.service.vaga;
 
 import com.aeso.source.dto.filtro.Filtro;
+import com.aeso.source.model.candidatura.Candidatura;
 import com.aeso.source.model.empresa.Empresa;
 import com.aeso.source.model.empresa.exception.EmpresaException;
 import com.aeso.source.model.vaga.Vaga;
@@ -59,4 +60,5 @@ public class VagaService {
 
         return vagaRepository.pegarVagasComFiltro(consultaSpecification);
     }
+
 }

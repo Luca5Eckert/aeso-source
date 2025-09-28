@@ -2,6 +2,9 @@ package com.aeso.source.infrastructure.persistisse.dao;
 
 import com.aeso.source.exception.ConexaoException;
 import com.aeso.source.infrastructure.conexao.Conexao;
+import com.aeso.source.model.candidatura.Candidatura;
+import com.aeso.source.model.candidatura.enumerator.EstadoCandidatura;
+import com.aeso.source.model.curriculo.Curriculo;
 import com.aeso.source.model.empresa.Empresa;
 import com.aeso.source.model.empresa.valueobject.Nome;
 import com.aeso.source.model.tag.Tag;
@@ -120,6 +123,34 @@ public class VagaDao {
         } catch (SQLException e) {
             throw new ConexaoException("Erro ao se conectar no banco de dados");
         }
+    }
+
+    public List<Candidatura> buscarPorVaga(Vaga vaga) {
+        List<Candidatura> candidaturas = new ArrayList<>();
+        String sql = "SELECT id, estado, curriculo_id FROM candidatura WHERE vaga_id = ?";
+
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setLong(1, vaga.getId());
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    long id = rs.getLong("id");
+                    String estadoStr = rs.getString("estado");
+                    EstadoCandidatura estado = EstadoCandidatura.valueOf(estadoStr);
+                    long curriculoId = rs.getLong("curriculo_id");
+                    Curriculo curriculo = new Curriculo();
+                    Candidatura candidatura = new Candidatura(id, curriculo, vaga, estado);
+                    candidaturas.add(candidatura);
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao buscar candidaturas por vaga", e);
+        }
+
+        return candidaturas;
     }
 
     public List<Vaga> listarTodas() {
