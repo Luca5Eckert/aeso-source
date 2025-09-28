@@ -64,6 +64,4 @@ public class MenuLogin extends Menu {
 
     }
 
-
-
 }

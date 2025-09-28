@@ -39,6 +39,8 @@ public class MenuCadastro extends Menu {
 
         System.out.println("--------------------------------------------------------------------------------");
 
+        setProximoMenu(new MenuGeral(getLeitor()));
+
     }
 
     private UsuarioCadastrarRequest chamarMenu() {
