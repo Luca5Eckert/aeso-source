@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class CandidaturaDao implements CandidaturaRepository {
+public class CandidaturaDao {
 
     private static final String INSERT_SQL =
             "INSERT INTO candidatura (estado, vaga_id, curriculo_id) VALUES (?, ?, ?)";
@@ -50,7 +50,7 @@ public class CandidaturaDao implements CandidaturaRepository {
     private static final String SELECT_BY_ID = BASE_SELECT + "WHERE c.id = ?";
     private static final String SELECT_BY_USUARIO = BASE_SELECT + "WHERE u.id = ?";
 
-    @Override
+    
     public void adicionar(Candidatura candidatura) {
         try (Connection conn = Conexao.conectar();
              PreparedStatement stmt = conn.prepareStatement(INSERT_SQL, Statement.RETURN_GENERATED_KEYS)) {
@@ -66,7 +66,7 @@ public class CandidaturaDao implements CandidaturaRepository {
         }
     }
 
-    @Override
+    
     public Optional<Candidatura> buscarPorId(long id) {
         try (Connection conn = Conexao.conectar();
              PreparedStatement stmt = conn.prepareStatement(SELECT_BY_ID)) {
@@ -83,7 +83,7 @@ public class CandidaturaDao implements CandidaturaRepository {
         return Optional.empty();
     }
 
-    @Override
+    
     public List<Candidatura> buscarCandidaturasPorIdUsuario(long idUsuario) {
         List<Candidatura> candidaturas = new ArrayList<>();
 
@@ -103,7 +103,7 @@ public class CandidaturaDao implements CandidaturaRepository {
         return candidaturas;
     }
 
-    @Override
+    
     public void removerPorId(long id) {
         try (Connection conn = Conexao.conectar();
              PreparedStatement stmt = conn.prepareStatement(DELETE_SQL)) {
@@ -115,7 +115,7 @@ public class CandidaturaDao implements CandidaturaRepository {
         }
     }
 
-    @Override
+    
     public void salvar(Candidatura candidatura) {
         if (candidatura.getId() == 0) {
             throw new ConexaoException("O ID da candidatura não pode ser zero para atualizar.");
