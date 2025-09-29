@@ -91,7 +91,7 @@ public class MenuVagasCandidatos extends Menu {
 
         if(num <= vagasCache.size() && num > 0){
             var vagaResponse = vagasCache.get(num-1);
-            setProximoMenu(new MenuVisualizarVaga(getLeitor(), VagaBeansUtil.pegarVagaController(), vagaResponse, sessaoUsuario, filtro));
+            setProximoMenu(new MenuVisualizarVaga(getLeitor(), VagaBeansUtil.pegarVagaController(), vagaResponse, sessaoUsuario, this));
             return true;
         }
 
