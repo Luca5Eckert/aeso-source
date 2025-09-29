@@ -14,7 +14,7 @@ public interface VagaRepository{
     List<Vaga>listarVagaPorEmpresa();
     void atualizar(Vaga vaga);
 
-    List<Vaga> pegarVagasComFiltro(ConsultaSpecification consultaSpecification,  long idUsuario);
+    List<Vaga> pegarVagasComFiltro(ConsultaSpecification consultaSpecification);
 
     List<Vaga> pegarVagasPorRecrutador(long idSessao);
 
