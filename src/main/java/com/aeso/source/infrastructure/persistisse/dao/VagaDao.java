@@ -426,6 +426,7 @@ public class VagaDao {
         return vagas;
     }
 
+
     public List<Vaga> pegarVagasPorRecrutador(long idSessao) {
         List<Vaga> vagas = new ArrayList<>();
         String sql = """
