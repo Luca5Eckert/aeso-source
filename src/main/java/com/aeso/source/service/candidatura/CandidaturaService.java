@@ -65,4 +65,5 @@ public class CandidaturaService {
         candidatura.setEstadoCandidatura(candidaturaAlterarStatusRequest.estadoCandidatura());
         candidaturaRepository.salvar(candidatura);
     }
+
 }

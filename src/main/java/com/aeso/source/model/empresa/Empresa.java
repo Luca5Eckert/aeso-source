@@ -23,6 +23,11 @@ public class Empresa {
         this.id = id;
     }
 
+    public Empresa(Nome nomeEmpresa) {
+        this.id = -1;
+        this.nome = nomeEmpresa;
+    }
+
     public Nome getNome() {
         return nome;
     }

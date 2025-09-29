@@ -2,6 +2,7 @@ package com.aeso.source.infrastructure.persistisse.repository;
 
 import com.aeso.source.infrastructure.persistisse.dao.CandidaturaDao;
 import com.aeso.source.model.candidatura.Candidatura;
+import com.aeso.source.model.vaga.Vaga;
 import com.aeso.source.repository.CandidaturaRepository;
 
 import java.util.List;
@@ -42,6 +43,5 @@ public class CandidaturaRepositoryAdapter implements CandidaturaRepository {
     public void salvar(Candidatura candidatura){
         canditaduraDao.salvar(candidatura);
     }
-
 
 }

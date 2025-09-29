@@ -1,6 +1,7 @@
 package com.aeso.source.repository;
 
 import com.aeso.source.model.candidatura.Candidatura;
+import com.aeso.source.model.vaga.Vaga;
 
 import java.util.List;
 import java.util.Optional;
@@ -15,4 +16,6 @@ public interface CandidaturaRepository {
     void removerPorId(long id);
 
     void salvar(Candidatura candidatura);
+
+
 }

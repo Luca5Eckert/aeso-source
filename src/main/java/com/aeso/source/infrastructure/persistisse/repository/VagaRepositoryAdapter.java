@@ -1,6 +1,7 @@
 package com.aeso.source.infrastructure.persistisse.repository;
 
 import com.aeso.source.infrastructure.persistisse.dao.VagaDao;
+import com.aeso.source.model.candidatura.Candidatura;
 import com.aeso.source.model.vaga.Vaga;
 import com.aeso.source.repository.VagaRepository;
 import com.aeso.source.service.filtro.ConsultaSpecification;
@@ -37,9 +38,7 @@ public class VagaRepositoryAdapter implements VagaRepository {
     }
 
     @Override
-    public List<Vaga> listarVagaPorEmpresa() {
-        return List.of();
-    }
+    public List<Vaga> listarVagaPorEmpresa() {return vagaDao.listarVagaPorEmpresa();}
 
     @Override
     public void atualizar(Vaga vaga) {
@@ -47,7 +46,13 @@ public class VagaRepositoryAdapter implements VagaRepository {
     }
 
     @Override
+    public List<Vaga> pegarVagasPorRecrutador(long idSessao) {
+        return vagaDao.pegarVagasPorRecrutador(idSessao);
+    }
+
+    @Override
     public List<Vaga> pegarVagasComFiltro(ConsultaSpecification consultaSpecification) {
         return vagaDao.pegarVagasComFiltro(consultaSpecification);
     }
+
 }

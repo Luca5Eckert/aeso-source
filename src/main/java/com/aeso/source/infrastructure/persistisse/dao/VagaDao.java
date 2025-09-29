@@ -2,7 +2,11 @@ package com.aeso.source.infrastructure.persistisse.dao;
 
 import com.aeso.source.exception.ConexaoException;
 import com.aeso.source.infrastructure.conexao.Conexao;
+import com.aeso.source.model.candidatura.Candidatura;
+import com.aeso.source.model.candidatura.enumerator.EstadoCandidatura;
+import com.aeso.source.model.curriculo.Curriculo;
 import com.aeso.source.model.empresa.Empresa;
+import com.aeso.source.model.empresa.valueobject.Nome;
 import com.aeso.source.model.tag.Tag;
 import com.aeso.source.model.vaga.Vaga;
 import com.aeso.source.model.vaga.enumerator.ModeloDeTrabalho;
@@ -121,6 +125,34 @@ public class VagaDao {
         }
     }
 
+    public List<Candidatura> buscarPorVaga(Vaga vaga) {
+        List<Candidatura> candidaturas = new ArrayList<>();
+        String sql = "SELECT id, estado, curriculo_id FROM candidatura WHERE vaga_id = ?";
+
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setLong(1, vaga.getId());
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    long id = rs.getLong("id");
+                    String estadoStr = rs.getString("estado");
+                    EstadoCandidatura estado = EstadoCandidatura.valueOf(estadoStr);
+                    long curriculoId = rs.getLong("curriculo_id");
+                    Curriculo curriculo = new Curriculo();
+                    Candidatura candidatura = new Candidatura(id, curriculo, vaga, estado);
+                    candidaturas.add(candidatura);
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao buscar candidaturas por vaga", e);
+        }
+
+        return candidaturas;
+    }
+
     public List<Vaga> listarTodas() {
         List<Vaga> vagas = new ArrayList<>();
         String sql = "SELECT * FROM vaga";
@@ -186,6 +218,37 @@ public class VagaDao {
     }
 
 
+    public List<Vaga> listarVagaPorEmpresa() {
+        String sql = """
+                SELECT vaga.titulo AS titulo_vaga
+                ,empresa.nome AS nome_empresa 
+                FROM vaga JOIN empresa ON vaga.empresa_id = empresa.id;
+                """;
+
+        List<Vaga> vagas = new ArrayList<>();
+
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                String tituloVaga = rs.getString("titulo_vaga");
+                String nomeEmpresa = rs.getString("nome_empresa");
+
+                Empresa empresa = new Empresa();
+                empresa.setNome(new Nome(nomeEmpresa));
+                Vaga vaga = new Vaga();
+                vaga.setTitulo(tituloVaga);
+                vaga.setEmpresa(empresa);
+                vagas.add(vaga);
+            }
+
+            return vagas;
+
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao listar vagas por empresa: " + e.getMessage());
+        }
+    }
 
 
     private Vaga mapearVaga(ResultSet rs) throws SQLException {
@@ -255,6 +318,41 @@ public class VagaDao {
             throw new ConexaoException("Erro ao se conectar no banco de dados");
         }
 
+        return vagas;
+    }
+
+    public List<Vaga> pegarVagasPorRecrutador(long idSessao) {
+        List<Vaga> vagas = new ArrayList<>();
+        String sql = """
+                SELECT vaga.id
+                ,vaga.titulo
+                ,empresa.nome AS nome_empresa
+                FROM vaga
+                JOIN empresa ON vaga.empresa_id = empresa.id
+                JOIN usuario_empresa ON empresa.id = usuario_empresa.empresa_id
+                WHERE usuario_empresa.usuario_id = ?
+                """;
+
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setLong(1, idSessao);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Vaga vaga = new Vaga();
+                    vaga.setId(rs.getLong("id"));
+                    vaga.setTitulo(rs.getString("titulo"));
+                    Nome nome = new Nome(rs.getString("nome_empresa"));
+                    Empresa empresa  = new Empresa(nome);
+
+                    vaga.setEmpresa(empresa);
+                    vagas.add(vaga);
+                }
+            }
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao buscar vagas por recrutador: " + e.getMessage());
+        }
         return vagas;
     }
 }
