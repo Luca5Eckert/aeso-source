@@ -1,6 +1,7 @@
 package com.aeso.source.service.vaga;
 
 import com.aeso.source.dto.filtro.Filtro;
+import com.aeso.source.dto.filtro.Filtro;
 import com.aeso.source.model.candidatura.Candidatura;
 import com.aeso.source.model.empresa.Empresa;
 import com.aeso.source.model.empresa.exception.EmpresaException;
@@ -54,12 +55,12 @@ public class VagaService {
         return vagaRepository.listarVagaPorEmpresa();
     }
 
+    public List<Vaga> pegarVagasPorRecrutador(long idSessao) { return vagaRepository.pegarVagasPorRecrutador(idSessao);    }
+
     public List<Vaga> pegarVagasComFiltro(Filtro filtro) {
         ConsultaProvider consultaProvider = new ConsultaProvider();
         ConsultaSpecification consultaSpecification = consultaProvider.criarConsulta(filtro);
 
         return vagaRepository.pegarVagasComFiltro(consultaSpecification);
     }
-
-    public List<Vaga> pegarVagasPorRecrutador(long idSessao) { return vagaRepository.pegarVagasPorRecrutador(idSessao);    }
 }

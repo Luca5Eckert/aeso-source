@@ -20,19 +20,25 @@ import java.util.Optional;
 
 public class VagaDao {
 
-    private final EmpresaDao empresaDao;
     private final TagDao tagDao;
 
 
     public VagaDao(){
-        this.empresaDao = new EmpresaDao();
         this.tagDao = new TagDao();
     }
 
     public void adicionar(Vaga vaga) {
 
-        String sqlVaga = "INSERT INTO vaga (titulo, descricao, data_publicacao, aberta_ate, empresa_id, modelo_de_trabalho, tipo_vaga, adiciona_por) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-        String sqlRequisito = "INSERT INTO requisitos (vaga_id, tag_valor) VALUES (?, ?)";
+        String sqlVaga = """
+                INSERT INTO vaga
+                (titulo, descricao, data_publicacao, aberta_ate, empresa_id, modelo_de_trabalho, tipo_vaga, adiciona_por)\s
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """;
+        String sqlRequisito = """
+                INSERT INTO requisitos
+                (vaga_id, tag_valor)
+                VALUES (?, ?)
+                """;
 
         Connection conn = null;
         try {
@@ -81,24 +87,89 @@ public class VagaDao {
 
 
     public Optional<Vaga> buscarPorId(long id) {
-        String sql = "SELECT * FROM vaga WHERE id = ?";
+        // SQL Otimizado: Junta vaga, empresa e requisitos em uma única consulta.
+        // Usamos LEFT JOIN para requisitos, garantindo que a vaga seja retornada
+        // mesmo que ela não tenha nenhum requisito cadastrado.
+        String sql = """
+            SELECT
+                v.id AS vaga_id, v.titulo, v.descricao, v.data_publicacao, v.aberta_ate,
+                v.modelo_de_trabalho, v.tipo_vaga, v.adiciona_por, v.atualizado_em,
+                e.id AS empresa_id, e.nome AS empresa_nome,
+                r.tag_valor
+            FROM
+                vaga v
+            INNER JOIN
+                empresa e ON v.empresa_id = e.id
+            LEFT JOIN
+                requisitos r ON v.id = r.vaga_id
+            WHERE
+                v.id = ?
+            """;
+
+        Vaga vaga = null;
+        List<Tag> requisitos = new ArrayList<>();
+
         try (Connection conn = Conexao.conectar();
              PreparedStatement ps = conn.prepareStatement(sql)) {
+
             ps.setLong(1, id);
+
             try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return Optional.of(mapearVaga(rs));
+                while (rs.next()) {
+
+                    if (vaga == null) {
+                        vaga = new Vaga();
+                        vaga.setId(rs.getLong("vaga_id"));
+                        vaga.setTitulo(rs.getString("titulo"));
+                        vaga.setDescricao(rs.getString("descricao"));
+                        vaga.setDataPublicacao(rs.getTimestamp("data_publicacao").toLocalDateTime());
+                        vaga.setAbertaAte(rs.getDate("aberta_ate"));
+                        vaga.setModeloDeTrabalho(ModeloDeTrabalho.valueOf(rs.getString("modelo_de_trabalho")));
+                        vaga.setTipoVaga(TipoVaga.valueOf(rs.getString("tipo_vaga")));
+                        vaga.setAdicionadoPor(rs.getLong("adiciona_por"));
+
+                        Timestamp atualizadoEmTs = rs.getTimestamp("atualizado_em");
+                        if (atualizadoEmTs != null) {
+                            vaga.setAtualizadoEm(atualizadoEmTs.toLocalDateTime());
+                        }
+
+                        Empresa empresa = new Empresa();
+                        empresa.setId(rs.getLong("empresa_id"));
+                        empresa.setNome(new Nome(rs.getString("empresa_nome")));
+
+                        vaga.setEmpresa(empresa);
+                    }
+
+                    // Para cada linha, verificamos se existe um requisito (tag_valor não é nulo)
+                    String tagValor = rs.getString("tag_valor");
+                    if (tagValor != null) {
+                        requisitos.add(new Tag(tagValor));
+                    }
                 }
             }
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao se conectar no banco de dados");
+
+            throw new ConexaoException("Erro ao buscar vaga por ID no banco de dados: " + e.getMessage());
         }
-        return Optional.empty();
+
+        // Se a vaga foi encontrada (não é mais nula), associamos a lista de requisitos
+        if (vaga != null) {
+            vaga.setRequisitos(requisitos);
+        }
+
+        return Optional.ofNullable(vaga);
     }
 
     public void deletar(long id) {
-        String sqlRequisitos = "DELETE FROM requisitos WHERE vaga_id = ?";
-        String sqlVaga = "DELETE FROM vaga WHERE id = ?";
+        String sqlRequisitos = """
+                DELETE FROM requisitos
+                WHERE vaga_id = ?
+                """;
+
+        String sqlVaga = """
+                DELETE FROM vaga
+                WHERE id = ?
+                """;
 
         Connection conn = null;
         try {
@@ -122,6 +193,7 @@ public class VagaDao {
             conn.commit();
         } catch (SQLException e) {
             throw new ConexaoException("Erro ao se conectar no banco de dados");
+
         }
     }
 
@@ -149,20 +221,39 @@ public class VagaDao {
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao buscar candidaturas por vaga", e);
         }
-
         return candidaturas;
     }
 
     public List<Vaga> listarTodas() {
         List<Vaga> vagas = new ArrayList<>();
-        String sql = "SELECT * FROM vaga";
+        String sql = """           
+                SELECT DISTINCT v.titulo
+                , v.id
+                , e.nome empresa_nome
+                FROM vaga v
+                JOIN empresa e ON e.id = v.empresa_id
+                """;
 
         try (Connection conn = Conexao.conectar();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
-                vagas.add(mapearVaga(rs));
+                long idVaga = rs.getLong("id");
+                String titulo = rs.getString("titulo");
+                String nomeEmpresa = rs.getString("empresa_nome");
+
+                Nome nome = new Nome(nomeEmpresa);
+                Empresa empresa = new Empresa();
+                empresa.setNome(nome);
+
+                Vaga vaga = new Vaga();
+                vaga.setId(idVaga);
+                vaga.setTitulo(titulo);
+                vaga.setEmpresa(empresa);
+
+                vagas.add(vaga);
             }
+
         } catch (SQLException e) {
             throw new ConexaoException("Erro ao se conectar no banco de dados");
         }
@@ -170,16 +261,24 @@ public class VagaDao {
     }
 
     public void atualizar(Vaga vaga) {
-        String sqlVaga = "UPDATE vaga SET titulo = ?, descricao = ?, aberta_ate = ?, empresa_id = ?, " +
-                "modelo_de_trabalho = ?, tipo_vaga = ?, atualizado_em = CURRENT_TIMESTAMP, " +
-                "atualizado_por = ? WHERE id = ?";
+        String sqlVaga = """
+                UPDATE vaga 
+                SET titulo = ?
+                , descricao = ?
+                , aberta_ate = ?
+                , empresa_id = ?
+                , modelo_de_trabalho = ?
+                , tipo_vaga = ?
+                , atualizado_em = CURRENT_TIMESTAMP
+                , atualizado_por = ? WHERE id = ?
+                """;
         String sqlDeleteRequisitos = "DELETE FROM requisitos WHERE vaga_id = ?";
         String sqlInsertRequisitos = "INSERT INTO requisitos (vaga_id, tag_valor) VALUES (?, ?)";
 
         Connection conn = null;
         try {
             conn = Conexao.conectar();
-            conn.setAutoCommit(false); // Inicia transação
+            conn.setAutoCommit(false);
 
             // 1. Atualiza os dados principais na tabela 'vaga'
             try (PreparedStatement ps = conn.prepareStatement(sqlVaga)) {
@@ -218,6 +317,66 @@ public class VagaDao {
     }
 
 
+    public List<Vaga> pegarVagasComFiltro(ConsultaSpecification spec) {
+        // 1. Comece com a base da sua query.
+        String baseQuery = """
+                SELECT DISTINCT v.titulo
+                , v.id,
+                e.nome empresa_nome
+                FROM vaga v
+                JOIN empresa e ON e.id = v.empresa_id
+                """;
+
+        // 2. Anexe os JOINs e o WHERE gerados dinamicamente.
+        String finalQuery = baseQuery + spec.getJoins() + " WHERE " + spec.getWhereClause();
+
+        // Se não houver cláusula WHERE, removemos o "WHERE" adicionado.
+        if (spec.getWhereClause().isEmpty()) {
+            finalQuery = baseQuery + spec.getJoins();
+        }
+
+        List<Vaga> vagas = new ArrayList<>();
+
+        try (Connection conn = Conexao.conectar(); //
+             PreparedStatement stmt = conn.prepareStatement(finalQuery)) {
+
+            // 3. Preencha os parâmetros do PreparedStatement de forma segura.
+            List<Object> params = spec.getParams();
+            for (int i = 0; i < params.size(); i++) {
+                // O índice do PreparedStatement começa em 1.
+                stmt.setObject(i + 1, params.get(i));
+            }
+
+
+            // 4. Execute a query e processe os resultados.
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                   long idVaga = rs.getLong("id");
+                   String titulo = rs.getString("titulo");
+                   String nomeEmpresa = rs.getString("empresa_nome");
+
+                   Nome nome = new Nome(nomeEmpresa);
+                   Empresa empresa = new Empresa();
+                   empresa.setNome(nome);
+
+                   Vaga vaga = new Vaga();
+                   vaga.setId(idVaga);
+                   vaga.setTitulo(titulo);
+                   vaga.setEmpresa(empresa);
+
+                    vagas.add(vaga);
+                }
+
+            }
+
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao se conectar no banco de dados: " + e.getMessage());
+        }
+
+        return vagas;
+    }
+
+
     public List<Vaga> listarVagaPorEmpresa() {
         String sql = """
                 SELECT vaga.titulo AS titulo_vaga
@@ -248,77 +407,7 @@ public class VagaDao {
         } catch (SQLException e) {
             throw new ConexaoException("Erro ao listar vagas por empresa: " + e.getMessage());
         }
-    }
 
-
-    private Vaga mapearVaga(ResultSet rs) throws SQLException {
-        Vaga vaga = new Vaga();
-        long vagaId = rs.getLong("id");
-        vaga.setId(vagaId);
-
-        vaga.setDescricao(rs.getString("descricao"));
-        vaga.setTitulo(rs.getString("titulo"));
-        vaga.setDataPublicacao(rs.getTimestamp("data_publicacao").toLocalDateTime());
-        vaga.setAbertaAte(rs.getDate("aberta_ate"));
-        vaga.setModeloDeTrabalho(ModeloDeTrabalho.valueOf(rs.getString("modelo_de_trabalho")));
-        vaga.setTipoVaga(TipoVaga.valueOf(rs.getString("tipo_vaga")));
-        vaga.setAdicionadoPor(rs.getLong("adiciona_por"));
-
-        Timestamp atualizadoEmTs = rs.getTimestamp("atualizado_em");
-        if (atualizadoEmTs != null) {
-            vaga.setAtualizadoEm(atualizadoEmTs.toLocalDateTime());
-        }
-
-        // Busca os objetos relacionados
-        long empresaId = rs.getLong("empresa_id");
-        Empresa empresa = empresaDao.buscarPorId(empresaId)
-                .orElseThrow(() -> new SQLException("Dependência não encontrada: Empresa com ID " + empresaId));
-        vaga.setEmpresa(empresa);
-
-        // Usa o TagDao para buscar os requisitos
-        List<Tag> requisitos = tagDao.buscarTagsPorVagaId(vagaId);
-        vaga.setRequisitos(requisitos);
-
-        return vaga;
-    }
-
-    public List<Vaga> pegarVagasComFiltro(ConsultaSpecification spec) {
-        // 1. Comece com a base da sua query.
-        String baseQuery = "SELECT DISTINCT v.* FROM vaga v";
-
-        // 2. Anexe os JOINs e o WHERE gerados dinamicamente.
-        String finalQuery = baseQuery + spec.getJoins() + " WHERE " + spec.getWhereClause();
-
-        // Se não houver cláusula WHERE, removemos o "WHERE" adicionado.
-        if (spec.getWhereClause().isEmpty()) {
-            finalQuery = baseQuery + spec.getJoins();
-        }
-
-        List<Vaga> vagas = new ArrayList<>();
-
-        try (Connection conn = Conexao.conectar(); //
-             PreparedStatement stmt = conn.prepareStatement(finalQuery)) {
-
-            // 3. Preencha os parâmetros do PreparedStatement de forma segura.
-            List<Object> params = spec.getParams();
-            for (int i = 0; i < params.size(); i++) {
-                // O índice do PreparedStatement começa em 1.
-                stmt.setObject(i + 1, params.get(i));
-            }
-
-
-            // 4. Execute a query e processe os resultados.
-            try (ResultSet rs = stmt.executeQuery()) {
-                while (rs.next()) {
-                    vagas.add(mapearVaga(rs));
-                }
-            }
-
-        } catch (SQLException e) {
-            throw new ConexaoException("Erro ao se conectar no banco de dados");
-        }
-
-        return vagas;
     }
 
     public List<Vaga> pegarVagasPorRecrutador(long idSessao) {
@@ -355,4 +444,6 @@ public class VagaDao {
         }
         return vagas;
     }
+
+
 }

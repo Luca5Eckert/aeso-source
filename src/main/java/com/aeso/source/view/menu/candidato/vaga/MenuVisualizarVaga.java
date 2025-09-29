@@ -56,7 +56,10 @@ public class MenuVisualizarVaga extends Menu {
         System.out.println(" Tipo vaga: " + vagaResponse.tipoVaga());
         System.out.println("\n Data publicação: " + vagaResponse.dataPublicacao().format(FORMATADOR_DATA));
         System.out.println(" Aberto até: " + vagaResponse.abertaAte());
-        System.out.println("--------------------------------------------------------------------------------");
+
+        System.out.println("\n Requisitos: ");
+        vagaResponse.requisitos().forEach(tag -> System.out.println(" " + tag.getValor()));
+        System.out.println("\n--------------------------------------------------------------------------------");
         System.out.println(" 1- CANDIDATAR-SE");
         System.out.println("--------------------------------------------------------------------------------");
 

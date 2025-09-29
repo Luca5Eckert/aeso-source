@@ -1,9 +1,6 @@
 package com.aeso.source.service.vaga.mapper;
 
-import com.aeso.source.dto.vaga.VagaAdicionarRequest;
-import com.aeso.source.dto.vaga.VagaAtualizarRequest;
-import com.aeso.source.dto.vaga.VagaResponse;
-import com.aeso.source.dto.vaga.VizualizarVagasRelacionadasResponse;
+import com.aeso.source.dto.vaga.*;
 import com.aeso.source.model.vaga.Vaga;
 
 import java.time.LocalDateTime;
@@ -54,5 +51,9 @@ public class VagaMapper {
 
     public VizualizarVagasRelacionadasResponse toVizualizarVagasRelacionadasResponse(Vaga vaga) {
         return new VizualizarVagasRelacionadasResponse(vaga.getId(), vaga.getTitulo(), vaga.getEmpresa().getNome().value());
+    }
+
+    public VagaListarResponse toListarResponse(Vaga vaga) {
+        return new VagaListarResponse(vaga.getId(), vaga.getTitulo(), vaga.getEmpresa().getNome().value());
     }
 }
