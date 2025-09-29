@@ -22,4 +22,6 @@ public interface UsuarioRepository {
     void atualizar(Usuario usuario);
 
     List<Usuario> buscarUsuarios();
+
+    List<Usuario> buscarUsuarios(int limit, int offset);
 }

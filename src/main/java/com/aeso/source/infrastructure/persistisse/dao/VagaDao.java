@@ -137,6 +137,27 @@ public class VagaDao {
         return vagas;
     }
 
+    public List<Vaga> listarTodas(int limit, int offset) {
+        List<Vaga> vagas = new ArrayList<>();
+        String sql = "SELECT * FROM vaga LIMIT ? OFFSET ?";
+
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, limit);
+            ps.setInt(2, offset);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    vagas.add(mapearVaga(rs));
+                }
+            }
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao se conectar no banco de dados");
+        }
+        return vagas;
+    }
+
     public void atualizar(Vaga vaga) {
         String sqlVaga = "UPDATE vaga SET titulo = ?, descricao = ?, aberta_ate = ?, empresa_id = ?, " +
                 "modelo_de_trabalho = ?, tipo_vaga = ?, atualizado_em = CURRENT_TIMESTAMP, " +

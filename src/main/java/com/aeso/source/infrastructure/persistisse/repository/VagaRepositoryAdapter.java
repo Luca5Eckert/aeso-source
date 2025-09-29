@@ -37,6 +37,11 @@ public class VagaRepositoryAdapter implements VagaRepository {
     }
 
     @Override
+    public List<Vaga> listarVagas(int limit, int offset) {
+        return vagaDao.listarTodas(limit, offset);
+    }
+
+    @Override
     public List<Vaga> listarVagaPorEmpresa() {
         return List.of();
     }

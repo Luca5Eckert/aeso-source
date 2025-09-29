@@ -21,6 +21,8 @@ public interface EmpresaRepository {
 
     List<Empresa> buscarEmpresas();
 
+    List<Empresa> buscarEmpresas(int limit, int offset);
+
     List<Empresa> buscarEmpresasIdUsuario(long id);
 
     public boolean existeUsuarioEmEmpresa(long idUsuario, long id);

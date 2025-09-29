@@ -46,6 +46,14 @@ public class VagaController {
                 .collect(Collectors.toList());
     }
 
+    public List<VagaResponse> pegarVagas(int limit, int offset) {
+        var vagas = vagaService.listarVaga(limit, offset);
+
+        return vagas.stream()
+                .map(vagaMapper::toResponse)
+                .collect(Collectors.toList());
+    }
+
     public List<VagaResponse> pegarVagaPorEmpresa() {
         var vagas = vagaService.listaVagaPorEmpresa();
         return vagas.stream().map(vagaMapper::toResponse).toList();

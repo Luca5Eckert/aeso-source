@@ -50,4 +50,9 @@ public class UsuarioRepositoryAdapter implements UsuarioRepository {
     public List<Usuario> buscarUsuarios() {
         return usuarioDao.buscarUsuarios();
     }
+
+    @Override
+    public List<Usuario> buscarUsuarios(int limit, int offset) {
+        return usuarioDao.buscarUsuarios(limit, offset);
+    }
 }

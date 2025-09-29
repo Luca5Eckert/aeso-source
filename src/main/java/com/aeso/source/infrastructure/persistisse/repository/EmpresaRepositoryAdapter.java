@@ -49,6 +49,11 @@ public class EmpresaRepositoryAdapter implements EmpresaRepository {
     }
 
     @Override
+    public List<Empresa> buscarEmpresas(int limit, int offset) {
+        return empresaDao.buscarEmpresas(limit, offset);
+    }
+
+    @Override
     public List<Empresa> buscarEmpresasIdUsuario(long id) { return empresaDao.pegarEmpresaIdUsuario(id); }
 
 

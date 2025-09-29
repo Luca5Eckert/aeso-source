@@ -62,4 +62,8 @@ public class UsuarioService {
     public List<Usuario> buscarUsuarios() {
         return usuarioRepository.buscarUsuarios();
     }
+
+    public List<Usuario> buscarUsuarios(int limit, int offset) {
+        return usuarioRepository.buscarUsuarios(limit, offset);
+    }
 }

@@ -119,6 +119,26 @@ public class EmpresaDao {
         return empresas;
     }
 
+    public List<Empresa> buscarEmpresas(int limit, int offset) {
+        List<Empresa> empresas = new ArrayList<>();
+        String sql = "SELECT * FROM empresa LIMIT ? OFFSET ?";
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, limit);
+            ps.setInt(2, offset);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    empresas.add(mapearEmpresa(rs));
+                }
+            }
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao buscar empresas");
+        }
+        return empresas;
+    }
+
     public List<Empresa> pegarEmpresaIdUsuario(long id) {
         List<Empresa> empresas = new ArrayList<>();
         String sql = """

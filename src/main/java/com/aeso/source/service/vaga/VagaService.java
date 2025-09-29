@@ -49,6 +49,10 @@ public class VagaService {
         return vagaRepository.listarVagas();
     }
 
+    public List<Vaga> listarVaga(int limit, int offset){
+        return vagaRepository.listarVagas(limit, offset);
+    }
+
     public List<Vaga> listaVagaPorEmpresa() {
         return vagaRepository.listarVagaPorEmpresa();
     }

@@ -137,6 +137,27 @@ public class UsuarioDao {
         return usuarios;
     }
 
+    public List<Usuario> buscarUsuarios(int limit, int offset) {
+        List<Usuario> usuarios = new ArrayList<>();
+        String sql = "SELECT * FROM usuario LIMIT ? OFFSET ?";
+
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, limit);
+            ps.setInt(2, offset);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    usuarios.add(mapearUsuario(rs));
+                }
+            }
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao conectar o banco de dados");
+        }
+        return usuarios;
+    }
+
     /**
      * Método auxiliar para mapear uma linha do ResultSet para um objeto Usuario.
      * Evita repetição de código nos métodos de busca.

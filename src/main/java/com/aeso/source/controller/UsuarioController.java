@@ -54,6 +54,11 @@ public class UsuarioController {
         return usuarios.stream().map(usuarioMapper::toResponse).toList();
     }
 
+    public List<UsuarioResponse> pegarUsuarios(int limit, int offset){
+        var usuarios = usuarioService.buscarUsuarios(limit, offset);
+        return usuarios.stream().map(usuarioMapper::toResponse).toList();
+    }
+
 
 
 }
