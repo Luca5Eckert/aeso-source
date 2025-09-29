@@ -79,7 +79,7 @@ public class MenuVagasCandidatos extends Menu {
     }
 
     private void sair() {
-        System.out.println("| Saindo");
+        System.out.println("| Voltando");
         setProximoMenu(new MenuPrincipalCandidato(getLeitor(), sessaoUsuario));
     }
 
