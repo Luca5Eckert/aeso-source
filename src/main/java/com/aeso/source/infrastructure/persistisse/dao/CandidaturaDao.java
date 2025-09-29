@@ -49,6 +49,7 @@ public class CandidaturaDao {
     private static final String SELECT_BY_ID = BASE_SELECT + "WHERE c.id = ?";
     private static final String SELECT_BY_USUARIO = BASE_SELECT + "WHERE u.id = ?";
 
+
     public void adicionar(Candidatura candidatura) {
         try (Connection conn = Conexao.conectar();
              PreparedStatement stmt = conn.prepareStatement(INSERT_SQL, Statement.RETURN_GENERATED_KEYS)) {
@@ -80,6 +81,7 @@ public class CandidaturaDao {
         return Optional.empty();
     }
 
+
     public List<Candidatura> buscarCandidaturasPorIdUsuario(long idUsuario) {
         List<Candidatura> candidaturas = new ArrayList<>();
 
@@ -99,6 +101,7 @@ public class CandidaturaDao {
         return candidaturas;
     }
 
+
     public void removerPorId(long id) {
         try (Connection conn = Conexao.conectar();
              PreparedStatement stmt = conn.prepareStatement(DELETE_SQL)) {
@@ -109,6 +112,7 @@ public class CandidaturaDao {
             throw new ConexaoException("Erro ao remover candidatura por ID: " + e.getMessage());
         }
     }
+
 
     public void salvar(Candidatura candidatura) {
         if (candidatura.getId() == 0) {
