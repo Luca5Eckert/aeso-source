@@ -5,6 +5,7 @@ import com.aeso.source.dto.candidatura.CandidaturaResponse;
 import com.aeso.source.dto.vaga.VagaAdicionarRequest;
 import com.aeso.source.dto.vaga.VagaAtualizarRequest;
 import com.aeso.source.dto.vaga.VagaResponse;
+import com.aeso.source.dto.vaga.VizualizarVagasRelacionadasResponse;
 import com.aeso.source.service.vaga.VagaService;
 import com.aeso.source.service.vaga.mapper.VagaMapper;
 
@@ -56,5 +57,11 @@ public class VagaController {
     public List<VagaResponse> pegarVagasComFiltro(Filtro filtro) {
         var vagas = vagaService.pegarVagasComFiltro(filtro);
         return vagas.stream().map(vagaMapper::toResponse).toList();
+    }
+    public List<VizualizarVagasRelacionadasResponse> pegarVagasPorRecrutador(long idSessao) {
+        var vagas = vagaService.pegarVagasPorRecrutador(idSessao);
+        return vagas.stream()
+                .map(vagaMapper::toVizualizarVagasRelacionadasResponse)
+                .collect(Collectors.toList());
     }
 }

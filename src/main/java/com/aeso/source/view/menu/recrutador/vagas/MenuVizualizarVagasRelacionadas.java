@@ -1,22 +1,18 @@
 package com.aeso.source.view.menu.recrutador.vagas;
 
-import com.aeso.source.controller.EmpresaController;
 import com.aeso.source.controller.VagaController;
 import com.aeso.source.dto.vaga.VagaResponse;
+import com.aeso.source.dto.vaga.VizualizarVagasRelacionadasResponse;
 import com.aeso.source.infrastructure.util.beans.VagaBeansUtil;
-import com.aeso.source.model.empresa.Empresa;
-import com.aeso.source.model.usuario.valueobject.Nome;
-import com.aeso.source.repository.EmpresaRepository;
-import com.aeso.source.service.vaga.VagaService;
 import com.aeso.source.view.Leitor;
 import com.aeso.source.view.MenuManager;
 import com.aeso.source.view.MenuProvider;
 import com.aeso.source.view.SessaoUsuario;
 import com.aeso.source.view.menu.Menu;
+import com.aeso.source.view.menu.recrutador.MenuPrincipalRecrutador;
 
 import java.util.List;
 
-import static java.awt.SystemColor.menu;
 
 public class MenuVizualizarVagasRelacionadas extends Menu {
 
@@ -32,7 +28,7 @@ public class MenuVizualizarVagasRelacionadas extends Menu {
 
     @Override
     public void executarMenu() {
-        List<VagaResponse> vagas = vagaController.pegarVagas();
+        List<VizualizarVagasRelacionadasResponse> vagas = vagaController.pegarVagasPorRecrutador(sessaoUsuario.getIdSessao());
 
         if (vagas.isEmpty()) {
             System.out.println("| Nenhuma vaga relacionada encontrada.");
@@ -43,15 +39,15 @@ public class MenuVizualizarVagasRelacionadas extends Menu {
         menuPrincipal(vagas);
     }
 
-    private void menuPrincipal(List<VagaResponse> vagas) {
+    private void menuPrincipal(List<VizualizarVagasRelacionadasResponse> vagas) {
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" VAGAS RELACIONADAS");
         System.out.println("--------------------------------------------------------------------------------");
 
         int index = 1;
 
-        for (VagaResponse vaga : vagas) {
-            System.out.printf("%d - %s (%s)%n", index++, vaga.titulo(), vaga.empresa().getNome().value());
+        for (VizualizarVagasRelacionadasResponse vaga : vagas) {
+            System.out.printf("%d - %s (%s)%n", index++, vaga.tituloVaga(), vaga.nomeEmpresa());
         }
 
         System.out.println("0 - Voltar");
@@ -59,7 +55,9 @@ public class MenuVizualizarVagasRelacionadas extends Menu {
         int escolha = getLeitor().nextInt();
 
         if (escolha > 0 && escolha < vagas.size()) {
-            VagaResponse vagaSelecionada = vagas.get(escolha - 1);
+            VizualizarVagasRelacionadasResponse vizualizarVagasRelacionadasResponse = vagas.get(escolha - 1);
+
+            VagaResponse vagaSelecionada = vagaController.buscarVagaPorId(vizualizarVagasRelacionadasResponse.id());
             visualizarDetalhesVagas(vagaSelecionada);
         } else {
             setProximoMenu(null);
@@ -89,4 +87,26 @@ public class MenuVizualizarVagasRelacionadas extends Menu {
         }
     }
 
+    public static void main(String[] args) {
+        // Instancia do leitor
+        Leitor leitor = new Leitor();
+
+        // Sessão do usuário logado (id fictício)
+        SessaoUsuario sessaoUsuario = new SessaoUsuario(3L);
+
+        // Controller real via beans
+        VagaController vagaController = VagaBeansUtil.pegarVagaController();
+
+        // Menu principal de vagas relacionadas
+        MenuVizualizarVagasRelacionadas menuVagas =
+                new MenuVizualizarVagasRelacionadas(leitor, vagaController, sessaoUsuario);
+
+        // Provider e manager do fluxo de menus
+        MenuProvider provider = new MenuProvider(menuVagas);
+        MenuManager manager = new MenuManager(provider);
+
+        // Inicia o fluxo
+        manager.iniciarFluxo();
+    }
 }
+

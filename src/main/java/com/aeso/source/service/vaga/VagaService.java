@@ -61,4 +61,5 @@ public class VagaService {
         return vagaRepository.pegarVagasComFiltro(consultaSpecification);
     }
 
+    public List<Vaga> pegarVagasPorRecrutador(long idSessao) { return vagaRepository.pegarVagasPorRecrutador(idSessao);    }
 }

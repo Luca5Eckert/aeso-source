@@ -320,4 +320,39 @@ public class VagaDao {
 
         return vagas;
     }
+
+    public List<Vaga> pegarVagasPorRecrutador(long idSessao) {
+        List<Vaga> vagas = new ArrayList<>();
+        String sql = """
+                SELECT vaga.id
+                ,vaga.titulo
+                ,empresa.nome AS nome_empresa
+                FROM vaga
+                JOIN empresa ON vaga.empresa_id = empresa.id
+                JOIN usuario_empresa ON empresa.id = usuario_empresa.empresa_id
+                WHERE usuario_empresa.usuario_id = ?
+                """;
+
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setLong(1, idSessao);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Vaga vaga = new Vaga();
+                    vaga.setId(rs.getLong("id"));
+                    vaga.setTitulo(rs.getString("titulo"));
+                    Nome nome = new Nome(rs.getString("nome_empresa"));
+                    Empresa empresa  = new Empresa(nome);
+
+                    vaga.setEmpresa(empresa);
+                    vagas.add(vaga);
+                }
+            }
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao buscar vagas por recrutador: " + e.getMessage());
+        }
+        return vagas;
+    }
 }
