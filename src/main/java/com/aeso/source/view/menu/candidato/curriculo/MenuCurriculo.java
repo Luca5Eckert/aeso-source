@@ -39,11 +39,8 @@ public class MenuCurriculo extends Menu {
         System.out.println("                               CURRICULO");
         System.out.println("--------------------------------------------------------------------------------");
 
-        for (CurriculoResponse curriculo : curriculos){
-            System.out.println(" Formação: " + curriculo.formacao());
-            System.out.println(" Escolaridade: " + curriculo.escolaridade());
-            System.out.println(" Descrção: " + curriculo.descricao());
-        }
+        listarCurriculosDoUsuario(curriculos);
+
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" 1 - Adicionar curriculo\n 2 - Remover curriculo\n 3 - Adicionar curriculo\n 0 - Voltar");
         String entrada = getLeitor().nextLine();
@@ -102,5 +99,13 @@ public class MenuCurriculo extends Menu {
         }
 
         return null;
+    }
+
+    private void listarCurriculosDoUsuario (List<CurriculoResponse> curriculos){
+        for (CurriculoResponse curriculo : curriculos){
+            System.out.println(" Formação: " + curriculo.formacao());
+            System.out.println(" Escolaridade: " + curriculo.escolaridade());
+            System.out.println(" Descrção: " + curriculo.descricao());
+        }
     }
 }
