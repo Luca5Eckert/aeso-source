@@ -34,8 +34,16 @@ public class VagaDao {
 
     public void adicionar(Vaga vaga) {
 
-        String sqlVaga = "INSERT INTO vaga (titulo, descricao, data_publicacao, aberta_ate, empresa_id, modelo_de_trabalho, tipo_vaga, adiciona_por) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-        String sqlRequisito = "INSERT INTO requisitos (vaga_id, tag_valor) VALUES (?, ?)";
+        String sqlVaga = """
+                INSERT INTO vaga
+                (titulo, descricao, data_publicacao, aberta_ate, empresa_id, modelo_de_trabalho, tipo_vaga, adiciona_por)\s
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """;
+        String sqlRequisito = """
+                INSERT INTO requisitos
+                (vaga_id, tag_valor)
+                VALUES (?, ?)
+                """;
 
         Connection conn = null;
         try {
@@ -84,7 +92,10 @@ public class VagaDao {
 
 
     public Optional<Vaga> buscarPorId(long id) {
-        String sql = "SELECT * FROM vaga WHERE id = ?";
+        String sql = """
+                SELECT * FROM vaga
+                WHERE id = ?
+                """;
         try (Connection conn = Conexao.conectar();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setLong(1, id);
@@ -100,8 +111,15 @@ public class VagaDao {
     }
 
     public void deletar(long id) {
-        String sqlRequisitos = "DELETE FROM requisitos WHERE vaga_id = ?";
-        String sqlVaga = "DELETE FROM vaga WHERE id = ?";
+        String sqlRequisitos = """
+                DELETE FROM requisitos
+                WHERE vaga_id = ?
+                """;
+
+        String sqlVaga = """
+                DELETE FROM vaga
+                WHERE id = ?
+                """;
 
         Connection conn = null;
         try {
@@ -172,16 +190,24 @@ public class VagaDao {
     }
 
     public void atualizar(Vaga vaga) {
-        String sqlVaga = "UPDATE vaga SET titulo = ?, descricao = ?, aberta_ate = ?, empresa_id = ?, " +
-                "modelo_de_trabalho = ?, tipo_vaga = ?, atualizado_em = CURRENT_TIMESTAMP, " +
-                "atualizado_por = ? WHERE id = ?";
+        String sqlVaga = """
+                UPDATE vaga 
+                SET titulo = ?
+                , descricao = ?
+                , aberta_ate = ?
+                , empresa_id = ?
+                , modelo_de_trabalho = ?
+                , tipo_vaga = ?
+                , atualizado_em = CURRENT_TIMESTAMP
+                , atualizado_por = ? WHERE id = ?
+                """;
         String sqlDeleteRequisitos = "DELETE FROM requisitos WHERE vaga_id = ?";
         String sqlInsertRequisitos = "INSERT INTO requisitos (vaga_id, tag_valor) VALUES (?, ?)";
 
         Connection conn = null;
         try {
             conn = Conexao.conectar();
-            conn.setAutoCommit(false); // Inicia transação
+            conn.setAutoCommit(false);
 
             // 1. Atualiza os dados principais na tabela 'vaga'
             try (PreparedStatement ps = conn.prepareStatement(sqlVaga)) {
@@ -286,7 +312,13 @@ public class VagaDao {
 
     public List<Vaga> pegarVagasComFiltro(ConsultaSpecification spec) {
         // 1. Comece com a base da sua query.
-        String baseQuery = "SELECT DISTINCT v.* FROM vaga v";
+        String baseQuery = """
+                SELECT DISTINCT v.titulo
+                , v.id,
+                e.nome empresa_nome
+                FROM vaga v
+                JOIN empresa e ON e.id = v.empresa_id
+                """;
 
         // 2. Anexe os JOINs e o WHERE gerados dinamicamente.
         String finalQuery = baseQuery + spec.getJoins() + " WHERE " + spec.getWhereClause();
@@ -312,12 +344,26 @@ public class VagaDao {
             // 4. Execute a query e processe os resultados.
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
-                    vagas.add(mapearVaga(rs));
+                   long idVaga = rs.getLong("id");
+                   String titulo = rs.getString("titulo");
+                   String nomeEmpresa = rs.getString("empresa_nome");
+
+                   Nome nome = new Nome(nomeEmpresa);
+                   Empresa empresa = new Empresa();
+                   empresa.setNome(nome);
+
+                   Vaga vaga = new Vaga();
+                   vaga.setId(idVaga);
+                   vaga.setTitulo(titulo);
+                   vaga.setEmpresa(empresa);
+
+                    vagas.add(vaga);
                 }
+
             }
 
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao se conectar no banco de dados");
+            throw new ConexaoException("Erro ao se conectar no banco de dados: " + e.getMessage());
         }
 
         return vagas;
