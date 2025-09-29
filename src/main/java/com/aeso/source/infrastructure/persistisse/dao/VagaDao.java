@@ -54,6 +54,7 @@ public class VagaDao {
                 psVaga.setString(6, vaga.getModeloDeTrabalho().name());
                 psVaga.setString(7, vaga.getTipoVaga().name());
                 psVaga.setLong(8, vaga.getAdicionadoPor());
+                psVaga.setLong(9, vaga.getAdicionadoPor());
 
                 psVaga.executeUpdate();
 
@@ -81,7 +82,7 @@ public class VagaDao {
             conn.commit();
 
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao se conectar no banco de dados");
+            throw new ConexaoException("Erro ao se conectar no banco de dados: " + e.getMessage());
         }
     }
 

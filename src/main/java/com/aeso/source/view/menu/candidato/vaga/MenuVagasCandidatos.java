@@ -2,7 +2,6 @@ package com.aeso.source.view.menu.candidato.vaga;
 
 import com.aeso.source.controller.VagaController;
 import com.aeso.source.dto.filtro.Filtro;
-import com.aeso.source.dto.vaga.VagaListarResponse;
 import com.aeso.source.dto.vaga.VagaResponse;
 import com.aeso.source.infrastructure.util.ConsoleUtil;
 import com.aeso.source.infrastructure.util.beans.EmpresaBeansUtil;
@@ -23,7 +22,7 @@ public class MenuVagasCandidatos extends Menu {
 
     private final Filtro filtro;
     
-    private List<VagaListarResponse> vagasCache;
+    private List<VagaResponse> vagasCache;
 
     public MenuVagasCandidatos(Leitor leitor, VagaController vagaController, SessaoUsuario sessaoUsuario, Filtro filtro) {
         super(leitor);
@@ -55,22 +54,21 @@ public class MenuVagasCandidatos extends Menu {
 
     private void recarregarVagas() {
         vagasCache = vagaController.pegarVagasComFiltro(filtro);
-        setProximoMenu(this);
     }
 
     private void irMenuFiltro() {
         setProximoMenu(new MenuFiltroVagas(getLeitor() , vagaController, TagBeansUtil.pegarInstanciaDeTagController(), EmpresaBeansUtil.pegarInstanciaEmpresaController(), sessaoUsuario, filtro));
     }
 
-    private String chamarMenu(List<VagaListarResponse> vagasCache) {
+    private String chamarMenu(List<VagaResponse> vagasCache) {
         System.out.println("--------------------------------------------------------------------------------");
-        System.out.println("                                  Vagas");
+        System.out.println("                                 vagasCache");
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" 0 - Voltar");
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" R - Recarregar");
         System.out.println(" F - Acessar filtros aplicados ");
-        System.out.println("\n Vagas disponiveis para você, digite o número dela para mais detalhes: ");
+        System.out.println("\n vagasCache disponiveis para você, digite o número dela para mais detalhes: ");
 
         ConsoleUtil.imprimirLista(vagasCache);
 
@@ -81,22 +79,19 @@ public class MenuVagasCandidatos extends Menu {
     }
 
     private void sair() {
-        System.out.println("| Voltando");
+        System.out.println("| Saindo");
         setProximoMenu(new MenuPrincipalCandidato(getLeitor(), sessaoUsuario));
     }
 
 
-    private boolean verificarSeUsuarioEscolheuVaga(String entrada, List<VagaListarResponse> vagasCache) {
+    private boolean verificarSeUsuarioEscolheuVaga(String entrada, List<VagaResponse> vagasCache) {
         if(!NumberUtils.isCreatable(entrada)) return false;
 
         int num = Integer.parseInt(entrada);
 
         if(num <= vagasCache.size() && num > 0){
             var vagaResponse = vagasCache.get(num-1);
-
-            var vaga = vagaController.buscarVagaPorId(vagaResponse.id());
-
-            setProximoMenu(new MenuVisualizarVaga(getLeitor(), VagaBeansUtil.pegarVagaController(), vaga, sessaoUsuario, this));
+            setProximoMenu(new MenuVisualizarVaga(getLeitor(), VagaBeansUtil.pegarVagaController(), vagaResponse, sessaoUsuario, this));
             return true;
         }
 
