@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class CandidaturaDao implements CandidaturaRepository {
+public class CandidaturaDao {
 
     private static final String INSERT_SQL =
             "INSERT INTO candidatura (estado, vaga_id, curriculo_id) VALUES (?, ?, ?)";
@@ -35,6 +35,7 @@ public class CandidaturaDao implements CandidaturaRepository {
     private static final String DELETE_SQL =
             "DELETE FROM candidatura WHERE id = ?";
 
+    // SQL CORRIGIDO: Adicionando 'v.titulo' e 'v.atualizado_em' (que é um Timestamp)
     private static final String BASE_SELECT =
             "SELECT " +
                     "c.id AS cand_id, c.estado AS cand_estado, " +
@@ -49,7 +50,7 @@ public class CandidaturaDao implements CandidaturaRepository {
     private static final String SELECT_BY_ID = BASE_SELECT + "WHERE c.id = ?";
     private static final String SELECT_BY_USUARIO = BASE_SELECT + "WHERE u.id = ?";
 
-
+    
     public void adicionar(Candidatura candidatura) {
         try (Connection conn = Conexao.conectar();
              PreparedStatement stmt = conn.prepareStatement(INSERT_SQL, Statement.RETURN_GENERATED_KEYS)) {
@@ -65,7 +66,7 @@ public class CandidaturaDao implements CandidaturaRepository {
         }
     }
 
-
+    
     public Optional<Candidatura> buscarPorId(long id) {
         try (Connection conn = Conexao.conectar();
              PreparedStatement stmt = conn.prepareStatement(SELECT_BY_ID)) {
@@ -82,7 +83,7 @@ public class CandidaturaDao implements CandidaturaRepository {
         return Optional.empty();
     }
 
-
+    
     public List<Candidatura> buscarCandidaturasPorIdUsuario(long idUsuario) {
         List<Candidatura> candidaturas = new ArrayList<>();
 
@@ -102,6 +103,7 @@ public class CandidaturaDao implements CandidaturaRepository {
         return candidaturas;
     }
 
+    
     public void removerPorId(long id) {
         try (Connection conn = Conexao.conectar();
              PreparedStatement stmt = conn.prepareStatement(DELETE_SQL)) {
@@ -113,7 +115,7 @@ public class CandidaturaDao implements CandidaturaRepository {
         }
     }
 
-
+    
     public void salvar(Candidatura candidatura) {
         if (candidatura.getId() == 0) {
             throw new ConexaoException("O ID da candidatura não pode ser zero para atualizar.");
@@ -161,6 +163,9 @@ public class CandidaturaDao implements CandidaturaRepository {
         ModeloDeTrabalho modelo = ModeloDeTrabalho.valueOf(rs.getString("modelo_de_trabalho"));
         TipoVaga tipo = TipoVaga.valueOf(rs.getString("tipo_vaga"));
         long adicionadoPor = rs.getLong("adiciona_por");
+
+        // Embora 'atualizado_por' esteja no BD, ele não é usado no construtor da classe Vaga que você forneceu.
+        // long atualizadoPor = rs.getLong("atualizado_por");
 
         // CORRIGIDO: Mapeando atualizadoEm (LocalDateTime)
         Timestamp atualizadoEmTs = rs.getTimestamp("atualizado_em");
