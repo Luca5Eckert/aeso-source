@@ -153,6 +153,7 @@ public class CandidaturaDao {
     }
 
 
+
     public void salvar(Candidatura candidatura) {
         if (candidatura.getId() == 0) {
             throw new ConexaoException("O ID da candidatura não pode ser zero para atualizar.");
