@@ -19,7 +19,7 @@ public class MenuCurriculo extends Menu {
 
     private final SessaoUsuario sessaoUsuario;
 
-    public MenuCurriculo(Leitor leitor, CurriculoController curriculoController, UsuarioController usuarioController, Escolaridade escolaridade, SessaoUsuario sessaoUsuario) {
+    public MenuCurriculo(Leitor leitor, CurriculoController curriculoController, UsuarioController usuarioController, Escolaridade escolaridade, List<CurriculoResponse> curriculos, SessaoUsuario sessaoUsuario) {
         super(leitor);
         this.curriculoController = curriculoController;
         this.usuarioController = usuarioController;
@@ -29,12 +29,12 @@ public class MenuCurriculo extends Menu {
 
     @Override
     public void executarMenu() {
-       var curriculos = curriculoController.pegarCurriculoIdUsuario(sessaoUsuario.getIdSessao());
+        var curriculos = curriculoController.pegarCurriculoIdUsuario(sessaoUsuario.getIdSessao());
 
-       menuCurriculo(curriculos);
+        menuCurriculo(curriculos);
     }
 
-    private void menuCurriculo(List<CurriculoResponse> curriculos){
+    private void menuCurriculo( List<CurriculoResponse> curriculos ){
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println("                               CURRICULO");
         System.out.println("--------------------------------------------------------------------------------");
@@ -42,11 +42,12 @@ public class MenuCurriculo extends Menu {
         listarCurriculosDoUsuario(curriculos);
 
         System.out.println("--------------------------------------------------------------------------------");
-        System.out.println(" 1 - Adicionar curriculo\n 2 - Remover curriculo\n 3 - Adicionar curriculo\n 0 - Voltar");
+        System.out.println(" 1 - Adicionar curriculo\n 2 - Remover curriculo\n 0 - Voltar");
         String entrada = getLeitor().nextLine();
 
         switch (entrada){
             case "1" -> adicionarCurriculo();
+            case "2" -> removerCurriculo(curriculos);
         }
 
     }
@@ -68,6 +69,28 @@ public class MenuCurriculo extends Menu {
         return new CurriculoAdicionarRequest(formacao, descricao, escolaridade);
     }
 
+    private void removerCurriculo ( List<CurriculoResponse> curriculos ) {
+        System.out.println("--------------------------------------------------------------------------------");
+        System.out.println("                              REMOVER CURRICULO");
+        System.out.println("--------------------------------------------------------------------------------");
+
+        listarCurriculosDoUsuario(curriculos);
+
+        System.out.println("--------------------------------------------------------------------------------");
+        System.out.println(" Digite o id do curriculo que deseja remover: ");
+        String entrada = getLeitor().nextLine();
+        int indice = verificaInteiro(entrada);
+
+        if (indice >= curriculos.size()){
+            CurriculoResponse curriculoResponse = curriculos.get(indice);
+
+            curriculoController.deletarPorId(curriculoResponse.id());
+            System.out.println(" Currículo removido com sucesso!");
+        }else {
+            System.out.println(" Número inválido");
+        }
+    }
+
     private Escolaridade selecionarEscolaridade(){
 
         Escolaridade[] escolaridades = Escolaridade.values();
@@ -75,7 +98,7 @@ public class MenuCurriculo extends Menu {
             System.out.println((i + 1) + " - " + escolaridades[i].getDescricao());
         }
 
-        System.out.print("Selecione seu nivel de scolaridade: ");
+        System.out.print(" Selecione seu nivel de scolaridade: ");
 
         String entrada = getLeitor().nextLine();
         int escolaridade = verificaInteiro(entrada);
@@ -102,10 +125,19 @@ public class MenuCurriculo extends Menu {
     }
 
     private void listarCurriculosDoUsuario (List<CurriculoResponse> curriculos){
+        if (curriculos.isEmpty()){
+            System.out.println("\n Você ainda não tem curriculos");
+        }
+
+        int index = 0;
+
         for (CurriculoResponse curriculo : curriculos){
+            index ++;
+            System.out.println("-- ID: " + index + " -----------------------------------------");
             System.out.println(" Formação: " + curriculo.formacao());
             System.out.println(" Escolaridade: " + curriculo.escolaridade());
             System.out.println(" Descrção: " + curriculo.descricao());
+
         }
     }
 }
