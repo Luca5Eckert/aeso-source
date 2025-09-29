@@ -54,10 +54,6 @@ public class ConsultaProvider {
                     break;
 
                 case "empresa_id": // A chave usada no Filtro
-                    // 1. Adiciona o JOIN com a tabela 'empresa'
-                    if (tabelasJaAdicionadas.add("empresa")) {
-                        joins.append(" INNER JOIN empresa e ON v.empresa_id = e.id ");
-                    }
 
                     // 2. Adiciona a condição WHERE para filtrar pelo NOME da empresa
                     where.append("e.nome IN (")
