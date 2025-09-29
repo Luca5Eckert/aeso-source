@@ -5,9 +5,6 @@ import com.aeso.source.infrastructure.conexao.Conexao;
 import com.aeso.source.model.candidatura.Candidatura;
 import com.aeso.source.model.candidatura.enumerator.EstadoCandidatura;
 import com.aeso.source.model.curriculo.Curriculo;
-import com.aeso.source.model.candidatura.Candidatura;
-import com.aeso.source.model.candidatura.enumerator.EstadoCandidatura;
-import com.aeso.source.model.curriculo.Curriculo;
 import com.aeso.source.model.empresa.Empresa;
 import com.aeso.source.model.empresa.valueobject.Nome;
 import com.aeso.source.model.tag.Tag;
@@ -23,12 +20,10 @@ import java.util.Optional;
 
 public class VagaDao {
 
-    private final EmpresaDao empresaDao;
     private final TagDao tagDao;
 
 
     public VagaDao(){
-        this.empresaDao = new EmpresaDao();
         this.tagDao = new TagDao();
     }
 
@@ -226,6 +221,7 @@ public class VagaDao {
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao buscar candidaturas por vaga", e);
         }
+        return candidaturas;
     }
 
     public List<Vaga> listarTodas() {
@@ -321,38 +317,6 @@ public class VagaDao {
     }
 
 
-    public List<Vaga> listarVagaPorEmpresa() {
-        String sql = """
-                SELECT vaga.titulo AS titulo_vaga
-                ,empresa.nome AS nome_empresa 
-                FROM vaga JOIN empresa ON vaga.empresa_id = empresa.id;
-                """;
-
-        List<Vaga> vagas = new ArrayList<>();
-
-        try (Connection conn = Conexao.conectar();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-
-            while (rs.next()) {
-                String tituloVaga = rs.getString("titulo_vaga");
-                String nomeEmpresa = rs.getString("nome_empresa");
-
-                Empresa empresa = new Empresa();
-                empresa.setNome(new Nome(nomeEmpresa));
-                Vaga vaga = new Vaga();
-                vaga.setTitulo(tituloVaga);
-                vaga.setEmpresa(empresa);
-                vagas.add(vaga);
-            }
-
-            return vagas;
-
-        } catch (SQLException e) {
-            throw new ConexaoException("Erro ao listar vagas por empresa: " + e.getMessage());
-        }
-    }
-
     public List<Vaga> pegarVagasComFiltro(ConsultaSpecification spec) {
         // 1. Comece com a base da sua query.
         String baseQuery = """
@@ -412,40 +376,7 @@ public class VagaDao {
         return vagas;
     }
 
-    public List<Vaga> pegarVagasPorRecrutador(long idSessao) {
-        List<Vaga> vagas = new ArrayList<>();
-        String sql = """
-                SELECT vaga.id
-                ,vaga.titulo
-                ,empresa.nome AS nome_empresa
-                FROM vaga
-                JOIN empresa ON vaga.empresa_id = empresa.id
-                JOIN usuario_empresa ON empresa.id = usuario_empresa.empresa_id
-                WHERE usuario_empresa.usuario_id = ?
-                """;
 
-        try (Connection conn = Conexao.conectar();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
-            ps.setLong(1, idSessao);
-
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    Vaga vaga = new Vaga();
-                    vaga.setId(rs.getLong("id"));
-                    vaga.setTitulo(rs.getString("titulo"));
-                    Nome nome = new Nome(rs.getString("nome_empresa"));
-                    Empresa empresa  = new Empresa(nome);
-
-                    vaga.setEmpresa(empresa);
-                    vagas.add(vaga);
-                }
-            }
-        } catch (SQLException e) {
-            throw new ConexaoException("Erro ao buscar vagas por recrutador: " + e.getMessage());
-        }
-import com.aeso.source.model.empresa.valueobject.Nome;
-            throw new ConexaoException("Erro ao se conectar no banco de dados");
     public List<Vaga> listarVagaPorEmpresa() {
         String sql = """
                 SELECT vaga.titulo AS titulo_vaga
@@ -476,8 +407,7 @@ import com.aeso.source.model.empresa.valueobject.Nome;
         } catch (SQLException e) {
             throw new ConexaoException("Erro ao listar vagas por empresa: " + e.getMessage());
         }
-    }
-        return vagas;
+
     }
 
     public List<Vaga> pegarVagasPorRecrutador(long idSessao) {
