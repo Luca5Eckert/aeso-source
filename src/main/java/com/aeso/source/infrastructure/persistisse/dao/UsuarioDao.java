@@ -40,18 +40,34 @@ public class UsuarioDao {
 
     
     public Optional<Usuario> buscarPorEmail(String email) {
-        String sql = "SELECT * FROM usuario WHERE email = ?";
+        String sql = """
+                SELECT id
+                , senha
+                , tipo
+                FROM usuario
+                WHERE email = ?
+                """;
         try (Connection conn = Conexao.conectar();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, email);
+
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    return Optional.of(mapearUsuario(rs));
+                    long id = rs.getLong("id");
+                    String senha = rs.getString("senha");
+                    String tipoUsuario = rs.getString("tipo");
+
+                    Usuario usuario = new Usuario(id);
+                    usuario.setEmail(new Email(email));
+                    usuario.setSenha(senha);
+                    usuario.setTipo(TipoUsuario.valueOf(tipoUsuario));
+
+                    return Optional.of(usuario);
                 }
             }
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao conectar o banco de dados");
+            throw new ConexaoException("Erro ao conectar o banco de dados: " + e.getMessage());
         }
         return Optional.empty();
     }
