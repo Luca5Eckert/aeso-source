@@ -16,6 +16,7 @@ import com.aeso.source.repository.CurriculoRepository;
 import com.aeso.source.repository.VagaRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 public class CandidaturaService {
 
@@ -71,4 +72,7 @@ public class CandidaturaService {
         candidaturaRepository.salvar(candidatura);
     }
 
+    public List<Candidatura> pegarCandidaturasPorVaga(long idUsuario) { return candidaturaRepository.pegarCandidaturasPorVaga(idUsuario);  }
+
+    public Candidatura buscarCandidaturaPorId(long id) { return candidaturaRepository.buscarPorId(id).orElseThrow( () -> new CandidaturaException(" Candidatura não encontrada: " + id));  }
 }

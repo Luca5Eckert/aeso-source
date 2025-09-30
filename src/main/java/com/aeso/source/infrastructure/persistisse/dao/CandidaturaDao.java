@@ -66,6 +66,7 @@ public class CandidaturaDao {
     }
 
     public Optional<Candidatura> buscarPorId(long id) {
+
         try (Connection conn = Conexao.conectar();
              PreparedStatement stmt = conn.prepareStatement(SELECT_BY_ID)) {
 
@@ -111,6 +112,42 @@ public class CandidaturaDao {
         } catch (SQLException e) {
             throw new ConexaoException("Erro ao remover candidatura por ID: " + e.getMessage());
         }
+    }
+
+
+    public List<VisualizarCandidaturasRelacionadasResponse> pegarCandidaturasPorVaga(long idUsuario) {
+        List<VisualizarCandidaturasRelacionadasResponse> candidaturas = new ArrayList<>();
+
+        String sql = """
+            SELECT candidatura.id AS candidatura_id
+            ,usuario.nome AS nome_candidato
+            ,curriculo.escolaridade
+            FROM candidatura
+            JOIN curriculo ON candidatura.curriculo_id = curriculo.id
+            JOIN usuario ON curriculo.usuario_id = usuario.id
+            WHERE usuario.id = ?
+            """;
+
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setLong(1, idUsuario);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    VisualizarCandidaturasRelacionadasResponse response =
+                            new VisualizarCandidaturasRelacionadasResponse(
+                                    rs.getLong("candidatura_id"),
+                                    rs.getString("nome_candidato"),
+                                    Escolaridade.valueOf(rs.getString("escolaridade"))
+                            );
+                    candidaturas.add(response);
+                }
+            }
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao buscar candidaturas por vaga: " + e.getMessage());
+        }
+        return candidaturas;
     }
 
 

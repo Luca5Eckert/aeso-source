@@ -45,6 +45,11 @@ public class CandidaturaRepositoryAdapter implements CandidaturaRepository {
     }
 
     @Override
+    public List<Candidatura> pegarCandidaturasPorVaga(long idUsuario) {
+        return List.of();
+    }
+
+    @Override
     public boolean verificarSeUsuarioJaTemCandidaturaComVaga(long idVaga, long idUsuario) {
         return canditaduraDao.verificarSeUsuarioJaTemCandidaturaComVaga(idVaga, idUsuario);
     }
