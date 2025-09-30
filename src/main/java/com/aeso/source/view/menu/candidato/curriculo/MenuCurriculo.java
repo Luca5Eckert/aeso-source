@@ -49,7 +49,7 @@ public class MenuCurriculo extends Menu {
             case "1" -> adicionarCurriculo();
             case "2" -> removerCurriculo(curriculos);
             case "0" -> {
-                return;
+                setProximoMenu(new MenuPrincipalCandidato(getLeitor(), sessaoUsuario));
             }
             default -> System.out.println(" Opção inexistente");
         }
