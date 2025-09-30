@@ -1,12 +1,15 @@
 package com.aeso.source.view.menu.recrutador.vagas;
 
 import com.aeso.source.controller.EmpresaController;
+import com.aeso.source.controller.TagController;
 import com.aeso.source.controller.VagaController;
 import com.aeso.source.dto.empresa.EmpresaResponse;
+import com.aeso.source.dto.tag.TagResponse;
 import com.aeso.source.dto.vaga.VagaAdicionarRequest;
 import com.aeso.source.dto.vaga.VagaResponse;
 import com.aeso.source.infrastructure.util.ConsoleUtil;
 import com.aeso.source.infrastructure.util.beans.EmpresaBeansUtil;
+import com.aeso.source.infrastructure.util.beans.TagBeansUtil;
 import com.aeso.source.infrastructure.util.beans.VagaBeansUtil;
 import com.aeso.source.model.empresa.Empresa;
 import com.aeso.source.model.vaga.enumerator.ModeloDeTrabalho;
@@ -20,24 +23,23 @@ import org.apache.commons.lang3.math.NumberUtils;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.Collections;
-import java.util.Date;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 public class MenuCriarVaga extends Menu {
 
     private final VagaController vagaController;
     private final EmpresaController empresaController;
+    private final TagController tagController;
     private final SessaoUsuario sessaoUsuario;
 
     private static final SimpleDateFormat DATE_FORMATTER = new SimpleDateFormat("dd/MM/yyyy");
     private static final String FORMATO_DISPLAY = "dd/MM/yyyy";
 
-    protected MenuCriarVaga(Leitor leitor, VagaController vagaController, EmpresaController empresaController, SessaoUsuario sessaoUsuario) {
+    protected MenuCriarVaga(Leitor leitor, VagaController vagaController, EmpresaController empresaController, TagController tagController, SessaoUsuario sessaoUsuario) {
         super(leitor);
         this.vagaController = vagaController;
         this.empresaController = empresaController;
+        this.tagController = tagController;
         this.sessaoUsuario = sessaoUsuario;
     }
 
@@ -91,16 +93,48 @@ public class MenuCriarVaga extends Menu {
         TipoVaga tipoVaga = TipoVaga.pegar(getLeitor().nextInt()-1);
 
 
+        var listaRequisitos = pegarRequisitos();
+
+
         return new VagaAdicionarRequest(
-                0, // id
+                0,
                 titulo,
                 descricao,
                 dataLimite,
                 empresaID,
                 modeloDeTrabalho,
                 tipoVaga,
-                Collections.emptyList()
+                listaRequisitos
         );
+    }
+
+    private List<String> pegarRequisitos() {
+        List<TagResponse> requisitosSistema = tagController.buscarTags();
+        List<String> requisitos = new ArrayList<>();
+        boolean continuar = true;
+
+        while(continuar){
+            System.out.println("--------------------------------------------------------------");
+            System.out.println(" 1 - Adicionar Tag");
+            System.out.println(" 2 - Enviar requisitos");
+            System.out.println("--------------------------------------------------------------");
+            String entrada = getLeitor().nextLine();
+
+            switch(entrada){
+                case "2" -> continuar = false;
+                case "1" -> requisitos.add(pegarRequisito(requisitosSistema));
+            }
+        }
+
+        return requisitos;
+    }
+
+    private String pegarRequisito(List<TagResponse> requisitosSistema) {
+        ConsoleUtil.imprimirLista(requisitosSistema);
+
+        int escolhido = getLeitor().nextInt();
+
+        return requisitosSistema.get(escolhido-1).value();
     }
 
 
@@ -155,7 +189,7 @@ public class MenuCriarVaga extends Menu {
     }
 
     public static void main(String[] args) {
-        Menu menu = new MenuCriarVaga(new Leitor(), VagaBeansUtil.pegarVagaController(), EmpresaBeansUtil.pegarInstanciaEmpresaController(), new SessaoUsuario(3));
+        Menu menu = new MenuCriarVaga(new Leitor(), VagaBeansUtil.pegarVagaController(), EmpresaBeansUtil.pegarInstanciaEmpresaController(), TagBeansUtil.pegarInstanciaDeTagController(), new SessaoUsuario(3));
         menu.executarMenu();
     }
 }

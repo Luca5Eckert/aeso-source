@@ -16,6 +16,6 @@ public record VagaAdicionarRequest(
         long empresaID,
         ModeloDeTrabalho modeloDeTrabalho,
         TipoVaga tipoVaga,
-        List<Tag> requisitos
+        List<String> requisitos
 
 ){}
