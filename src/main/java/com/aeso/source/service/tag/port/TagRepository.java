@@ -15,4 +15,9 @@ public interface TagRepository {
 
     List<Tag> buscarTagsAssociadasPorUsuario(long idUsuario);
 
+    void deletarAssociacaoComUsuario(String tag, long idSessao);
+
+    boolean existeRelacaoEntreTagEUsuario(String tag, long idSessao);
+
+    void adicionarAssociacaoTagUsuario(String tag, long idSessao);
 }

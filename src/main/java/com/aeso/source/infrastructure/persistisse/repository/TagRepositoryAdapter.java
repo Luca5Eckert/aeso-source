@@ -34,4 +34,19 @@ public class TagRepositoryAdapter implements TagRepository {
     public List<Tag> buscarTagsAssociadasPorUsuario(long idUsuario) {
         return tagDao.buscarTagsAssociadasPorUsuario(idUsuario);
     }
+
+    @Override
+    public void deletarAssociacaoComUsuario(String tag, long idSessao) {
+        tagDao.deletarAssociacaoComUsuario(tag, idSessao);
+    }
+
+    @Override
+    public boolean existeRelacaoEntreTagEUsuario(String tag, long idSessao) {
+        return tagDao.existeRelacaoEntreTagEUsuario(tag, idSessao);
+    }
+
+    @Override
+    public void adicionarAssociacaoTagUsuario(String tag, long idSessao) {
+        tagDao.adicionarAssociacaoTagUsuario(tag, idSessao);
+    }
 }

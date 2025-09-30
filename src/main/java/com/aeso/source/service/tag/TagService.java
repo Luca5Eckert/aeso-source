@@ -31,4 +31,17 @@ public class TagService {
     public List<Tag> buscarTagsAssociadasEmUsuario(long id) {
         return tagRepository.buscarTagsAssociadasPorUsuario(id);
     }
+
+    public void deletarAssociacaoComUsuario(String tag, long idSessao) {
+        tagRepository.buscarPeloValor(tag).orElseThrow(() -> new TagException("Tag não existe"));
+
+        tagRepository.deletarAssociacaoComUsuario(tag, idSessao);
+    }
+
+    public void adicionarAssociacaoTagUsuario(String tag, long idSessao) {
+        if(!tagRepository.existeRelacaoEntreTagEUsuario(tag, idSessao)) throw new TagException("Relação já existe");
+
+        tagRepository.adicionarAssociacaoTagUsuario(tag, idSessao);
+
+    }
 }
