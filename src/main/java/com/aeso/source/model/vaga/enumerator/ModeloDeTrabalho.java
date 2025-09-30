@@ -10,4 +10,11 @@ public enum ModeloDeTrabalho {
     public static List<ModeloDeTrabalho> pegarLista() {
         return List.of(ModeloDeTrabalho.values());
     }
+
+    public static ModeloDeTrabalho pegar(int i) {
+        if(!(i >= 0 && i < ModeloDeTrabalho.values().length)){
+            throw new RuntimeException(" Opção sem correspondência");
+        }
+        return ModeloDeTrabalho.values()[i];
+    }
 }

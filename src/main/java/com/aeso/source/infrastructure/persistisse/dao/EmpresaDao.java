@@ -122,10 +122,10 @@ public class EmpresaDao {
     public List<Empresa> pegarEmpresaIdUsuario(long id) {
         List<Empresa> empresas = new ArrayList<>();
         String sql = """
-        SELECT e.* 
+        SELECT e.*
         FROM empresa e
-        INNER JOIN usuario u ON u.empresa_id = e.id
-        WHERE u.id = ?
+        INNER JOIN usuario_empresa ue ON ue.empresa_id = e.id
+        WHERE ue.usuario_id = ?
     """;
 
         try (Connection conn = Conexao.conectar();
@@ -139,7 +139,7 @@ public class EmpresaDao {
                 }
             }
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao buscar empresas associadas ao usuário de id " + id);
+            throw new ConexaoException("Erro ao buscar empresas associadas ao usuário de id " + e.getMessage());
         }
 
         return empresas;
