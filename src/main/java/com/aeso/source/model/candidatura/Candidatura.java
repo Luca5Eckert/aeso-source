@@ -43,12 +43,6 @@ public class Candidatura {
         this.estadoCandidatura = null;
     }
 
-    public Candidatura() {
-        this.id = 0;
-        this.curriculo = null;
-        this.vaga = null;
-        this.estadoCandidatura = null;
-    }
 
     public long getId() {
         return id;
