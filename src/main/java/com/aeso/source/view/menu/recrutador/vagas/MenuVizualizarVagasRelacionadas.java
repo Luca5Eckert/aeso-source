@@ -16,7 +16,6 @@ import java.util.List;
 
 public class MenuVizualizarVagasRelacionadas extends Menu {
 
-
     private final VagaController vagaController;
     private final SessaoUsuario sessaoUsuario;
 
@@ -32,7 +31,7 @@ public class MenuVizualizarVagasRelacionadas extends Menu {
 
         if (vagas.isEmpty()) {
             System.out.println("| Nenhuma vaga relacionada encontrada.");
-            setProximoMenu(null);
+            setProximoMenu(new MenuPrincipalRecrutador(getLeitor(), sessaoUsuario));
             return;
         }
 
@@ -41,7 +40,9 @@ public class MenuVizualizarVagasRelacionadas extends Menu {
 
     private void menuPrincipal(List<VizualizarVagasRelacionadasResponse> vagas) {
         System.out.println("--------------------------------------------------------------------------------");
-        System.out.println(" VAGAS RELACIONADAS");
+        System.out.println("                           VAGAS RELACIONADAS");
+        System.out.println("--------------------------------------------------------------------------------");
+        System.out.println("0 - Voltar");
         System.out.println("--------------------------------------------------------------------------------");
 
         int index = 1;
@@ -50,23 +51,22 @@ public class MenuVizualizarVagasRelacionadas extends Menu {
             System.out.printf("%d - %s (%s)%n", index++, vaga.tituloVaga(), vaga.nomeEmpresa());
         }
 
-        System.out.println("0 - Voltar");
 
         int escolha = getLeitor().nextInt();
 
-        if (escolha > 0 && escolha < vagas.size()) {
+        if (escolha > 0 && escolha <= vagas.size()) {
             VizualizarVagasRelacionadasResponse vizualizarVagasRelacionadasResponse = vagas.get(escolha - 1);
 
             VagaResponse vagaSelecionada = vagaController.buscarVagaPorId(vizualizarVagasRelacionadasResponse.id());
             visualizarDetalhesVagas(vagaSelecionada);
         } else {
-            setProximoMenu(null);
+            setProximoMenu(new MenuPrincipalRecrutador(getLeitor(), sessaoUsuario));
         }
     }
 
     private void visualizarDetalhesVagas(VagaResponse vaga) {
         System.out.println("--------------------------------------------------------------------------------");
-        System.out.println("Detalhes da Vaga");
+        System.out.println("                           Detalhes da Vaga");
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println("Título: " + vaga.titulo());
         System.out.println("Empresa: " + vaga.empresa().getNome().value());
