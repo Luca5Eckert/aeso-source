@@ -65,9 +65,6 @@ public class ConsultaProvider {
                     break;
 
                 case "tag_valor":
-                    if (tabelasJaAdicionadas.add("requisitos")) {
-                        joins.append(" INNER JOIN requisitos r ON v.id = r.vaga_id ");
-                    }
                     where.append("r.tag_valor IN (")
                             .append(gerarPlaceholders(valores.size()))
                             .append(")");
