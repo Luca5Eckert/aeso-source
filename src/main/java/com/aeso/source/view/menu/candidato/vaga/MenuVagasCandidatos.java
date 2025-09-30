@@ -34,7 +34,7 @@ public class MenuVagasCandidatos extends Menu {
     @Override
     public void executarMenu() {
         if(vagasCache == null || vagasCache.isEmpty()){
-            vagasCache = vagaController.pegarVagasComFiltro(filtro);
+            vagasCache = vagaController.pegarVagasComFiltro(filtro, sessaoUsuario.getIdSessao());
         }
 
         var entrada = chamarMenu(vagasCache);
@@ -53,7 +53,7 @@ public class MenuVagasCandidatos extends Menu {
     }
 
     private void recarregarVagas() {
-        vagasCache = vagaController.pegarVagasComFiltro(filtro);
+        vagasCache = vagaController.pegarVagasComFiltro(filtro, sessaoUsuario.getIdSessao());
         setProximoMenu(this);
     }
 

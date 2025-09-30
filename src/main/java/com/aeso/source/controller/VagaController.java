@@ -58,8 +58,8 @@ public class VagaController {
                 .map(vagaMapper::toVizualizarVagasRelacionadasResponse)
                 .collect(Collectors.toList());
     }
-    public List<VagaListarResponse> pegarVagasComFiltro(Filtro filtro) {
-        var vagas = vagaService.pegarVagasComFiltro(filtro);
+    public List<VagaListarResponse> pegarVagasComFiltro(Filtro filtro,long idUsuario) {
+        var vagas = vagaService.pegarVagasComFiltro(filtro, idUsuario);
         return vagas.stream().map(vagaMapper::toListarResponse).toList();
     }
 }

@@ -46,8 +46,8 @@ public class VagaRepositoryAdapter implements VagaRepository {
     }
 
     @Override
-    public List<Vaga> pegarVagasComFiltro(ConsultaSpecification consultaSpecification) {
-        return vagaDao.pegarVagasComFiltro(consultaSpecification);
+    public List<Vaga> pegarVagasComFiltro(ConsultaSpecification consultaSpecification, long idUsuario) {
+        return vagaDao.pegarVagasComFiltro(consultaSpecification, idUsuario);
     }
 
     @Override

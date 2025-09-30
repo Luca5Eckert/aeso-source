@@ -317,60 +317,77 @@ public class VagaDao {
     }
 
 
-    public List<Vaga> pegarVagasComFiltro(ConsultaSpecification spec) {
-        // 1. Comece com a base da sua query.
+    public List<Vaga> pegarVagasComFiltro(ConsultaSpecification spec, long usuarioId) {
+
         String baseQuery = """
-                SELECT DISTINCT v.titulo
-                , v.id,
-                e.nome empresa_nome
-                FROM vaga v
-                JOIN empresa e ON e.id = v.empresa_id
-                """;
+            SELECT
+                v.id,
+                v.titulo,
+                e.nome AS empresa_nome,
+                -- Contamos as correspondências bem-sucedidas com as tags do usuário.
+                COUNT(ut.usuario_id) AS match_score
+            FROM
+                vaga v
+            JOIN
+                empresa e ON v.empresa_id = e.id
+            LEFT JOIN
+                -- Pega todos os requisitos (tags) de cada vaga
+                requisitos r ON v.id = r.vaga_id
+            LEFT JOIN
+                -- Compara os requisitos da vaga com as tags do usuário específico
+                usuario_tag ut ON r.tag_valor = ut.tag_valor AND ut.usuario_id = ?
+            """;
 
-        // 2. Anexe os JOINs e o WHERE gerados dinamicamente.
-        String finalQuery = baseQuery + spec.getJoins() + " WHERE " + spec.getWhereClause();
-
-        // Se não houver cláusula WHERE, removemos o "WHERE" adicionado.
-        if (spec.getWhereClause().isEmpty()) {
-            finalQuery = baseQuery + spec.getJoins();
+        String joinsEWhere = spec.getJoins();
+        if (!spec.getWhereClause().isEmpty()) {
+            joinsEWhere += " WHERE " + spec.getWhereClause();
         }
+
+        String finalQuery = baseQuery
+                + joinsEWhere
+                + """
+                        GROUP BY
+                            v.id, v.titulo, e.nome
+                        ORDER BY
+                            match_score DESC, -- Ordena pelo maior score primeiro
+                            v.data_publicacao DESC -- Como critério de desempate, mostra as mais novas
+                        """;
 
         List<Vaga> vagas = new ArrayList<>();
 
-        try (Connection conn = Conexao.conectar(); //
+        try (Connection conn = Conexao.conectar();
              PreparedStatement stmt = conn.prepareStatement(finalQuery)) {
 
-            // 3. Preencha os parâmetros do PreparedStatement de forma segura.
+            int paramIndex = 1;
+
+            stmt.setLong(paramIndex++, usuarioId);
+
             List<Object> params = spec.getParams();
-            for (int i = 0; i < params.size(); i++) {
-                // O índice do PreparedStatement começa em 1.
-                stmt.setObject(i + 1, params.get(i));
+            for (Object param : params) {
+                stmt.setObject(paramIndex++, param);
             }
 
-
-            // 4. Execute a query e processe os resultados.
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
-                   long idVaga = rs.getLong("id");
-                   String titulo = rs.getString("titulo");
-                   String nomeEmpresa = rs.getString("empresa_nome");
+                    long idVaga = rs.getLong("id");
+                    String titulo = rs.getString("titulo");
+                    String nomeEmpresa = rs.getString("empresa_nome");
 
-                   Nome nome = new Nome(nomeEmpresa);
-                   Empresa empresa = new Empresa();
-                   empresa.setNome(nome);
+                    Nome nome = new Nome(nomeEmpresa);
+                    Empresa empresa = new Empresa();
+                    empresa.setNome(nome);
 
-                   Vaga vaga = new Vaga();
-                   vaga.setId(idVaga);
-                   vaga.setTitulo(titulo);
-                   vaga.setEmpresa(empresa);
+                    Vaga vaga = new Vaga();
+                    vaga.setId(idVaga);
+                    vaga.setTitulo(titulo);
+                    vaga.setEmpresa(empresa);
 
                     vagas.add(vaga);
                 }
-
             }
 
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao se conectar no banco de dados: " + e.getMessage());
+            throw new ConexaoException("Erro ao buscar vagas com filtro e ordenação por relevância: " + e.getMessage());
         }
 
         return vagas;
