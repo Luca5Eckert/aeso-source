@@ -19,6 +19,7 @@ import com.aeso.source.view.SessaoUsuario;
 import com.aeso.source.view.menu.Menu;
 import com.aeso.source.view.menu.MenuGeral;
 import com.aeso.source.view.menu.candidato.vaga.MenuVisualizarVaga;
+import com.aeso.source.view.menu.recrutador.MenuPrincipalRecrutador;
 import org.apache.commons.lang3.math.NumberUtils;
 
 import java.text.ParseException;
@@ -35,7 +36,7 @@ public class MenuCriarVaga extends Menu {
     private static final SimpleDateFormat DATE_FORMATTER = new SimpleDateFormat("dd/MM/yyyy");
     private static final String FORMATO_DISPLAY = "dd/MM/yyyy";
 
-    protected MenuCriarVaga(Leitor leitor, VagaController vagaController, EmpresaController empresaController, TagController tagController, SessaoUsuario sessaoUsuario) {
+    public MenuCriarVaga(Leitor leitor, VagaController vagaController, EmpresaController empresaController, TagController tagController, SessaoUsuario sessaoUsuario) {
         super(leitor);
         this.vagaController = vagaController;
         this.empresaController = empresaController;
@@ -48,21 +49,21 @@ public class MenuCriarVaga extends Menu {
         var vagaAdicionarRequest = chamarMenu();
 
         if (vagaAdicionarRequest == null) {
-            System.out.println("Cancelando a criação da vaga");
-            setProximoMenu(new MenuGeral(getLeitor()));
+            System.out.println("| Cancelando a criação da vaga");
+            setProximoMenu(new MenuPrincipalRecrutador(getLeitor(), sessaoUsuario));
             return;
         }
 
         vagaController.adicionarVaga(vagaAdicionarRequest);
 
-        System.out.println("Vaga criada com sucesso");
-        System.out.println("-----------------------------------------------------------------------------------------------");
+        System.out.println("| Vaga criada com sucesso");
+        System.out.println("--------------------------------------------------------------------------------");
     }
 
     private VagaAdicionarRequest chamarMenu() {
-        System.out.println("--------------------------------------------------------------------------------------------");
-        System.out.println("                                     MENU CRIAR VAGA                                        ");
-        System.out.println("--------------------------------------------------------------------------------------------");
+        System.out.println("--------------------------------------------------------------------------------");
+        System.out.println("                           MENU CRIAR VAGA");
+        System.out.println("--------------------------------------------------------------------------------");
 
         long idRecrutador = sessaoUsuario.getIdSessao();
 
@@ -114,10 +115,10 @@ public class MenuCriarVaga extends Menu {
         boolean continuar = true;
 
         while(continuar){
-            System.out.println("--------------------------------------------------------------");
+            System.out.println("--------------------------------------------------------------------------------");
             System.out.println(" 1 - Adicionar Tag");
             System.out.println(" 2 - Enviar requisitos");
-            System.out.println("--------------------------------------------------------------");
+            System.out.println("--------------------------------------------------------------------------------");
             String entrada = getLeitor().nextLine();
 
             switch(entrada){
@@ -148,12 +149,12 @@ public class MenuCriarVaga extends Menu {
         }
 
         System.out.println(" [0] Cancelar");
-        System.out.println("--------------------------------------------------------------------------------------------");
+        System.out.println("--------------------------------------------------------------------------------");
         System.out.println("Selecione a empresa para a vaga:");
 
         ConsoleUtil.imprimirLista(empresas);
 
-        System.out.println("--------------------------------------------------------------------------------------------");
+        System.out.println("--------------------------------------------------------------------------------");
 
         String entrada = getLeitor().nextLine();
 
@@ -188,8 +189,5 @@ public class MenuCriarVaga extends Menu {
         return num <= lista.size() && num > 0;
     }
 
-    public static void main(String[] args) {
-        Menu menu = new MenuCriarVaga(new Leitor(), VagaBeansUtil.pegarVagaController(), EmpresaBeansUtil.pegarInstanciaEmpresaController(), TagBeansUtil.pegarInstanciaDeTagController(), new SessaoUsuario(3));
-        menu.executarMenu();
-    }
+
 }
