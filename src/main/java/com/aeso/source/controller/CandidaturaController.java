@@ -38,11 +38,8 @@ public class CandidaturaController {
 
 
 
-    public List<VisualizarCandidaturasRelacionadasResponse> pegarCandidaturasPorVaga (long idUsuario) {
-        var candidaturas = candidaturaService.pegarCandidaturasPorVaga(idUsuario);
-        return candidaturas.stream()
-                .map(candidaturaMapper::toVisualizarCandidaturasRelacionadasResponse)
-                .collect(Collectors.toList());
+    public List<VisualizarCandidaturasRelacionadasResponse> pegarCandidaturasPorVaga (long idVaga) {
+        return candidaturaService.pegarCandidaturasPorVaga(idVaga);
     }
 
     public CandidaturaResponse buscarCandidaturaPorId (long idUsuario) {
