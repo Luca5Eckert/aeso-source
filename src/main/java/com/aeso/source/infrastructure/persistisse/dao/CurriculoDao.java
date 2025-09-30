@@ -1,7 +1,9 @@
 package com.aeso.source.infrastructure.persistisse.dao;
 
+import com.aeso.source.dto.curriculo.VisualizarCurriculoResponse;
 import com.aeso.source.exception.ConexaoException;
 import com.aeso.source.infrastructure.conexao.Conexao;
+import com.aeso.source.model.candidatura.enumerator.EstadoCandidatura;
 import com.aeso.source.model.curriculo.Curriculo;
 import com.aeso.source.model.curriculo.enumerator.Escolaridade;
 import com.aeso.source.model.usuario.Usuario;
@@ -182,7 +184,50 @@ public class CurriculoDao {
         return curriculos;
     }
 
-  
+    public List<VisualizarCurriculoResponse> pegarCurriculo(long idUsuario) {
+        List<VisualizarCurriculoResponse> candidaturas = new ArrayList<>();
+
+        String sql = """
+                SELECT curriculo.id AS curriculo_id
+                ,vaga.titulo AS titulo_vaga
+                ,usuario.nome AS nome_usuario
+                ,curriculo.formacao
+                ,curriculo.escolaridade
+                ,curriculo.descricao
+                ,candidatura.estado
+                FROM candidatura
+                JOIN vaga ON candidatura.vaga_id = vaga.id
+                JOIN curriculo ON candidatura.curriculo_id = curriculo.id
+                JOIN usuario ON curriculo.usuario_id = usuario.id
+                WHERE usuario.id = ?
+                """;
+
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setLong(1, idUsuario);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    VisualizarCurriculoResponse response =
+                            new VisualizarCurriculoResponse(
+                                    rs.getLong("curiculo_id"),
+                                    rs.getString("titulo_vaga"),
+                                    rs.getString("nome_usuario"),
+                                    rs.getString("formacao"),
+                                    Escolaridade.valueOf(rs.getString("escolaridade")),
+                                    rs.getString("descricao"),
+                                    EstadoCandidatura.valueOf("estado")
+                            );
+                    candidaturas.add(response);
+                }
+            }
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao buscar candidaturas por usuário: " + e.getMessage());
+        }
+        return candidaturas;
+    }
+
     private Curriculo mapearCurriculo(ResultSet rs) throws SQLException {
         Usuario usuario = mapearUsuario(rs);
 

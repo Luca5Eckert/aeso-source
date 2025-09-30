@@ -1,5 +1,6 @@
 package com.aeso.source.service.curriculo;
 
+import com.aeso.source.dto.curriculo.VisualizarCurriculoResponse;
 import com.aeso.source.model.curriculo.exception.CurriculoException;
 import com.aeso.source.repository.CurriculoRepository;
 import com.aeso.source.model.curriculo.Curriculo;
@@ -43,5 +44,6 @@ public class CurriculoService {
         return curriculoRepository.buscarCurriculoIdUsuario(usuario_id);
     }
 
+    public List<VisualizarCurriculoResponse> pegarCurriculoPorCandidatura(long idCurriculo) { return curriculoRepository.pegarCurriculoPorCandidatura(idCurriculo);   }
 }
 
