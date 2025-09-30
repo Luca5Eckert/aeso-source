@@ -2,6 +2,7 @@ package com.aeso.source.service.candidatura;
 
 import com.aeso.source.dto.candidatura.CandidaturaAdicionarRequest;
 import com.aeso.source.dto.candidatura.CandidaturaAlterarStatusRequest;
+import com.aeso.source.dto.candidatura.VisualizarCandidaturasRelacionadasResponse;
 import com.aeso.source.model.candidatura.Candidatura;
 import com.aeso.source.model.candidatura.enumerator.EstadoCandidatura;
 import com.aeso.source.model.candidatura.exception.CandidaturaException;
@@ -72,7 +73,7 @@ public class CandidaturaService {
         candidaturaRepository.salvar(candidatura);
     }
 
-    public List<Candidatura> pegarCandidaturasPorVaga(long idUsuario) { return candidaturaRepository.pegarCandidaturasPorVaga(idUsuario);  }
+    public List<VisualizarCandidaturasRelacionadasResponse> pegarCandidaturasPorVaga(long idUsuario) { return candidaturaRepository.pegarCandidaturasPorVaga(idUsuario);  }
 
     public Candidatura buscarCandidaturaPorId(long id) { return candidaturaRepository.buscarPorId(id).orElseThrow( () -> new CandidaturaException(" Candidatura não encontrada: " + id));  }
 }
