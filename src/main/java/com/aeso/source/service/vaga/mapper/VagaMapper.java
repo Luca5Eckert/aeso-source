@@ -1,6 +1,7 @@
 package com.aeso.source.service.vaga.mapper;
 
 import com.aeso.source.dto.vaga.*;
+import com.aeso.source.model.tag.Tag;
 import com.aeso.source.model.vaga.Vaga;
 
 import java.time.LocalDateTime;
@@ -20,7 +21,7 @@ public class VagaMapper {
         vaga.setAbertaAte(vagaAdicionarRequest.abertaAte());
         vaga.setModeloDeTrabalho(vagaAdicionarRequest.modeloDeTrabalho());
         vaga.setTipoVaga(vagaAdicionarRequest.tipoVaga());
-        vaga.setRequisitos(vagaAdicionarRequest.requisitos());
+        vaga.setRequisitos(vagaAdicionarRequest.requisitos().stream().map(Tag::new).toList());
 
         return vaga;
     }
