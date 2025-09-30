@@ -203,7 +203,7 @@ public class MenuFiltroVagas extends Menu {
 
     public static void main(String[] args) {
 
-        MenuManager menuManager = new MenuManager(new MenuProvider(new MenuFiltroVagas(new Leitor(), VagaBeansUtil.pegarVagaController(), TagBeansUtil.pegarInstanciaDeTagController(), EmpresaBeansUtil.pegarInstanciaEmpresaController(), new SessaoUsuario(1), new Filtro(new HashMap<>()))));
+        MenuManager menuManager = new MenuManager(new MenuProvider(new MenuFiltroVagas(new Leitor(), VagaBeansUtil.pegarVagaController(), TagBeansUtil.pegarInstanciaDeTagController(), EmpresaBeansUtil.pegarInstanciaEmpresaController(), new SessaoUsuario(1L), new Filtro(new HashMap<>()))));
         menuManager.iniciarFluxo();
     }
 

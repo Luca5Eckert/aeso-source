@@ -55,5 +55,10 @@ public class VagaRepositoryAdapter implements VagaRepository {
         return vagaDao.pegarVagasPorRecrutador(idSessao);
     }
 
+    @Override
+    public boolean existeComId(long id) {
+        return vagaDao.existeComId(id);
+    }
+
 
 }

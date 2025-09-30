@@ -20,4 +20,5 @@ public interface CurriculoRepository {
 
     List<Curriculo> buscarCurriculoIdUsuario( long usuario_id);
 
+    boolean existeComId(long l);
 }

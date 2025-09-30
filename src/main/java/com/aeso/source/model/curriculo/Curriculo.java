@@ -24,6 +24,10 @@ public class Curriculo {
         this.id = -1;
     }
 
+    public Curriculo(long id) {
+        this.id = id;
+    }
+
     public long getId() {
         return id;
     }

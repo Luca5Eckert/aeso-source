@@ -49,4 +49,9 @@ public class CurriculoRepositoryAdapter implements CurriculoRepository {
     public List<Curriculo> buscarCurriculoIdUsuario(long usuarioId) {
         return curriculoDao.buscarCurriculoIdUsuario(usuarioId);
     }
+
+    @Override
+    public boolean existeComId(long id) {
+        return curriculoDao.existeComId(id);
+    }
 }
