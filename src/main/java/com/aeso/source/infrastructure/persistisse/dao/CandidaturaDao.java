@@ -49,10 +49,6 @@ public class CandidaturaDao {
     private static final String SELECT_BY_ID = BASE_SELECT + "WHERE c.id = ?";
     private static final String SELECT_BY_USUARIO = BASE_SELECT + "WHERE u.id = ?";
 
-<<<<<<< HEAD
-=======
-    
->>>>>>> 261607adb56b4ae1eb3443d085bdc03fbc0a6a16
     public void adicionar(Candidatura candidatura) {
         try (Connection conn = Conexao.conectar();
              PreparedStatement stmt = conn.prepareStatement(INSERT_SQL, Statement.RETURN_GENERATED_KEYS)) {
@@ -68,10 +64,6 @@ public class CandidaturaDao {
         }
     }
 
-<<<<<<< HEAD
-=======
-    
->>>>>>> 261607adb56b4ae1eb3443d085bdc03fbc0a6a16
     public Optional<Candidatura> buscarPorId(long id) {
         try (Connection conn = Conexao.conectar();
              PreparedStatement stmt = conn.prepareStatement(SELECT_BY_ID)) {
@@ -88,11 +80,6 @@ public class CandidaturaDao {
         return Optional.empty();
     }
 
-<<<<<<< HEAD
-
-=======
-    
->>>>>>> 261607adb56b4ae1eb3443d085bdc03fbc0a6a16
     public List<Candidatura> buscarCandidaturasPorIdUsuario(long idUsuario) {
         List<Candidatura> candidaturas = new ArrayList<>();
 
@@ -112,11 +99,6 @@ public class CandidaturaDao {
         return candidaturas;
     }
 
-<<<<<<< HEAD
-
-=======
-    
->>>>>>> 261607adb56b4ae1eb3443d085bdc03fbc0a6a16
     public void removerPorId(long id) {
         try (Connection conn = Conexao.conectar();
              PreparedStatement stmt = conn.prepareStatement(DELETE_SQL)) {
@@ -128,11 +110,6 @@ public class CandidaturaDao {
         }
     }
 
-<<<<<<< HEAD
-
-=======
-    
->>>>>>> 261607adb56b4ae1eb3443d085bdc03fbc0a6a16
     public void salvar(Candidatura candidatura) {
         if (candidatura.getId() == 0) {
             throw new ConexaoException("O ID da candidatura não pode ser zero para atualizar.");

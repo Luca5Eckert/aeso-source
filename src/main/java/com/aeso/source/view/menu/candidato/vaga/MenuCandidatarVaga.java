@@ -10,7 +10,7 @@ import com.aeso.source.infrastructure.util.beans.VagaBeansUtil;
 import com.aeso.source.view.Leitor;
 import com.aeso.source.view.SessaoUsuario;
 import com.aeso.source.view.menu.Menu;
-import com.aeso.source.view.menu.candidato.MenuCurriculo;
+import com.aeso.source.view.menu.candidato.curriculo.MenuCurriculo;
 import org.apache.commons.lang3.math.NumberUtils;
 
 import java.util.List;
