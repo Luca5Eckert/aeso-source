@@ -6,7 +6,7 @@ public record VagaListarResponse(long id,
 
     @Override
     public String toString() {
-        return titulo + "    | " + nomeEmpresa;
+        return titulo + "    (" + nomeEmpresa + ")";
     }
 }
 

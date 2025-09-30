@@ -24,7 +24,6 @@ public class ConsultaProvider {
         StringBuilder joins = new StringBuilder();
         StringBuilder where = new StringBuilder();
         List<Object> params = new ArrayList<>();
-        Set<String> tabelasJaAdicionadas = new HashSet<>();
 
         for (var entry : filtrosMap.entrySet()) {
             String tipoFiltro = entry.getKey();
@@ -34,7 +33,7 @@ public class ConsultaProvider {
                 continue;
             }
 
-            if (where.length() > 0) {
+            if (!where.isEmpty()) {
                 where.append(" AND ");
             }
 
@@ -65,9 +64,6 @@ public class ConsultaProvider {
                     break;
 
                 case "tag_valor":
-                    if (tabelasJaAdicionadas.add("requisitos")) {
-                        joins.append(" INNER JOIN requisitos r ON v.id = r.vaga_id ");
-                    }
                     where.append("r.tag_valor IN (")
                             .append(gerarPlaceholders(valores.size()))
                             .append(")");

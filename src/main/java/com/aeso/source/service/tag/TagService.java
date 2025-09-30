@@ -39,7 +39,7 @@ public class TagService {
     }
 
     public void adicionarAssociacaoTagUsuario(String tag, long idSessao) {
-        if(!tagRepository.existeRelacaoEntreTagEUsuario(tag, idSessao)) throw new TagException("Relação já existe");
+        if(tagRepository.existeRelacaoEntreTagEUsuario(tag, idSessao)) throw new TagException("Relação já existe");
 
         tagRepository.adicionarAssociacaoTagUsuario(tag, idSessao);
 

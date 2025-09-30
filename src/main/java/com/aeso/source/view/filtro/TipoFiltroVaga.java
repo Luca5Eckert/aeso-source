@@ -8,36 +8,43 @@ import java.util.List;
 import java.util.Arrays;
 
 public enum TipoFiltroVaga {
-    MODELO_DE_TRABALHO("modelo_de_trabalho") {
+    MODELO_DE_TRABALHO("Modelo de Trabalho", "modelo_de_trabalho") {
         @Override
         public List<?> obterOpcoes(FiltroContexto contexto) {
             return ModeloDeTrabalho.pegarLista();
         }
     },
 
-    TIPO_VAGA("tipo_vaga") {
+    TIPO_VAGA("Tipo Vaga", "tipo_vaga") {
         @Override
         public List<?> obterOpcoes(FiltroContexto contexto) {
             return TipoVaga.pegarLista();
         }
     },
-    TAGS("tag_valor") {
+    TAGS("Tags", "tag_valor") {
         @Override
         public List<?> obterOpcoes(FiltroContexto contexto) {
             return contexto.getTagController().buscarTags();
         }
     },
-    EMPRESAS("empresa_id") {
+    EMPRESAS("Empresa", "empresa_id") {
         @Override
         public List<?> obterOpcoes(FiltroContexto contexto) {
             return contexto.getEmpresaController().pegarEmpresas();
         }
     };
 
+    private final String escrito;
     private final String bancoDados;
 
-    TipoFiltroVaga(String bancoDados) {
+    TipoFiltroVaga(String escrito, String bancoDados) {
+        this.escrito = escrito;
         this.bancoDados = bancoDados;
+    }
+
+    @Override
+    public String toString() {
+        return escrito;
     }
 
     public String getBancoDados() {

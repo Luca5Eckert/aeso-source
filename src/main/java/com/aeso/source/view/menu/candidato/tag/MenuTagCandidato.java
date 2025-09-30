@@ -16,7 +16,7 @@ public class MenuTagCandidato extends Menu {
     private final SessaoUsuario sessaoUsuario;
     private final TagController tagController;
 
-    protected MenuTagCandidato(Leitor leitor, SessaoUsuario sessaoUsuario, TagController tagController) {
+    public MenuTagCandidato(Leitor leitor, SessaoUsuario sessaoUsuario, TagController tagController) {
         super(leitor);
         this.sessaoUsuario = sessaoUsuario;
         this.tagController = tagController;
@@ -32,7 +32,6 @@ public class MenuTagCandidato extends Menu {
             case "2" -> adicionarTag();
         }
 
-        setProximoMenu(this);
 
     }
 
@@ -40,7 +39,7 @@ public class MenuTagCandidato extends Menu {
         var tags = tagController.buscarTags();
 
         System.out.println("--------------------------------------------------------------------------------");
-        System.out.println("                               TAGS" );
+        System.out.println("                               PREFERÊNCIA" );
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" 0 - Voltar");
         System.out.println("--------------------------------------------------------------------------------");
@@ -55,8 +54,10 @@ public class MenuTagCandidato extends Menu {
         if(verificarSeUsuarioSelecionouTag(entrada, tags)){
             var tag = tags.get(Integer.parseInt(entrada)-1);
             tagController.adicionarAssociacaoTagUsuario(tag.toString(), sessaoUsuario.getIdSessao());
-            System.out.println(" Tag adicionada com sucesso");
+            System.out.println(" Preferência adicionada com sucesso");
         }
+
+        setProximoMenu(this);
 
     }
 
@@ -82,6 +83,7 @@ public class MenuTagCandidato extends Menu {
             System.out.println(" Tag apagada com sucesso");
         }
 
+        setProximoMenu(this);
     }
 
     private boolean verificarSeUsuarioSelecionouTag(String entrada, List<?> lista) {
@@ -99,12 +101,12 @@ public class MenuTagCandidato extends Menu {
 
     private String chamarMenu() {
         System.out.println("--------------------------------------------------------------------------------");
-        System.out.println("                               ADICIONAR TAG" );
+        System.out.println("                               PREFERÊNCIA" );
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" 0- Sair");
         System.out.println("--------------------------------------------------------------------------------");
-        System.out.println(" 1- Visualizar Tag associadas");
-        System.out.println(" 2- Adicionar Tag");
+        System.out.println(" 1- Visualizar preferências associadas");
+        System.out.println(" 2- Adicionar preferências");
         System.out.println("--------------------------------------------------------------------------------");
 
         return getLeitor().nextLine();
