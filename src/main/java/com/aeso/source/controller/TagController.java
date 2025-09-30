@@ -38,5 +38,11 @@ public class TagController {
     }
 
 
+    public void deletarAssociacaoComUsuario(String tag, long idSessao) {
+        tagService.deletarAssociacaoComUsuario(tag, idSessao);
+    }
 
+    public void adicionarAssociacaoTagUsuario(String tag, long idSessao) {
+        tagService.adicionarAssociacaoTagUsuario(tag, idSessao);
+    }
 }

@@ -104,4 +104,61 @@ public class TagDao {
         }
         return requisitos;
     }
+
+    /**
+     * Remove a associação entre uma tag específica e um usuário.
+     * @param tagValor O valor da tag a ser desassociada.
+     * @param idUsuario O ID do usuário.
+     */
+    public void deletarAssociacaoComUsuario(String tagValor, long idUsuario) {
+        String sql = "DELETE FROM usuario_tag WHERE tag_valor = ? AND usuario_id = ?";
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, tagValor);
+            ps.setLong(2, idUsuario);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao deletar associação entre tag e usuário: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Adiciona uma nova associação entre uma tag e um usuário.
+     * @param tagValor O valor da tag a ser associada.
+     * @param idUsuario O ID do usuário.
+     */
+    public void adicionarAssociacaoTagUsuario(String tagValor, long idUsuario) {
+        String sql = "INSERT INTO usuario_tag (tag_valor, usuario_id) VALUES (?, ?)";
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, tagValor);
+            ps.setLong(2, idUsuario);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao adicionar associação entre tag e usuário: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Verifica se já existe uma associação entre uma tag e um usuário.
+     * @param tagValor O valor da tag.
+     * @param idUsuario O ID do usuário.
+     * @return true se a relação existir, false caso contrário.
+     */
+    public boolean existeRelacaoEntreTagEUsuario(String tagValor, long idUsuario) {
+        String sql = "SELECT 1 FROM usuario_tag WHERE tag_valor = ? AND usuario_id = ? LIMIT 1";
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, tagValor);
+            ps.setLong(2, idUsuario);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao verificar relação entre tag e usuário: " + e.getMessage());
+        }
+    }
 }
