@@ -41,17 +41,16 @@ public class MenuVisualizarCandidaturasRelacionadas extends Menu {
             return;
         }
 
-        MenuPrincipal(candidaturas);
+        menuPrincipal(candidaturas);
     }
 
 
-    public void MenuPrincipal (List<VisualizarCandidaturasRelacionadasResponse> candidaturas){
+    public void menuPrincipal (List<VisualizarCandidaturasRelacionadasResponse> candidaturas){
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" CANDIDATURAS RELACIONADAS");
         System.out.println("--------------------------------------------------------------------------------");
 
         int index = 1;
-
         for (VisualizarCandidaturasRelacionadasResponse candidatura : candidaturas) {
             System.out.printf("%d - %s (%s)%n", index++, candidatura.nomeCandidato(), candidatura.escolaridade());
         }
@@ -61,7 +60,7 @@ public class MenuVisualizarCandidaturasRelacionadas extends Menu {
         int escolha = getLeitor().nextInt();
 
         if (escolha > 0 && escolha <= candidaturas.size()){
-            VisualizarCandidaturasRelacionadasResponse visualizarCandidaturasRelacionadasResponse = candidaturas.get(index - 1);
+            VisualizarCandidaturasRelacionadasResponse visualizarCandidaturasRelacionadasResponse = candidaturas.get(escolha - 1);
 
             CandidaturaResponse candidaturaSelecionada = candidaturaController.buscarCandidaturaPorId(visualizarCandidaturasRelacionadasResponse.id());
             visualizarDetalhesCandidatura(candidaturaSelecionada);
@@ -88,6 +87,7 @@ public class MenuVisualizarCandidaturasRelacionadas extends Menu {
                 System.out.println("| Mostrando curriculo da candidatura " + candidatura.curriculoCandidaturaResponse().escolaridade());
                 setProximoMenu(new MenuVisualizarCandidaturasRelacionadas(getLeitor(), candidaturaController, sessaoUsuario, vagaResponse));
             }
+
             default -> {
                 setProximoMenu(this);
             }
