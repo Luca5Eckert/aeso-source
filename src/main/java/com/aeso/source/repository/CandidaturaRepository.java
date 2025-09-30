@@ -18,4 +18,5 @@ public interface CandidaturaRepository {
     void salvar(Candidatura candidatura);
 
 
+    boolean verificarSeUsuarioJaTemCandidaturaComVaga(long idVaga, long idUsuario);
 }

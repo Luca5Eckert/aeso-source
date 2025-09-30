@@ -6,6 +6,10 @@ import com.aeso.source.dto.candidatura.CandidaturaAdicionarRequest;
 import com.aeso.source.dto.filtro.Filtro;
 import com.aeso.source.dto.vaga.VagaResponse;
 import com.aeso.source.infrastructure.util.ConsoleUtil;
+import com.aeso.source.infrastructure.util.beans.CandidaturaBeansUtil;
+import com.aeso.source.infrastructure.util.beans.CurriculoBeansUtil;
+import com.aeso.source.model.candidatura.Candidatura;
+import com.aeso.source.model.curriculo.Curriculo;
 import com.aeso.source.view.Leitor;
 import com.aeso.source.view.SessaoUsuario;
 import com.aeso.source.view.menu.Menu;
@@ -35,7 +39,7 @@ public class MenuVisualizarVaga extends Menu {
 
         Menu menu = switch (entrada.trim().toUpperCase()){
             case "0" -> devolverProximoMenu();
-            case "1" -> new MenuCandidatarVaga(getLeitor(), vagaResponse, sessaoUsuario);
+            case "1" -> new MenuCandidatarVaga(getLeitor(), vagaResponse, sessaoUsuario, CurriculoBeansUtil.pegarInstanciaDeCurriculoController(), CandidaturaBeansUtil.pegarInstanciaDeCandidaturaController(), devolverProximoMenu());
             default -> this;
         };
 

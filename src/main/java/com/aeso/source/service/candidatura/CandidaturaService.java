@@ -32,11 +32,16 @@ public class CandidaturaService {
         this.empresaRepository = empresaRepository;
     }
 
-    public void adicionar(CandidaturaAdicionarRequest candidaturaAdicionarRequest) {
+    public void adicionar(CandidaturaAdicionarRequest candidaturaAdicionarRequest, long idUsuario) {
         if(candidaturaAdicionarRequest == null) throw new CandidaturaException("Candidatura não pode ser nula");
 
-        Curriculo curriculo = curriculoRepository.buscarPorId(candidaturaAdicionarRequest.idCurriculo()).orElseThrow(() -> new CurriculoException("Curriculo não encontrado com o id: " + candidaturaAdicionarRequest.idCurriculo()));
-        Vaga vaga = vagaRepository.buscarPorId(candidaturaAdicionarRequest.idVaga()).orElseThrow(() -> new VagaException("Vaga não encontrada com o id: " + candidaturaAdicionarRequest.idVaga()));
+        if(candidaturaRepository.verificarSeUsuarioJaTemCandidaturaComVaga(candidaturaAdicionarRequest.idVaga(), idUsuario)) throw new CandidaturaException("Usuário só pode ter um candidatura por vaga");
+
+        if(!curriculoRepository.existeComId(candidaturaAdicionarRequest.idCurriculo())) throw new CurriculoException("Curriculo não encontrado com o id: " + candidaturaAdicionarRequest.idCurriculo());
+        if(!vagaRepository.existeComId(candidaturaAdicionarRequest.idVaga())) throw new VagaException("Vaga não encontrada com o id: " + candidaturaAdicionarRequest.idVaga());
+
+        Vaga vaga = new Vaga(candidaturaAdicionarRequest.idVaga());
+        Curriculo curriculo = new Curriculo(candidaturaAdicionarRequest.idCurriculo());
 
         Candidatura candidatura = new Candidatura(curriculo, vaga, EstadoCandidatura.EM_ENVIO);
 
@@ -58,7 +63,7 @@ public class CandidaturaService {
 
         Empresa empresa = candidatura.getVaga().getEmpresa();
 
-        if(empresaRepository.existeUsuarioEmEmpresa(idUsuario, empresa.getId())){
+        if (!empresaRepository.existeUsuarioEmEmpresa(idUsuario, empresa.getId())) {
             throw new CandidaturaException("Usuário não tem permissão para alterar candidatura");
         }
 

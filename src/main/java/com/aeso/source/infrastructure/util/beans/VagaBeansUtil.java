@@ -20,4 +20,7 @@ public class VagaBeansUtil {
     }
 
 
+    public static VagaRepository pegarVagaRepository() {
+        return VAGA_REPOSITORY;
+    }
 }

@@ -44,4 +44,9 @@ public class CandidaturaRepositoryAdapter implements CandidaturaRepository {
         canditaduraDao.salvar(candidatura);
     }
 
+    @Override
+    public boolean verificarSeUsuarioJaTemCandidaturaComVaga(long idVaga, long idUsuario) {
+        return canditaduraDao.verificarSeUsuarioJaTemCandidaturaComVaga(idVaga, idUsuario);
+    }
+
 }

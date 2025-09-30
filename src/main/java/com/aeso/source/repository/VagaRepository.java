@@ -17,4 +17,6 @@ public interface VagaRepository{
 
     List<Vaga> pegarVagasComFiltro(ConsultaSpecification consultaSpecification);
     List<Vaga> pegarVagasPorRecrutador(long idSessao);
+
+    boolean existeComId(long l);
 }

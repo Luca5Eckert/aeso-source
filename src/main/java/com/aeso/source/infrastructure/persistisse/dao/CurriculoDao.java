@@ -197,15 +197,27 @@ public class CurriculoDao {
 
     private Usuario mapearUsuario(ResultSet rs) throws SQLException {
         long id = rs.getLong("usuario_id");
-        Nome nome = new Nome(rs.getString("nome"));
-        Email email = new Email(rs.getString("email"));
-        Cpf cpf = new Cpf(rs.getString("cpf"));
-        String senha = rs.getString("senha");
-        TipoUsuario tipo = TipoUsuario.valueOf(rs.getString("tipo"));
-        LocalDate dataNascimento = rs.getDate("data_nascimento").toLocalDate();
-        Instant criadoEm = rs.getTimestamp("criado_em").toInstant();
-        Instant atualizadoEm = rs.getTimestamp("atualizado_em").toInstant();
 
-        return new Usuario(id, nome, email, cpf, senha, tipo, dataNascimento, criadoEm, atualizadoEm);
+        return new Usuario(id);
+    }
+
+    public boolean existeComId(long id) {
+        String sql = "SELECT EXISTS (SELECT 1 FROM curriculo WHERE id = ?)";
+
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setLong(1, id);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getBoolean(1);
+                }
+            }
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao verificar a existência do currículo com id " + id + ": " + e.getMessage());
+        }
+
+        return false;
     }
 }
