@@ -57,10 +57,10 @@ public class VagaService {
 
     public List<Vaga> pegarVagasPorRecrutador(long idSessao) { return vagaRepository.pegarVagasPorRecrutador(idSessao);    }
 
-    public List<Vaga> pegarVagasComFiltro(Filtro filtro) {
+    public List<Vaga> pegarVagasComFiltro(Filtro filtro, long idUsuario) {
         ConsultaProvider consultaProvider = new ConsultaProvider();
         ConsultaSpecification consultaSpecification = consultaProvider.criarConsulta(filtro);
 
-        return vagaRepository.pegarVagasComFiltro(consultaSpecification);
+        return vagaRepository.pegarVagasComFiltro(consultaSpecification, idUsuario);
     }
 }
