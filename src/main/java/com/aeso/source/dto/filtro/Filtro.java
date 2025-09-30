@@ -6,6 +6,8 @@ import java.util.*;
 
 public record Filtro(HashMap<String, Set<String>> filtros) {
 
+
+
     public void adicionarFiltro(String chave, String valor){
         verificarSeContemChave(chave);
 

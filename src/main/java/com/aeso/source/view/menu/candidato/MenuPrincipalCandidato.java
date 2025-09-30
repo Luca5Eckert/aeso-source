@@ -1,8 +1,17 @@
 package com.aeso.source.view.menu.candidato;
 
+import com.aeso.source.dto.filtro.Filtro;
+import com.aeso.source.infrastructure.util.beans.CurriculoBeansUtil;
+import com.aeso.source.infrastructure.util.beans.TagBeansUtil;
+import com.aeso.source.infrastructure.util.beans.VagaBeansUtil;
 import com.aeso.source.view.Leitor;
 import com.aeso.source.view.SessaoUsuario;
 import com.aeso.source.view.menu.Menu;
+import com.aeso.source.view.menu.MenuGeral;
+import com.aeso.source.view.menu.candidato.tag.MenuTagCandidato;
+import com.aeso.source.view.menu.candidato.vaga.MenuVagasCandidatos;
+
+import java.util.HashMap;
 
 public class MenuPrincipalCandidato extends Menu {
 
@@ -15,6 +24,31 @@ public class MenuPrincipalCandidato extends Menu {
 
     @Override
     public void executarMenu() {
-        System.out.println("Bem vindo candidato");
+        String entrada = chamarMenu();
+
+        Menu menu = switch (entrada){
+            case "0" -> new MenuGeral(getLeitor());
+            case "1" -> new MenuVagasCandidatos(getLeitor(), VagaBeansUtil.pegarVagaController(), sessaoUsuario, new Filtro(new HashMap<>()));
+            case "2" -> new MenuCurriculo(getLeitor(), CurriculoBeansUtil.pegarInstanciaDeCurriculoController(), sessaoUsuario);
+            case "3" -> new MenuTagCandidato(getLeitor(), sessaoUsuario, TagBeansUtil.pegarInstanciaDeTagController());
+            default -> this;
+        };
+
+        setProximoMenu(menu);
+    }
+
+    private String chamarMenu() {
+        System.out.println("--------------------------------------------------------------------------------");
+        System.out.println("                              MENU PRINCIPAL");
+        System.out.println("--------------------------------------------------------------------------------");
+        System.out.println(" 0- Voltar");
+        System.out.println("--------------------------------------------------------------------------------");
+        System.out.println(" 1- Vagas");
+        System.out.println(" 2- Curriculos");
+        System.out.println(" 3- Preferências");
+        System.out.println("--------------------------------------------------------------------------------");
+
+        return getLeitor().nextLine();
+
     }
 }

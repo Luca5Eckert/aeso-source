@@ -16,7 +16,7 @@ public class MenuTagCandidato extends Menu {
     private final SessaoUsuario sessaoUsuario;
     private final TagController tagController;
 
-    protected MenuTagCandidato(Leitor leitor, SessaoUsuario sessaoUsuario, TagController tagController) {
+    public MenuTagCandidato(Leitor leitor, SessaoUsuario sessaoUsuario, TagController tagController) {
         super(leitor);
         this.sessaoUsuario = sessaoUsuario;
         this.tagController = tagController;
