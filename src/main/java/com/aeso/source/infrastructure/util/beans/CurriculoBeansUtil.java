@@ -20,7 +20,8 @@ public class CurriculoBeansUtil {
     }
 
 
-    public static CurriculoRepository pegarInstanciaDeCurriculoRepository() {
+    public static CurriculoRepository pegarCurriculoRepository() {
         return CURRICULO_REPOSITORY;
     }
+
 }
