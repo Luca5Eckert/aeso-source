@@ -19,5 +19,8 @@ public class CurriculoBeansUtil {
         return CURRICULO_CONTROLLER;
     }
 
-    
+
+    public static CurriculoRepository pegarInstanciaDeCurriculoRepository() {
+        return CURRICULO_REPOSITORY;
+    }
 }
