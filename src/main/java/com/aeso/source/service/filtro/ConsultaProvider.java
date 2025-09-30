@@ -24,7 +24,6 @@ public class ConsultaProvider {
         StringBuilder joins = new StringBuilder();
         StringBuilder where = new StringBuilder();
         List<Object> params = new ArrayList<>();
-        Set<String> tabelasJaAdicionadas = new HashSet<>();
 
         for (var entry : filtrosMap.entrySet()) {
             String tipoFiltro = entry.getKey();
@@ -34,7 +33,7 @@ public class ConsultaProvider {
                 continue;
             }
 
-            if (where.length() > 0) {
+            if (!where.isEmpty()) {
                 where.append(" AND ");
             }
 

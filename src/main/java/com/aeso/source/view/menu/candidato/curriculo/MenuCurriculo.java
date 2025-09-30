@@ -30,8 +30,6 @@ public class MenuCurriculo extends Menu {
         var curriculos = curriculoController.pegarCurriculoIdUsuario(sessaoUsuario.getIdSessao());
 
         menuCurriculo(curriculos);
-
-        setProximoMenu(new MenuPrincipalCandidato(getLeitor(), sessaoUsuario));
     }
 
     private void menuCurriculo( List<CurriculoResponse> curriculos ){
@@ -51,7 +49,10 @@ public class MenuCurriculo extends Menu {
             case "0" -> {
                 setProximoMenu(new MenuPrincipalCandidato(getLeitor(), sessaoUsuario));
             }
-            default -> System.out.println(" Opção inexistente");
+            default -> {
+                System.out.println(" Opção inexistente");
+                setProximoMenu(this);
+            }
         }
 
     }
@@ -74,6 +75,9 @@ public class MenuCurriculo extends Menu {
         curriculoController.adicionarCurriculo(request);
 
         System.out.println("Curriculo cadastrado com suceso");
+
+        setProximoMenu(this);
+
     }
 
     private void removerCurriculo ( List<CurriculoResponse> curriculos ) {
@@ -88,14 +92,16 @@ public class MenuCurriculo extends Menu {
         String entrada = getLeitor().nextLine();
         int indice = verificaInteiro(entrada);
 
-        if (indice >= curriculos.size()){
-            CurriculoResponse curriculoResponse = curriculos.get(indice);
+        if (indice <= curriculos.size()){
+            CurriculoResponse curriculoResponse = curriculos.get(indice-1);
 
             curriculoController.deletarPorId(curriculoResponse.id());
             System.out.println(" Currículo removido com sucesso!");
         }else {
             System.out.println(" Número inválido");
         }
+
+        setProximoMenu(this);
     }
 
     //--------------------------------------------------------------------------------
@@ -115,7 +121,7 @@ public class MenuCurriculo extends Menu {
         int escolaridade = verificaInteiro(entrada);
 
        try {
-            Escolaridade escolaridadeSelecionada = escolaridades[escolaridade];
+            Escolaridade escolaridadeSelecionada = escolaridades[escolaridade-1];
             return escolaridadeSelecionada;
         } catch (Exception e){
            System.out.println(" Opção inexistente");

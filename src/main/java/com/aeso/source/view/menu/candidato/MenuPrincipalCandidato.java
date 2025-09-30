@@ -8,6 +8,7 @@ import com.aeso.source.view.Leitor;
 import com.aeso.source.view.SessaoUsuario;
 import com.aeso.source.view.menu.Menu;
 import com.aeso.source.view.menu.MenuGeral;
+import com.aeso.source.view.menu.candidato.curriculo.MenuCurriculo;
 import com.aeso.source.view.menu.candidato.tag.MenuTagCandidato;
 import com.aeso.source.view.menu.candidato.vaga.MenuVagasCandidatos;
 
@@ -29,7 +30,7 @@ public class MenuPrincipalCandidato extends Menu {
         Menu menu = switch (entrada){
             case "0" -> new MenuGeral(getLeitor());
             case "1" -> new MenuVagasCandidatos(getLeitor(), VagaBeansUtil.pegarVagaController(), sessaoUsuario, new Filtro(new HashMap<>()));
-            case "2" -> new MenuCurriculo(getLeitor(), CurriculoBeansUtil.pegarInstanciaDeCurriculoController(), sessaoUsuario);
+            case "2" -> new MenuCurriculo(getLeitor(), CurriculoBeansUtil.pegarCurriculoController(), sessaoUsuario);
             case "3" -> new MenuTagCandidato(getLeitor(), sessaoUsuario, TagBeansUtil.pegarInstanciaDeTagController());
             default -> this;
         };
