@@ -12,14 +12,12 @@ import java.util.List;
 public class MenuCurriculo extends Menu {
 
     private final CurriculoController curriculoController;
-    private final UsuarioController usuarioController;
 
     private final SessaoUsuario sessaoUsuario;
 
-    public MenuCurriculo(Leitor leitor, CurriculoController curriculoController, UsuarioController usuarioController, SessaoUsuario sessaoUsuario) {
+    public MenuCurriculo(Leitor leitor, CurriculoController curriculoController, SessaoUsuario sessaoUsuario) {
         super(leitor);
         this.curriculoController = curriculoController;
-        this.usuarioController = usuarioController;
         this.sessaoUsuario = sessaoUsuario;
     }
 

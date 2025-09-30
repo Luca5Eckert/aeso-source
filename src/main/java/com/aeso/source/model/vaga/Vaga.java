@@ -28,6 +28,12 @@ public class Vaga {
         this.atualizadoEm = LocalDateTime.now();
     }
 
+    public Vaga(long id) {
+        this.id = id;
+        this.dataPublicacao = LocalDateTime.now();
+        this.atualizadoEm = LocalDateTime.now();
+    }
+
     public Vaga(long id, String descricao, String titulo, Date abertaAte, Empresa empresa, ModeloDeTrabalho modeloDeTrabalho, TipoVaga tipoVaga, List requisitos, long adicionadoPor) {
         this();
         this.id = id;
