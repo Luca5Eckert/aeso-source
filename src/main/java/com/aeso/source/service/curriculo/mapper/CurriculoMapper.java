@@ -4,12 +4,14 @@ import com.aeso.source.dto.curriculo.CurriculoAdicionarRequest;
 import com.aeso.source.dto.curriculo.CurriculoAtualizarRequest;
 import com.aeso.source.dto.curriculo.CurriculoResponse;
 import com.aeso.source.model.curriculo.Curriculo;
+import com.aeso.source.model.usuario.Usuario;
 
 public class CurriculoMapper {
 
     public Curriculo toEntity(CurriculoAdicionarRequest curriculoAdicionarRequest){
         Curriculo curriculo = new Curriculo();
 
+        curriculo.setUsuario(new Usuario(curriculoAdicionarRequest.idUsuario()));
         curriculo.setFormacao(curriculoAdicionarRequest.formacao());
         curriculo.setEscolaridade(curriculoAdicionarRequest.escolaridade());
         curriculo.setDescricao(curriculoAdicionarRequest.descricao());
