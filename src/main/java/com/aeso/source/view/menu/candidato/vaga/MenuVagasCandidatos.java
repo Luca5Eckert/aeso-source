@@ -3,7 +3,6 @@ package com.aeso.source.view.menu.candidato.vaga;
 import com.aeso.source.controller.VagaController;
 import com.aeso.source.dto.filtro.Filtro;
 import com.aeso.source.dto.vaga.VagaListarResponse;
-import com.aeso.source.dto.vaga.VagaResponse;
 import com.aeso.source.infrastructure.util.ConsoleUtil;
 import com.aeso.source.infrastructure.util.beans.EmpresaBeansUtil;
 import com.aeso.source.infrastructure.util.beans.TagBeansUtil;
