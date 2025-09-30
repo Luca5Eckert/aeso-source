@@ -115,7 +115,7 @@ public class CandidaturaDao {
     }
 
 
-    public List<VisualizarCandidaturasRelacionadasResponse> pegarCandidaturasPorVaga(long idUsuario) {
+    public List<VisualizarCandidaturasRelacionadasResponse> pegarCandidaturasPorVaga(long idVaga) {
         List<VisualizarCandidaturasRelacionadasResponse> candidaturas = new ArrayList<>();
 
         String sql = """
@@ -125,13 +125,14 @@ public class CandidaturaDao {
             FROM candidatura
             JOIN curriculo ON candidatura.curriculo_id = curriculo.id
             JOIN usuario ON curriculo.usuario_id = usuario.id
-            WHERE usuario.id = ?
+            JOIN vaga ON candidatura.vaga_id = vaga.id
+            WHERE vaga.id = ?
             """;
 
         try (Connection conn = Conexao.conectar();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setLong(1, idUsuario);
+            ps.setLong(1, idVaga);
 
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
