@@ -460,4 +460,24 @@ public class VagaDao {
         }
         return vagas;
     }
+
+    public boolean existeComId(long id) {
+        String sql = "SELECT EXISTS (SELECT 1 FROM vaga WHERE id = ?)";
+
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setLong(1, id);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getBoolean(1);
+                }
+            }
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao verificar a existência da vaga com id " + id + ": " + e.getMessage());
+        }
+
+        return false;
+    }
 }

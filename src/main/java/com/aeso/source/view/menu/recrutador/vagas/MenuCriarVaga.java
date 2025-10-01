@@ -166,17 +166,17 @@ public class MenuCriarVaga extends Menu {
     }
 
     private Date pegarDataLimite() {
-        while(true) {
-            System.out.printf(" Data Limite da Vaga (%s): ", FORMATO_DISPLAY);
-            String dataStr = getLeitor().nextLine();
 
-            try {
-                if (dataStr.equals("0")) return null;
-                return DATE_FORMATTER.parse(dataStr);
-            } catch (ParseException e) {
-                System.err.println("Formato de data inválido. Use o formato " + FORMATO_DISPLAY + " (Ex: 01/01/2025).");
-            }
+        System.out.printf(" Data Limite da Vaga (%s): ", FORMATO_DISPLAY);
+        String dataStr = getLeitor().nextLine();
+
+        try {
+            if (dataStr.equals("0")) return null;
+            return DATE_FORMATTER.parse(dataStr);
+        } catch (ParseException e) {
+            throw new RuntimeException("Formato de data inválido. Use o formato " + FORMATO_DISPLAY + " (Ex: 01/01/2025).");
         }
+
     }
 
 

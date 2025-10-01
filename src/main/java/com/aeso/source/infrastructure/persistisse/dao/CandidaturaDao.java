@@ -1,5 +1,6 @@
 package com.aeso.source.infrastructure.persistisse.dao;
 
+import com.aeso.source.dto.candidatura.VisualizarCandidaturasRelacionadasResponse;
 import com.aeso.source.exception.ConexaoException;
 import com.aeso.source.infrastructure.conexao.Conexao;
 import com.aeso.source.model.candidatura.Candidatura;
