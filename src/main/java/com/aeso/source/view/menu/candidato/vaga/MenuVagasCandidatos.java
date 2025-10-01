@@ -19,8 +19,6 @@ public class MenuVagasCandidatos extends Menu {
 
     private final VagaController vagaController;
     private final SessaoUsuario sessaoUsuario;
-    private String pesquisaPor;
-
     private final Filtro filtro;
     
     private List<VagaListarResponse> vagasCache;
@@ -56,6 +54,7 @@ public class MenuVagasCandidatos extends Menu {
     }
 
     private void apagarPesquisa() {
+        filtro.removerFiltroChave("titulo");
         recarregarVagas();
     }
 
@@ -88,9 +87,8 @@ public class MenuVagasCandidatos extends Menu {
         System.out.println(" P - Pesquisar                                              L - Remover Pesquisa");
         System.out.println(" F - Acessar filtros aplicados ");
 
-        if(pesquisaPor != null && !pesquisaPor.isBlank()){
-            System.out.println(" Pesquisado Por: " + pesquisaPor);
-        }
+        exibirPalavrasPesquisadasCasoTenha();
+
         System.out.println("\n Vagas disponiveis para você, digite o número dela para mais detalhes: ");
 
         ConsoleUtil.imprimirLista(vagasCache);
@@ -98,6 +96,16 @@ public class MenuVagasCandidatos extends Menu {
         System.out.println("--------------------------------------------------------------------------------");
 
         return getLeitor().nextLine();
+
+    }
+
+    private void exibirPalavrasPesquisadasCasoTenha() {
+        var palavrasFiltradas = filtro.pegarFiltrosDe("titulo");
+
+        if(!palavrasFiltradas.isEmpty()) {
+            System.out.println("\n Palavras Pesquisadas: ");
+            palavrasFiltradas.forEach(s -> System.out.println(" " + s));
+        }
 
     }
 

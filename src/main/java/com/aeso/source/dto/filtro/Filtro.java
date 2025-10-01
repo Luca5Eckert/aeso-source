@@ -61,4 +61,8 @@ public record Filtro(HashMap<String, Set<String>> filtros) {
             filtros.put(chave, new HashSet<>());
         }
     }
+
+    public void removerFiltroChave(String chave) {
+        filtros.remove(chave);
+    }
 }
