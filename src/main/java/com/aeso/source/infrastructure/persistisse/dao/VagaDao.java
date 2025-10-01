@@ -20,10 +20,12 @@ import java.util.Optional;
 
 public class VagaDao {
 
+    private final EmpresaDao empresaDao;
     private final TagDao tagDao;
 
 
     public VagaDao(){
+        this.empresaDao = new EmpresaDao();
         this.tagDao = new TagDao();
     }
 
@@ -221,6 +223,7 @@ public class VagaDao {
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao buscar candidaturas por vaga", e);
         }
+
         return candidaturas;
     }
 
@@ -316,9 +319,39 @@ public class VagaDao {
         }
     }
 
+    public List<Vaga> listarVagaPorEmpresa() {
+        String sql = """
+                SELECT vaga.titulo AS titulo_vaga
+                ,empresa.nome AS nome_empresa 
+                FROM vaga JOIN empresa ON vaga.empresa_id = empresa.id;
+                """;
+
+        List<Vaga> vagas = new ArrayList<>();
+
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                String tituloVaga = rs.getString("titulo_vaga");
+                String nomeEmpresa = rs.getString("nome_empresa");
+
+                Empresa empresa = new Empresa();
+                empresa.setNome(new Nome(nomeEmpresa));
+                Vaga vaga = new Vaga();
+                vaga.setTitulo(tituloVaga);
+                vaga.setEmpresa(empresa);
+                vagas.add(vaga);
+            }
+
+            return vagas;
+
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao listar vagas por empresa: " + e.getMessage());
+        }
+    }
 
     public List<Vaga> pegarVagasComFiltro(ConsultaSpecification spec, long usuarioId) {
-
         String baseQuery = """
             SELECT
                 v.id,
@@ -393,40 +426,6 @@ public class VagaDao {
         return vagas;
     }
 
-
-    public List<Vaga> listarVagaPorEmpresa() {
-        String sql = """
-                SELECT vaga.titulo AS titulo_vaga
-                ,empresa.nome AS nome_empresa 
-                FROM vaga JOIN empresa ON vaga.empresa_id = empresa.id;
-                """;
-
-        List<Vaga> vagas = new ArrayList<>();
-
-        try (Connection conn = Conexao.conectar();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-
-            while (rs.next()) {
-                String tituloVaga = rs.getString("titulo_vaga");
-                String nomeEmpresa = rs.getString("nome_empresa");
-
-                Empresa empresa = new Empresa();
-                empresa.setNome(new Nome(nomeEmpresa));
-                Vaga vaga = new Vaga();
-                vaga.setTitulo(tituloVaga);
-                vaga.setEmpresa(empresa);
-                vagas.add(vaga);
-            }
-
-            return vagas;
-
-        } catch (SQLException e) {
-            throw new ConexaoException("Erro ao listar vagas por empresa: " + e.getMessage());
-        }
-
-    }
-
     public List<Vaga> pegarVagasPorRecrutador(long idSessao) {
         List<Vaga> vagas = new ArrayList<>();
         String sql = """
@@ -461,7 +460,6 @@ public class VagaDao {
         }
         return vagas;
     }
-
 
     public boolean existeComId(long id) {
         String sql = "SELECT EXISTS (SELECT 1 FROM vaga WHERE id = ?)";

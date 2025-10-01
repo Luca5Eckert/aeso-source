@@ -1,5 +1,6 @@
 package com.aeso.source.repository;
 
+import com.aeso.source.dto.curriculo.VisualizarCurriculoResponse;
 import com.aeso.source.model.curriculo.Curriculo;
 import java.util.List;
 import java.util.Optional;
@@ -20,5 +21,6 @@ public interface CurriculoRepository {
 
     List<Curriculo> buscarCurriculoIdUsuario( long usuario_id);
 
+    List<VisualizarCurriculoResponse> pegarCurriculoPorCandidatura(long idCurriculo);
     boolean existeComId(long l);
 }

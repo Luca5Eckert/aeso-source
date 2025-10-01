@@ -39,7 +39,7 @@ public class MenuVisualizarVaga extends Menu {
 
         Menu menu = switch (entrada.trim().toUpperCase()){
             case "0" -> devolverProximoMenu();
-            case "1" -> new MenuCandidatarVaga(getLeitor(), vagaResponse, sessaoUsuario, CurriculoBeansUtil.pegarCurriculoController(), CandidaturaBeansUtil.pegarInstanciaDeCandidaturaController(), devolverProximoMenu());
+            case "1" -> new MenuCandidatarVaga(getLeitor(), vagaResponse, sessaoUsuario, CurriculoBeansUtil.pegarCurriculoController(), CandidaturaBeansUtil.pegarCandidaturaController(), devolverProximoMenu());
             default -> this;
         };
 

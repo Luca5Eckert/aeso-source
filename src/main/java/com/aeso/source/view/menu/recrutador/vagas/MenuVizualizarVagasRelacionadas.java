@@ -1,8 +1,10 @@
 package com.aeso.source.view.menu.recrutador.vagas;
 
+import com.aeso.source.controller.CandidaturaController;
 import com.aeso.source.controller.VagaController;
 import com.aeso.source.dto.vaga.VagaResponse;
 import com.aeso.source.dto.vaga.VizualizarVagasRelacionadasResponse;
+import com.aeso.source.infrastructure.util.beans.CandidaturaBeansUtil;
 import com.aeso.source.infrastructure.util.beans.VagaBeansUtil;
 import com.aeso.source.view.Leitor;
 import com.aeso.source.view.MenuManager;
@@ -10,6 +12,7 @@ import com.aeso.source.view.MenuProvider;
 import com.aeso.source.view.SessaoUsuario;
 import com.aeso.source.view.menu.Menu;
 import com.aeso.source.view.menu.recrutador.MenuPrincipalRecrutador;
+import com.aeso.source.view.menu.recrutador.candidatura.MenuVisualizarCandidaturasRelacionadas;
 
 import java.util.List;
 
@@ -78,8 +81,9 @@ public class MenuVizualizarVagasRelacionadas extends Menu {
         int escolha = getLeitor().nextInt();
 
         switch (escolha) {
+            case 0 -> setProximoMenu(new MenuVisualizarCandidaturasRelacionadas(getLeitor(), CandidaturaBeansUtil.pegarCandidaturaController(), sessaoUsuario, vaga));
             case 1 -> {
-                System.out.println("| Mostrando candidaturas da vaga " + vaga.titulo());
+                setProximoMenu(new MenuVisualizarCandidaturasRelacionadas(getLeitor(), CandidaturaBeansUtil.pegarCandidaturaController(), sessaoUsuario, vaga));
             }
             default -> {
                 setProximoMenu(this);
@@ -108,5 +112,6 @@ public class MenuVizualizarVagasRelacionadas extends Menu {
         // Inicia o fluxo
         manager.iniciarFluxo();
     }
+
 }
 

@@ -1,5 +1,6 @@
 package com.aeso.source.infrastructure.persistisse.repository;
 
+import com.aeso.source.dto.candidatura.VisualizarCandidaturasRelacionadasResponse;
 import com.aeso.source.infrastructure.persistisse.dao.CandidaturaDao;
 import com.aeso.source.model.candidatura.Candidatura;
 import com.aeso.source.model.vaga.Vaga;
@@ -43,6 +44,9 @@ public class CandidaturaRepositoryAdapter implements CandidaturaRepository {
     public void salvar(Candidatura candidatura){
         canditaduraDao.salvar(candidatura);
     }
+
+    @Override
+    public List<VisualizarCandidaturasRelacionadasResponse> pegarCandidaturasPorVaga(long idVaga) { return canditaduraDao.pegarCandidaturasPorVaga(idVaga);}
 
     @Override
     public boolean verificarSeUsuarioJaTemCandidaturaComVaga(long idVaga, long idUsuario) {

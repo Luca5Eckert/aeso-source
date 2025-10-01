@@ -40,7 +40,6 @@ public class VagaRepositoryAdapter implements VagaRepository {
     @Override
     public List<Vaga> listarVagaPorEmpresa() {return vagaDao.listarVagaPorEmpresa();}
 
-
     @Override
     public void atualizar(Vaga vaga) {
         vagaDao.atualizar(vaga);
@@ -60,6 +59,8 @@ public class VagaRepositoryAdapter implements VagaRepository {
     public boolean existeComId(long id) {
         return vagaDao.existeComId(id);
     }
+
+
 
 
 }

@@ -3,6 +3,7 @@ package com.aeso.source.controller;
 import com.aeso.source.dto.curriculo.CurriculoAdicionarRequest;
 import com.aeso.source.dto.curriculo.CurriculoAtualizarRequest;
 import com.aeso.source.dto.curriculo.CurriculoResponse;
+import com.aeso.source.dto.curriculo.VisualizarCurriculoResponse;
 import com.aeso.source.model.curriculo.Curriculo;
 import com.aeso.source.service.curriculo.CurriculoService;
 import com.aeso.source.service.curriculo.mapper.CurriculoMapper;
@@ -45,6 +46,10 @@ public class CurriculoController {
         curriculoService.atualizarCurriculo(curriculo);
 
         return curriculoMapper.toResponse(curriculo);
+    }
+
+    public List<VisualizarCurriculoResponse> pegarCurriculo(long idCurriculo){
+        return curriculoService.pegarCurriculoPorCandidatura(idCurriculo);
     }
 
     public List<CurriculoResponse> pegarCurriculoIdUsuario(long usuario_id){

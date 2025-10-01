@@ -4,12 +4,14 @@ import com.aeso.source.controller.CandidaturaController;
 import com.aeso.source.controller.VagaController;
 import com.aeso.source.dto.candidatura.CandidaturaResponse;
 import com.aeso.source.dto.vaga.VagaResponse;
+import com.aeso.source.infrastructure.util.beans.CandidaturaBeansUtil;
 import com.aeso.source.infrastructure.util.beans.VagaBeansUtil;
 import com.aeso.source.view.Leitor;
 import com.aeso.source.view.MenuManager;
 import com.aeso.source.view.MenuProvider;
 import com.aeso.source.view.SessaoUsuario;
 import com.aeso.source.view.menu.Menu;
+import com.aeso.source.view.menu.recrutador.candidatura.MenuVisualizarCandidaturasRelacionadas;
 
 import java.util.List;
 
@@ -19,7 +21,7 @@ public class MenuVisualizarCandidaturas extends Menu {
     private final SessaoUsuario sessaoUsuario;
     private final VagaResponse vagaSelecionada;
 
-    protected MenuVisualizarCandidaturas(Leitor leitor, VagaController vagaController, SessaoUsuario sessaoUsuario, VagaResponse vagaSelecionada) {
+    public MenuVisualizarCandidaturas(Leitor leitor, VagaController vagaController, SessaoUsuario sessaoUsuario, VagaResponse vagaSelecionada) {
         super(leitor);
         this.vagaController = vagaController;
         this.sessaoUsuario = sessaoUsuario;
@@ -49,7 +51,7 @@ public class MenuVisualizarCandidaturas extends Menu {
             int escolha = getLeitor().nextInt();
 
             if (escolha == 1) {
-                System.out.println("| Aqui você chamaria o fluxo de visualização de candidaturas...");
+                setProximoMenu(new MenuVisualizarCandidaturasRelacionadas(getLeitor(), CandidaturaBeansUtil.pegarCandidaturaController(), sessaoUsuario, vaga));
                 return;
             } else if (escolha == 0) {
                 setProximoMenu(new MenuVizualizarVagasRelacionadas(getLeitor(), vagaController, sessaoUsuario));

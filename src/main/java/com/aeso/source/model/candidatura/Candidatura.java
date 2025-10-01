@@ -29,6 +29,20 @@ public class Candidatura {
         this.estadoCandidatura = estadoCandidatura;
     }
 
+    public Candidatura(long id) {
+        this.id = id;
+        this.curriculo = null;
+        this.vaga = null;
+        this.estadoCandidatura = null;
+    }
+
+    public Candidatura() {
+        this.id = 0;
+        this.curriculo = null;
+        this.vaga = null;
+        this.estadoCandidatura = null;
+    }
+
     public long getId() {
         return id;
     }

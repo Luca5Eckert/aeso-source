@@ -21,4 +21,8 @@ public class EmpresaBeansUtil {
     }
 
     public static EmpresaRepository buscarEmpresaRepositorio() {return EMPRESA_REPOSITORY;}
+
+    public static EmpresaRepository pegarEmpresaRepository() {
+        return EMPRESA_REPOSITORY;
+    }
 }

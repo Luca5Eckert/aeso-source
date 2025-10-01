@@ -3,10 +3,13 @@ package com.aeso.source.controller;
 import com.aeso.source.dto.candidatura.CandidaturaAdicionarRequest;
 import com.aeso.source.dto.candidatura.CandidaturaAlterarStatusRequest;
 import com.aeso.source.dto.candidatura.CandidaturaResponse;
+import com.aeso.source.dto.candidatura.VisualizarCandidaturasRelacionadasResponse;
+import com.aeso.source.dto.vaga.VagaResponse;
 import com.aeso.source.service.candidatura.mapper.CandidaturaMapper;
 import com.aeso.source.service.candidatura.CandidaturaService;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class CandidaturaController {
 
@@ -31,6 +34,17 @@ public class CandidaturaController {
     public List<CandidaturaResponse> buscarCandidaturasPorUsuario(long idUsuario){
         var candidaturas = candidaturaService.buscarCandidaturasPorUsuario(idUsuario);
         return candidaturas.stream().map(candidaturaMapper::toResponse).toList();
+    }
+
+
+
+    public List<VisualizarCandidaturasRelacionadasResponse> pegarCandidaturasPorVaga (long idVaga) {
+        return candidaturaService.pegarCandidaturasPorVaga(idVaga);
+    }
+
+    public CandidaturaResponse buscarCandidaturaPorId (long idUsuario) {
+        var candidatura = candidaturaService.buscarCandidaturaPorId(idUsuario);
+        return candidaturaMapper.toResponse(candidatura);
     }
 
     public void alterarEstadoCandidatura(CandidaturaAlterarStatusRequest candidaturaAlterarStatusRequest, long idUsuario){

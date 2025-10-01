@@ -1,5 +1,6 @@
 package com.aeso.source.infrastructure.persistisse.repository;
 
+import com.aeso.source.dto.curriculo.VisualizarCurriculoResponse;
 import com.aeso.source.infrastructure.persistisse.dao.CurriculoDao;
 import com.aeso.source.model.curriculo.Curriculo;
 import com.aeso.source.repository.CurriculoRepository;
@@ -54,4 +55,8 @@ public class CurriculoRepositoryAdapter implements CurriculoRepository {
     public boolean existeComId(long id) {
         return curriculoDao.existeComId(id);
     }
+
+    @Override
+    public List<VisualizarCurriculoResponse> pegarCurriculoPorCandidatura(long idCurriculo) {return curriculoDao.pegarCurriculo(idCurriculo);}
+
 }
