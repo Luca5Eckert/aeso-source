@@ -76,4 +76,6 @@ public class CandidaturaService {
     public List<VisualizarCandidaturasRelacionadasResponse> pegarCandidaturasPorVaga(long idUsuario) { return candidaturaRepository.pegarCandidaturasPorVaga(idUsuario);  }
 
     public Candidatura buscarCandidaturaPorId(long id) { return candidaturaRepository.buscarPorId(id).orElseThrow( () -> new CandidaturaException(" Candidatura não encontrada: " + id));  }
+
+
 }

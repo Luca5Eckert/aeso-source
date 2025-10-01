@@ -184,9 +184,7 @@ public class CurriculoDao {
         return curriculos;
     }
 
-    public List<VisualizarCurriculoResponse> pegarCurriculo(long idUsuario) {
-        List<VisualizarCurriculoResponse> candidaturas = new ArrayList<>();
-
+    public VisualizarCurriculoResponse pegarCurriculo(long idUsuario) {
         String sql = """
                 SELECT curriculo.id AS curriculo_id
                 ,vaga.titulo AS titulo_vaga
@@ -219,13 +217,11 @@ public class CurriculoDao {
                                     rs.getString("descricao"),
                                     EstadoCandidatura.valueOf("estado")
                             );
-                    candidaturas.add(response);
                 }
             }
         } catch (SQLException e) {
             throw new ConexaoException("Erro ao buscar candidaturas por usuário: " + e.getMessage());
         }
-        return candidaturas;
     }
 
     private Curriculo mapearCurriculo(ResultSet rs) throws SQLException {

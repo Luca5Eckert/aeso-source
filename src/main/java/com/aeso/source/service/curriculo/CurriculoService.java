@@ -44,6 +44,7 @@ public class CurriculoService {
         return curriculoRepository.buscarCurriculoIdUsuario(usuario_id);
     }
 
-    public List<VisualizarCurriculoResponse> pegarCurriculoPorCandidatura(long idCurriculo) { return curriculoRepository.pegarCurriculoPorCandidatura(idCurriculo);   }
+    public VisualizarCurriculoResponse pegarCurriculoPorCandidatura(long idCurriculo) {
+        return curriculoRepository.pegarCurriculoPorCandidatura(idCurriculo).orElseThrow(() -> new CurriculoException("Nenhum curriculo associado a candidatura"));   }
 }
 

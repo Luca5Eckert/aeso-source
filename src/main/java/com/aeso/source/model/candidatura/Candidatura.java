@@ -43,6 +43,7 @@ public class Candidatura {
         this.estadoCandidatura = null;
     }
 
+
     public long getId() {
         return id;
     }

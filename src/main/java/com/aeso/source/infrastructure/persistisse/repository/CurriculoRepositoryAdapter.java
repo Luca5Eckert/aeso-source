@@ -57,6 +57,6 @@ public class CurriculoRepositoryAdapter implements CurriculoRepository {
     }
 
     @Override
-    public List<VisualizarCurriculoResponse> pegarCurriculoPorCandidatura(long idCurriculo) {return curriculoDao.pegarCurriculo(idCurriculo);}
+    public Optional<VisualizarCurriculoResponse> pegarCurriculoPorCandidatura(long idCurriculo) {return curriculoDao.pegarCurriculo(idCurriculo);}
 
 }

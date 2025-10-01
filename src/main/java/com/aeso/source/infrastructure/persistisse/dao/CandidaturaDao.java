@@ -116,6 +116,8 @@ public class CandidaturaDao {
     }
 
 
+
+
     public List<VisualizarCandidaturasRelacionadasResponse> pegarCandidaturasPorVaga(long idVaga) {
         List<VisualizarCandidaturasRelacionadasResponse> candidaturas = new ArrayList<>();
 
