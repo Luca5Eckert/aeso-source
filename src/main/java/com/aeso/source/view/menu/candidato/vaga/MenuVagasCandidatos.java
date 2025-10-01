@@ -19,8 +19,6 @@ public class MenuVagasCandidatos extends Menu {
 
     private final VagaController vagaController;
     private final SessaoUsuario sessaoUsuario;
-    private String pesquisaPor;
-
     private final Filtro filtro;
     
     private List<VagaListarResponse> vagasCache;
@@ -56,6 +54,7 @@ public class MenuVagasCandidatos extends Menu {
     }
 
     private void apagarPesquisa() {
+        filtro.removerFiltroChave("titulo");
         recarregarVagas();
     }
 
