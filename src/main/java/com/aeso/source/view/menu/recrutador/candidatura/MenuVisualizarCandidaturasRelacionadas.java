@@ -63,34 +63,12 @@ public class MenuVisualizarCandidaturasRelacionadas extends Menu {
             VisualizarCandidaturasRelacionadasResponse visualizarCandidaturasRelacionadasResponse = candidaturas.get(escolha - 1);
 
             CandidaturaResponse candidaturaSelecionada = candidaturaController.buscarCandidaturaPorId(visualizarCandidaturasRelacionadasResponse.id());
-            visualizarDetalhesCandidatura(candidaturaSelecionada);
+
+            setProximoMenu(new MenuVisualizarCandidaturaEspecifica(getLeitor(), candidaturaController, sessaoUsuario, vagaResponse));
         } else {
-            setProximoMenu(devolverProximoMenu());
+            setProximoMenu(new MenuVisualizarCandidaturas(getLeitor(), VagaBeansUtil.pegarVagaController(), sessaoUsuario, vagaResponse));
         }
     }
 
-    private void visualizarDetalhesCandidatura(CandidaturaResponse candidatura) {
-        System.out.println("--------------------------------------------------------------------------------");
-        System.out.println("Detalhes da Candidatura");
-        System.out.println("--------------------------------------------------------------------------------");
-        System.out.println("Nome: " + candidatura.curriculoCandidaturaResponse().nomeUsuario());
-        System.out.println("Escolaridade: " + candidatura.curriculoCandidaturaResponse().escolaridade());
-        System.out.println("--------------------------------------------------------------------------------");
 
-        System.out.println("1 - Visualizar curriculo");
-        System.out.println("0 - Voltar");
-
-        int escolha = getLeitor().nextInt();
-
-        switch (escolha) {
-            case 1 -> {
-                System.out.println("| Mostrando curriculo da candidatura " + candidatura.curriculoCandidaturaResponse().escolaridade());
-                setProximoMenu(new MenuVisualizarCandidaturasRelacionadas(getLeitor(), candidaturaController, sessaoUsuario, vagaResponse));
-            }
-
-            default -> {
-                setProximoMenu(this);
-            }
-        }
-    }
 }
