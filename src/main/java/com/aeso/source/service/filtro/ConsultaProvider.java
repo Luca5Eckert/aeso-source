@@ -70,6 +70,17 @@ public class ConsultaProvider {
                     params.addAll(valores);
                     break;
 
+                case "titulo":
+
+                    String titleConditions = valores.stream()
+                            .map(v -> "v.titulo LIKE ?")
+                            .collect(Collectors.joining(" OR "));
+
+                    where.append("(").append(titleConditions).append(")");
+
+                    valores.forEach(valor -> params.add("%" + valor + "%"));
+                    break;
+
                 default:
                     // Se um filtro for adicionado mas não tiver um case aqui, ele será ignorado.
                     // Isso evita o erro de "AND AND", mas é bom logar um aviso.
