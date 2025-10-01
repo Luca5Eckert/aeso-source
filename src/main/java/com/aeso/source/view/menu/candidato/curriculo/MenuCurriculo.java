@@ -115,7 +115,7 @@ public class MenuCurriculo extends Menu {
             System.out.println(" " + (i + 1) + " - " + escolaridades[i].getDescricao());
         }
 
-        System.out.print("\n Selecione seu nivel de scolaridade: ");
+        System.out.print("\n Selecione seu nivel de escolaridade: ");
 
         String entrada = getLeitor().nextLine();
         int escolaridade = verificaInteiro(entrada);
@@ -153,7 +153,7 @@ public class MenuCurriculo extends Menu {
             System.out.println("-- ID: " + index + " -----------------------------------------");
             System.out.println(" Formação: " + curriculo.formacao());
             System.out.println(" Escolaridade: " + curriculo.escolaridade());
-            System.out.println(" Descrção: " + curriculo.descricao());
+            System.out.println(" Descrição: " + curriculo.descricao());
         }
     }
 

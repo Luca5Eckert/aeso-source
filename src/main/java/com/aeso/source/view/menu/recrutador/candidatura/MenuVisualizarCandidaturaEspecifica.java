@@ -27,15 +27,12 @@ public class MenuVisualizarCandidaturaEspecifica extends Menu {
 
     }
 
-    public void menuPrincipal (List<VisualizarCurriculoResponse> curriculos){
+    public void menuPrincipal (VisualizarCurriculoResponse curriculos){
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println("                              CANDIDATURA");
         System.out.println("--------------------------------------------------------------------------------");
 
         int index = 1;
-
-        curriculos.forEach(System.out::println);
-
 
     }
 }

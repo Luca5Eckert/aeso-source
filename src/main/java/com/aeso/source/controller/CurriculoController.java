@@ -48,7 +48,7 @@ public class CurriculoController {
         return curriculoMapper.toResponse(curriculo);
     }
 
-    public List<VisualizarCurriculoResponse> pegarCurriculo(long idCurriculo){
+    public VisualizarCurriculoResponse pegarCurriculo(long idCurriculo){
         return curriculoService.pegarCurriculoPorCandidatura(idCurriculo);
     }
 
