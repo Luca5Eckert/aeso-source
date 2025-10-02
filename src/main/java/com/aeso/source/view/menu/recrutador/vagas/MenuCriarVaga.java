@@ -58,6 +58,8 @@ public class MenuCriarVaga extends Menu {
 
         System.out.println("| Vaga criada com sucesso");
         System.out.println("--------------------------------------------------------------------------------");
+
+        setProximoMenu(new MenuPrincipalRecrutador(getLeitor(), sessaoUsuario));
     }
 
     private VagaAdicionarRequest chamarMenu() {
@@ -105,6 +107,7 @@ public class MenuCriarVaga extends Menu {
                 empresaID,
                 modeloDeTrabalho,
                 tipoVaga,
+                sessaoUsuario.getIdSessao(),
                 listaRequisitos
         );
     }

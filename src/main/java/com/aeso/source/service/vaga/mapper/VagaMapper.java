@@ -25,6 +25,7 @@ public class VagaMapper {
         vaga.setAbertaAte(vagaAdicionarRequest.abertaAte());
         vaga.setModeloDeTrabalho(vagaAdicionarRequest.modeloDeTrabalho());
         vaga.setTipoVaga(vagaAdicionarRequest.tipoVaga());
+        vaga.setAdicionadoPor(vagaAdicionarRequest.idAdicionou());
         vaga.setRequisitos(vagaAdicionarRequest.requisitos().stream().map(Tag::new).toList());
 
         return vaga;
@@ -42,7 +43,6 @@ public class VagaMapper {
         vaga.setAbertaAte(vagaAtualizarRequest.abertaAte());
         vaga.setModeloDeTrabalho(vagaAtualizarRequest.modeloDeTrabalho());
         vaga.setTipoVaga(vagaAtualizarRequest.tipoVaga());
-
         vaga.setAtualizadoEm(LocalDateTime.now());
 
 
