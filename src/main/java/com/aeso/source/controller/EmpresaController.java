@@ -60,4 +60,8 @@ public class EmpresaController {
         return empresa.stream().map(empresaMapper::toResponse).toList();
     }
 
+    public List<EmpresaResponse> pegarEmpresasNaoAssociadas(long idUsuario) {
+        var empresas = empresaService.pegarEmpresasNaoAssociadas(idUsuario);
+        return empresas.stream().map(empresaMapper::toResponse).toList();
+    }
 }

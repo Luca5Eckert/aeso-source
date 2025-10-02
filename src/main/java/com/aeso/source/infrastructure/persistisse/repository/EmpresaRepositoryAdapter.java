@@ -57,4 +57,9 @@ public class EmpresaRepositoryAdapter implements EmpresaRepository {
         return empresaDao.existeUsuarioEmEmpresaCandidatura(idUsuario, id);
     }
 
+    @Override
+    public List<Empresa> pegarEmpresasNaoAssociadas(long idUsuario) {
+        return empresaDao.pegarEmpresasNaoAssociadas(idUsuario);
+    }
+
 }

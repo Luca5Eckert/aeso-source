@@ -22,4 +22,6 @@ public interface UsuarioRepository {
     void atualizar(Usuario usuario);
 
     List<Usuario> buscarUsuarios();
+
+    void associarEmpresa(long usuarioId, long empresaId);
 }

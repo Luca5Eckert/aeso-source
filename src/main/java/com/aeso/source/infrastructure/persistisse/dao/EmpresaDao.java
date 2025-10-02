@@ -177,5 +177,32 @@ public class EmpresaDao {
         }
     }
 
-}
+    public List<Empresa> pegarEmpresasNaoAssociadas(long idUsuario) {
+        List<Empresa> empresas = new ArrayList<>();
+        String sql = """
+            SELECT e.*
+            FROM empresa e
+            WHERE NOT EXISTS (
+                SELECT 1
+                FROM usuario_empresa ue
+                WHERE ue.empresa_id = e.id AND ue.usuario_id = ?
+            )
+        """;
 
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setLong(1, idUsuario);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    empresas.add(mapearEmpresa(rs));
+                }
+            }
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao buscar empresas não associadas ao usuário: " + e.getMessage());
+        }
+
+        return empresas;
+    }
+}

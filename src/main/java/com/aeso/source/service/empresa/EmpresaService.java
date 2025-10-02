@@ -61,4 +61,8 @@ public class EmpresaService {
     public List<Empresa> buscarEmpresaIdUsuario(long id){
         return empresaRepository.buscarEmpresasIdUsuario(id);
     }
+
+    public List<Empresa> pegarEmpresasNaoAssociadas(long idUsuario) {
+        return empresaRepository.pegarEmpresasNaoAssociadas(idUsuario);
+    }
 }

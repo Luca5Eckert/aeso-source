@@ -55,5 +55,7 @@ public class UsuarioController {
     }
 
 
-
+    public void associarEmpresa(long usuarioId, long empresaId) {
+        usuarioService.associarEmpresa(usuarioId, empresaId);
+    }
 }
