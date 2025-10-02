@@ -45,7 +45,7 @@ public class MenuCadastrarUsuario extends Menu {
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println("                        CADASTRAR NOVO USUÁRIO");
         System.out.println("--------------------------------------------------------------------------------");
-        System.out.println(" Digite '0' a qualquer momento para cancelar a operação.");
+        System.out.println(" Digite '0' para cancelar a operação.");
 
         System.out.print("\n Nome completo: ");
         String nomeStr = getLeitor().nextLine();

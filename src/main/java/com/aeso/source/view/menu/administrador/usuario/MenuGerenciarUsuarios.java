@@ -31,12 +31,12 @@ public class MenuGerenciarUsuarios extends Menu {
 
     private String chamarMenu() {
         System.out.println("--------------------------------------------------------------------------------");
-        System.out.println("                       GERENCIAMENTO DE RECRUTADORES");
+        System.out.println("                          GERENCIAMENTO DE USUÁRIOS");
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" 0- Voltar");
         System.out.println("--------------------------------------------------------------------------------");
-        System.out.println(" 1- Listar todos os recrutadores");
-        System.out.println(" 2- Cadastrar novo recrutador");
+        System.out.println(" 1- Listar todos os usuários");
+        System.out.println(" 2- Cadastrar novo usuário");
         System.out.println("--------------------------------------------------------------------------------");
 
         return getLeitor().nextLine();
