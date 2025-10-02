@@ -9,4 +9,9 @@ import java.time.Instant;
 import java.time.LocalDate;
 
 public record UsuarioResponse(long id, String nome, String email, String cpf, TipoUsuario tipo, LocalDate dataNascimento, Instant criadoEm, Instant atualizadoEm) {
+
+    @Override
+    public String toString() {
+        return " " + nome  +  "   " + email;
+    }
 }

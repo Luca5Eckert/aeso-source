@@ -1,4 +1,4 @@
-package com.aeso.source.view.menu.administrador.recrutador;
+package com.aeso.source.view.menu.administrador.usuario;
 
 import com.aeso.source.infrastructure.util.beans.UsuarioBeansUtil;
 import com.aeso.source.view.Leitor;
@@ -6,11 +6,11 @@ import com.aeso.source.view.SessaoUsuario;
 import com.aeso.source.view.menu.Menu;
 import com.aeso.source.view.menu.administrador.MenuPrincipalAdministrator;
 
-public class MenuGerenciarRecrutador extends Menu {
+public class MenuGerenciarUsuarios extends Menu {
 
     private final SessaoUsuario sessaoUsuario;
 
-    public MenuGerenciarRecrutador(Leitor leitor, SessaoUsuario sessaoUsuario) {
+    public MenuGerenciarUsuarios(Leitor leitor, SessaoUsuario sessaoUsuario) {
         super(leitor);
         this.sessaoUsuario = sessaoUsuario;
     }
@@ -21,8 +21,8 @@ public class MenuGerenciarRecrutador extends Menu {
 
         Menu menu = switch (entrada) {
             case "0" -> new MenuPrincipalAdministrator(getLeitor(), sessaoUsuario);
-            case "1" -> new MenuListarRecrutadores(getLeitor(), sessaoUsuario, UsuarioBeansUtil.pegarInstanciaUsuarioController());
-            case "2" -> new MenuCadastrarRecrutador(getLeitor(), sessaoUsuario, UsuarioBeansUtil.pegarInstanciaUsuarioController());
+            case "1" -> new MenuListarUsuarios(getLeitor(), sessaoUsuario, UsuarioBeansUtil.pegarInstanciaUsuarioController());
+            case "2" -> new MenuCadastrarUsuario(getLeitor(), sessaoUsuario, UsuarioBeansUtil.pegarInstanciaUsuarioController());
             default -> this;
         };
 

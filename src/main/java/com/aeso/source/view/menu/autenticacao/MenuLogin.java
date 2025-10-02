@@ -7,6 +7,7 @@ import com.aeso.source.view.Leitor;
 import com.aeso.source.view.SessaoUsuario;
 import com.aeso.source.view.menu.Menu;
 import com.aeso.source.view.menu.MenuGeral;
+import com.aeso.source.view.menu.administrador.MenuPrincipalAdministrator;
 import com.aeso.source.view.menu.candidato.MenuPrincipalCandidato;
 import com.aeso.source.view.menu.recrutador.MenuPrincipalRecrutador;
 
@@ -40,6 +41,7 @@ public class MenuLogin extends Menu {
         Menu menu = switch(usuarioLoginResponse.tipoUsuario()){
             case CANDIDATO -> new MenuPrincipalCandidato(getLeitor(), sessaoUsuario);
             case RECRUTADOR -> new MenuPrincipalRecrutador(getLeitor(), sessaoUsuario);
+            case ADMINISTRADOR -> new MenuPrincipalAdministrator(getLeitor(), sessaoUsuario);
         };
 
         setProximoMenu(menu);

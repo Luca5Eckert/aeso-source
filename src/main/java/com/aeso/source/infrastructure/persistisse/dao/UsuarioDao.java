@@ -110,7 +110,7 @@ public class UsuarioDao {
             ps.setLong(1, id);
             ps.executeUpdate();
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao conectar o banco de dados");
+            throw new ConexaoException("Erro ao conectar o banco de dados: " + e.getMessage());
         }
     }
 

@@ -5,6 +5,7 @@ import com.aeso.source.dto.empresa.EmpresaResponse; // Supondo a existência des
 import com.aeso.source.view.Leitor;
 import com.aeso.source.view.SessaoUsuario;
 import com.aeso.source.view.menu.Menu;
+import com.aeso.source.view.menu.administrador.empresa.MenuEditarEmpresa;
 
 public class MenuVisualizarEmpresa extends Menu {
 
@@ -26,12 +27,33 @@ public class MenuVisualizarEmpresa extends Menu {
 
         Menu menu = switch (entrada.trim().toUpperCase()) {
             case "0" -> devolverProximoMenu();
-            case "1" -> new MenuEditarEmpresa(getLeitor(), sessaoUsuario, empresaController, empresaResponse, devolverProximoMenu());
-            case "2" -> new MenuExcluirEmpresa(getLeitor(), sessaoUsuario, empresaController, empresaResponse, devolverProximoMenu());
+            case "1" ->
+                    new MenuEditarEmpresa(getLeitor(), empresaController, empresaResponse, sessaoUsuario, this);
+            case "2" -> deletarEmpresa();
             default -> this;
         };
 
         setProximoMenu(menu);
+    }
+
+    private Menu deletarEmpresa() {
+        System.out.println("--------------------------------------------------------------------------------");
+        System.out.println(" Confirmar exclusão do recrutador: " + empresaResponse.id());
+        System.out.println(" 1 - Sim");
+        System.out.println(" 2 - Não");
+        System.out.println("--------------------------------------------------------------------------------");
+
+        int confirmacao = getLeitor().nextInt();
+
+        switch (confirmacao) {
+            case 1 -> {
+                empresaController.deletarPorId(empresaResponse.id());
+                System.out.println("| Recrutador deletado com sucesso");
+            }
+            case 2 -> System.out.println("| Operação cancelada com sucesso");
+        }
+
+        return this;
     }
 
     private String chamarMenu() {

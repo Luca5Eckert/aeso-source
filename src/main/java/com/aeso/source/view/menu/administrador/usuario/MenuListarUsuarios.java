@@ -1,4 +1,4 @@
-package com.aeso.source.view.menu.administrador.recrutador;
+package com.aeso.source.view.menu.administrador.usuario;
 
 import com.aeso.source.controller.UsuarioController;
 import com.aeso.source.dto.usuario.UsuarioResponse;
@@ -10,13 +10,13 @@ import org.apache.commons.lang3.math.NumberUtils;
 
 import java.util.List;
 
-public class MenuListarRecrutadores extends Menu {
+public class MenuListarUsuarios extends Menu {
 
     private final SessaoUsuario sessaoUsuario;
     private final UsuarioController usuarioController;
-    private List<UsuarioResponse> recrutadoresCache;
+    private List<UsuarioResponse> usuariosCache;
 
-    public MenuListarRecrutadores(Leitor leitor, SessaoUsuario sessaoUsuario, UsuarioController usuarioController) {
+    public MenuListarUsuarios(Leitor leitor, SessaoUsuario sessaoUsuario, UsuarioController usuarioController) {
         super(leitor);
         this.sessaoUsuario = sessaoUsuario;
         this.usuarioController = usuarioController;
@@ -24,52 +24,52 @@ public class MenuListarRecrutadores extends Menu {
 
     @Override
     public void executarMenu() {
-        if (recrutadoresCache == null) {
-            recrutadoresCache = usuarioController.pegarUsuarios();
+        if (usuariosCache == null) {
+            usuariosCache = usuarioController.pegarUsuarios();
         }
 
-        String entrada = chamarMenu(recrutadoresCache);
+        String entrada = chamarMenu(usuariosCache);
 
-        if (verificarSeUsuarioEscolheuRecrutador(entrada, recrutadoresCache)) {
+        if (verificarSeUsuarioEscolheuUsuario(entrada, usuariosCache)) {
             return;
         }
 
         switch (entrada.trim().toUpperCase()) {
-            case "0" -> setProximoMenu(new MenuGerenciarRecrutador(getLeitor(), sessaoUsuario));
-            case "R" -> recarregarRecrutadores();
+            case "0" -> setProximoMenu(new MenuGerenciarUsuarios(getLeitor(), sessaoUsuario));
+            case "R" -> recarregarUsuarios();
             default -> setProximoMenu(this);
         }
     }
 
-    private void recarregarRecrutadores() {
-        this.recrutadoresCache = usuarioController.pegarUsuarios();
+    private void recarregarUsuarios() {
+        this.usuariosCache = usuarioController.pegarUsuarios();
         setProximoMenu(this);
     }
 
-    private String chamarMenu(List<UsuarioResponse> recrutadores) {
+    private String chamarMenu(List<UsuarioResponse> usuarios) {
         System.out.println("--------------------------------------------------------------------------------");
-        System.out.println("                          LISTA DE RECRUTADORES");
+        System.out.println("                          LISTA DE USUARIOS");
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" 0 - Voltar");
         System.out.println(" R - Recarregar");
-        System.out.println("\n Digite o número do recrutador para ver mais detalhes:");
+        System.out.println("\n Digite o número do usuario para ver mais detalhes:");
         System.out.println("--------------------------------------------------------------------------------");
 
-        ConsoleUtil.imprimirLista(recrutadores);
+        ConsoleUtil.imprimirLista(usuarios);
 
         System.out.println("--------------------------------------------------------------------------------");
         return getLeitor().nextLine();
     }
 
-    private boolean verificarSeUsuarioEscolheuRecrutador(String entrada, List<UsuarioResponse> recrutadores) {
+    private boolean verificarSeUsuarioEscolheuUsuario(String entrada, List<UsuarioResponse> usuarios) {
         if (!NumberUtils.isCreatable(entrada)) return false;
 
         int index = Integer.parseInt(entrada) - 1;
 
-        if (index >= 0 && index < recrutadores.size()) {
-            var recrutadorResponse = recrutadores.get(index);
+        if (index >= 0 && index < usuarios.size()) {
+            var usuarioResponse = usuarios.get(index);
 
-            setProximoMenu(new MenuVisualizarRecrutador(getLeitor(), sessaoUsuario, usuarioController, recrutadorResponse, this));
+            setProximoMenu(new MenuVisualizarUsuario(getLeitor(), sessaoUsuario, usuarioController, usuarioResponse, this));
             return true;
         }
         return false;
