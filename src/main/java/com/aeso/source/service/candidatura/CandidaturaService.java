@@ -8,7 +8,6 @@ import com.aeso.source.model.candidatura.enumerator.EstadoCandidatura;
 import com.aeso.source.model.candidatura.exception.CandidaturaException;
 import com.aeso.source.model.curriculo.Curriculo;
 import com.aeso.source.model.curriculo.exception.CurriculoException;
-import com.aeso.source.model.empresa.Empresa;
 import com.aeso.source.model.vaga.Vaga;
 import com.aeso.source.model.vaga.exception.VagaException;
 import com.aeso.source.repository.EmpresaRepository;
@@ -17,7 +16,6 @@ import com.aeso.source.repository.CurriculoRepository;
 import com.aeso.source.repository.VagaRepository;
 
 import java.util.List;
-import java.util.Optional;
 
 public class CandidaturaService {
 
@@ -61,16 +59,10 @@ public class CandidaturaService {
     }
 
     public void alterarEstadoCandidatura(CandidaturaAlterarStatusRequest candidaturaAlterarStatusRequest, long idUsuario) {
-        var candidatura = candidaturaRepository.buscarPorId(candidaturaAlterarStatusRequest.id()).orElseThrow( () -> new CandidaturaException("Candidatura não encontrada com o id: " + candidaturaAlterarStatusRequest.id()));
-
-        Empresa empresa = candidatura.getVaga().getEmpresa();
-
-        if (!empresaRepository.existeUsuarioEmEmpresa(idUsuario, empresa.getId())) {
+        if (!empresaRepository.existeUsuarioEmEmpresaCandidatura(idUsuario, candidaturaAlterarStatusRequest.id())) {
             throw new CandidaturaException("Usuário não tem permissão para alterar candidatura");
         }
-
-        candidatura.setEstadoCandidatura(candidaturaAlterarStatusRequest.estadoCandidatura());
-        candidaturaRepository.salvar(candidatura);
+        candidaturaRepository.alterarEstadoCandidatura(candidaturaAlterarStatusRequest.id(), candidaturaAlterarStatusRequest.estadoCandidatura());
     }
 
     public List<VisualizarCandidaturasRelacionadasResponse> pegarCandidaturasPorVaga(long idUsuario) { return candidaturaRepository.pegarCandidaturasPorVaga(idUsuario);  }

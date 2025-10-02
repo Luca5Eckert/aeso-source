@@ -23,6 +23,6 @@ public interface EmpresaRepository {
 
     List<Empresa> buscarEmpresasIdUsuario(long id);
 
-    public boolean existeUsuarioEmEmpresa(long idUsuario, long id);
+    boolean existeUsuarioEmEmpresaCandidatura(long idUsuario, long id);
 
 }

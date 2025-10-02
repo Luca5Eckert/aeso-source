@@ -1,27 +1,21 @@
 package com.aeso.source.view.menu.recrutador.vagas;
 
-import com.aeso.source.controller.CandidaturaController;
 import com.aeso.source.controller.VagaController;
-import com.aeso.source.dto.candidatura.CandidaturaResponse;
 import com.aeso.source.dto.vaga.VagaResponse;
 import com.aeso.source.infrastructure.util.beans.CandidaturaBeansUtil;
-import com.aeso.source.infrastructure.util.beans.VagaBeansUtil;
+import com.aeso.source.infrastructure.util.beans.CurriculoBeansUtil;
 import com.aeso.source.view.Leitor;
-import com.aeso.source.view.MenuManager;
-import com.aeso.source.view.MenuProvider;
 import com.aeso.source.view.SessaoUsuario;
 import com.aeso.source.view.menu.Menu;
 import com.aeso.source.view.menu.recrutador.candidatura.MenuVisualizarCandidaturasRelacionadas;
 
-import java.util.List;
-
-public class MenuVisualizarCandidaturas extends Menu {
+public class MenuVisualizarVagaEspecifica extends Menu {
 
     private final VagaController vagaController;
     private final SessaoUsuario sessaoUsuario;
     private final VagaResponse vagaSelecionada;
 
-    public MenuVisualizarCandidaturas(Leitor leitor, VagaController vagaController, SessaoUsuario sessaoUsuario, VagaResponse vagaSelecionada) {
+    public MenuVisualizarVagaEspecifica(Leitor leitor, VagaController vagaController, SessaoUsuario sessaoUsuario, VagaResponse vagaSelecionada) {
         super(leitor);
         this.vagaController = vagaController;
         this.sessaoUsuario = sessaoUsuario;
@@ -51,7 +45,7 @@ public class MenuVisualizarCandidaturas extends Menu {
             int escolha = getLeitor().nextInt();
 
             if (escolha == 1) {
-                setProximoMenu(new MenuVisualizarCandidaturasRelacionadas(getLeitor(), CandidaturaBeansUtil.pegarCandidaturaController(), sessaoUsuario, vaga));
+                setProximoMenu(new MenuVisualizarCandidaturasRelacionadas(getLeitor(), CandidaturaBeansUtil.pegarCandidaturaController(), CurriculoBeansUtil.pegarCurriculoController(), sessaoUsuario, vaga));
                 return;
             } else if (escolha == 0) {
                 setProximoMenu(new MenuVizualizarVagasRelacionadas(getLeitor(), vagaController, sessaoUsuario));

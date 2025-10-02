@@ -7,14 +7,8 @@ import com.aeso.source.model.candidatura.enumerator.EstadoCandidatura;
 import com.aeso.source.model.curriculo.Curriculo;
 import com.aeso.source.model.curriculo.enumerator.Escolaridade;
 import com.aeso.source.model.usuario.Usuario;
-import com.aeso.source.model.usuario.valueobject.Cpf;
-import com.aeso.source.model.usuario.valueobject.Email;
-import com.aeso.source.model.usuario.valueobject.Nome;
-import com.aeso.source.model.usuario.enumerator.TipoUsuario;
 
 import java.sql.*;
-import java.time.Instant;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -184,7 +178,14 @@ public class CurriculoDao {
         return curriculos;
     }
 
-    public VisualizarCurriculoResponse pegarCurriculo(long idUsuario) {
+    /**
+     * Método que pega o curriculo que está relacionada com
+     * a vaga
+     *
+     * @param idCandidatura id da candadidatura que será pega o curriculo
+     * @return retorna um optional contendo ou VisualizarCurriculoResponse ou vazio
+     */
+    public Optional<VisualizarCurriculoResponse> pegarCurriculo(long idCandidatura) {
         String sql = """
                 SELECT curriculo.id AS curriculo_id
                 ,vaga.titulo AS titulo_vaga
@@ -197,31 +198,34 @@ public class CurriculoDao {
                 JOIN vaga ON candidatura.vaga_id = vaga.id
                 JOIN curriculo ON candidatura.curriculo_id = curriculo.id
                 JOIN usuario ON curriculo.usuario_id = usuario.id
-                WHERE usuario.id = ?
+                WHERE candidatura.id = ?
                 """;
 
         try (Connection conn = Conexao.conectar();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setLong(1, idUsuario);
+            ps.setLong(1, idCandidatura);
 
             try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    VisualizarCurriculoResponse response =
-                            new VisualizarCurriculoResponse(
-                                    rs.getLong("curiculo_id"),
+                if (rs.next()) {
+                    return
+                            Optional.of(new VisualizarCurriculoResponse(
+                                    rs.getLong("curriculo_id"),
                                     rs.getString("titulo_vaga"),
                                     rs.getString("nome_usuario"),
                                     rs.getString("formacao"),
                                     Escolaridade.valueOf(rs.getString("escolaridade")),
                                     rs.getString("descricao"),
-                                    EstadoCandidatura.valueOf("estado")
-                            );
+                                    EstadoCandidatura.valueOf(rs.getString("estado")),
+                                    idCandidatura
+                            ));
                 }
             }
         } catch (SQLException e) {
             throw new ConexaoException("Erro ao buscar candidaturas por usuário: " + e.getMessage());
         }
+
+        return Optional.empty();
     }
 
     private Curriculo mapearCurriculo(ResultSet rs) throws SQLException {

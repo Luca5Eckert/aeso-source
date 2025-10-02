@@ -21,7 +21,7 @@ public interface CurriculoRepository {
 
     List<Curriculo> buscarCurriculoIdUsuario( long usuario_id);
 
-    Optional<VisualizarCurriculoResponse> pegarCurriculoPorCandidatura(long idCurriculo);
+    Optional<VisualizarCurriculoResponse> pegarCurriculoPorCandidatura(long idCandidatura);
 
     boolean existeComId(long l);
 }
