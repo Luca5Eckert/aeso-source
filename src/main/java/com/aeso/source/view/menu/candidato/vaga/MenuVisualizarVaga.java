@@ -8,6 +8,7 @@ import com.aeso.source.dto.vaga.VagaResponse;
 import com.aeso.source.infrastructure.util.ConsoleUtil;
 import com.aeso.source.infrastructure.util.beans.CandidaturaBeansUtil;
 import com.aeso.source.infrastructure.util.beans.CurriculoBeansUtil;
+import com.aeso.source.infrastructure.util.beans.VagaBeansUtil;
 import com.aeso.source.model.candidatura.Candidatura;
 import com.aeso.source.model.curriculo.Curriculo;
 import com.aeso.source.view.Leitor;
@@ -21,16 +22,17 @@ public class MenuVisualizarVaga extends Menu {
     private final VagaController vagaController;
     private final VagaResponse vagaResponse;
     private final SessaoUsuario sessaoUsuario;
+    private final Filtro filtro;
 
     private static final DateTimeFormatter FORMATADOR_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
 
-    public MenuVisualizarVaga(Leitor leitor, VagaController vagaController, VagaResponse vagaResponse, SessaoUsuario sessaoUsuario, Menu proximoMenu) {
+    public MenuVisualizarVaga(Leitor leitor, VagaController vagaController, VagaResponse vagaResponse, SessaoUsuario sessaoUsuario, Filtro filtro) {
         super(leitor);
         this.vagaController = vagaController;
         this.vagaResponse = vagaResponse;
         this.sessaoUsuario = sessaoUsuario;
-        setProximoMenu(proximoMenu);
+        this.filtro = filtro;
     }
 
     @Override
@@ -38,8 +40,8 @@ public class MenuVisualizarVaga extends Menu {
         String entrada = chamarMenu();
 
         Menu menu = switch (entrada.trim().toUpperCase()){
-            case "0" -> devolverProximoMenu();
-            case "1" -> new MenuCandidatarVaga(getLeitor(), vagaResponse, sessaoUsuario, CurriculoBeansUtil.pegarCurriculoController(), CandidaturaBeansUtil.pegarCandidaturaController(), devolverProximoMenu());
+            case "0" -> new MenuVagasCandidatos(getLeitor(), VagaBeansUtil.pegarVagaController(), sessaoUsuario, filtro);
+            case "1" -> new MenuCandidatarVaga(getLeitor(), vagaResponse, sessaoUsuario, CurriculoBeansUtil.pegarCurriculoController(), CandidaturaBeansUtil.pegarCandidaturaController(), filtro);
             default -> this;
         };
 

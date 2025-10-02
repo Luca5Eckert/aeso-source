@@ -20,22 +20,23 @@ public class Vaga {
     private ModeloDeTrabalho modeloDeTrabalho;
     private TipoVaga tipoVaga;
     private List<Tag> requisitos;
-    private  long adicionadoPor;
+    private long adicionadoPor;
     private LocalDateTime atualizadoEm;
 
     public Vaga() {
+        this.adicionadoPor = -1;
         this.dataPublicacao = LocalDateTime.now();
         this.atualizadoEm = LocalDateTime.now();
     }
 
     public Vaga(long id) {
         this.id = id;
+        this.adicionadoPor = -1;
         this.dataPublicacao = LocalDateTime.now();
         this.atualizadoEm = LocalDateTime.now();
     }
 
     public Vaga(long id, String descricao, String titulo, Date abertaAte, Empresa empresa, ModeloDeTrabalho modeloDeTrabalho, TipoVaga tipoVaga, List requisitos, long adicionadoPor) {
-        this();
         this.id = id;
         this.titulo = titulo;
         this.descricao = descricao;

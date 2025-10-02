@@ -4,6 +4,7 @@ import com.aeso.source.controller.CandidaturaController;
 import com.aeso.source.controller.CurriculoController;
 import com.aeso.source.dto.candidatura.CandidaturaAdicionarRequest;
 import com.aeso.source.dto.curriculo.CurriculoResponse;
+import com.aeso.source.dto.filtro.Filtro;
 import com.aeso.source.dto.vaga.VagaResponse;
 import com.aeso.source.infrastructure.util.ConsoleUtil;
 import com.aeso.source.infrastructure.util.beans.VagaBeansUtil;
@@ -22,14 +23,16 @@ public class MenuCandidatarVaga extends Menu {
     private final CurriculoController curriculoController;
     private final CandidaturaController candidaturaController;
 
+    private final Filtro filtro;
 
-    protected MenuCandidatarVaga(Leitor leitor, VagaResponse vagaResponse, SessaoUsuario sessaoUsuario, CurriculoController curriculoController, CandidaturaController candidaturaController, Menu menu) {
+
+    protected MenuCandidatarVaga(Leitor leitor, VagaResponse vagaResponse, SessaoUsuario sessaoUsuario, CurriculoController curriculoController, CandidaturaController candidaturaController, Filtro filtro) {
         super(leitor);
         this.vagaResponse = vagaResponse;
         this.sessaoUsuario = sessaoUsuario;
         this.curriculoController = curriculoController;
         this.candidaturaController = candidaturaController;
-        setProximoMenu(menu);
+        this.filtro = filtro;
     }
 
 
@@ -38,7 +41,7 @@ public class MenuCandidatarVaga extends Menu {
         var curriculoAdicionarRequest = chamarMenu();
 
         if(curriculoAdicionarRequest == null) {
-            setProximoMenu(new MenuVisualizarVaga(getLeitor(), VagaBeansUtil.pegarVagaController(), vagaResponse, sessaoUsuario, devolverProximoMenu()));
+            setProximoMenu(new MenuVisualizarVaga(getLeitor(), VagaBeansUtil.pegarVagaController(), vagaResponse, sessaoUsuario, filtro));
             return;
         }
 
@@ -79,7 +82,6 @@ public class MenuCandidatarVaga extends Menu {
 
         return switch(entrada.toUpperCase()){
             case "A" -> adicionarCurriculo();
-            case "O" -> null;
             default -> null;
         };
 
@@ -101,8 +103,6 @@ public class MenuCandidatarVaga extends Menu {
         return num <= lista.size() && num > 0;
     }
 
-    public static void main(String[] args) {
 
-    }
 
 }

@@ -69,7 +69,7 @@ public class MenuTagCandidato extends Menu {
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" 0 - Voltar");
         System.out.println("--------------------------------------------------------------------------------");
-        System.out.println(" Digite o número em uma para apagar: ");
+        System.out.println(" Digite o número de uma tag para apagar: ");
 
         ConsoleUtil.imprimirLista(tags);
 

@@ -71,8 +71,6 @@ public class VagaDao {
 
             try (PreparedStatement psRequisito = conn.prepareStatement(sqlRequisito)) {
                 for (Tag requisito : vaga.getRequisitos()) {
-                    // Garante que a tag exista antes de criar a relação
-                    tagDao.adicionar(requisito);
                     psRequisito.setLong(1, vaga.getId());
                     psRequisito.setString(2, requisito.getValor());
                     psRequisito.addBatch();
@@ -83,7 +81,7 @@ public class VagaDao {
             conn.commit();
 
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao se conectar no banco de dados");
+            throw new ConexaoException("Erro ao se conectar no banco de dados: " + e.getMessage());
         }
     }
 
