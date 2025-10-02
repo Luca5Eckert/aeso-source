@@ -1,29 +1,30 @@
 package com.aeso.source.view.menu.recrutador.candidatura;
 
 import com.aeso.source.controller.CandidaturaController;
-import com.aeso.source.controller.VagaController;
-import com.aeso.source.dto.candidatura.CandidaturaResponse;
+import com.aeso.source.controller.CurriculoController;
 import com.aeso.source.dto.candidatura.VisualizarCandidaturasRelacionadasResponse;
 import com.aeso.source.dto.vaga.VagaResponse;
+import com.aeso.source.infrastructure.util.beans.CandidaturaBeansUtil;
+import com.aeso.source.infrastructure.util.beans.CurriculoBeansUtil;
 import com.aeso.source.infrastructure.util.beans.VagaBeansUtil;
 import com.aeso.source.view.Leitor;
 import com.aeso.source.view.SessaoUsuario;
 import com.aeso.source.view.menu.Menu;
-import com.aeso.source.view.menu.recrutador.vagas.MenuVisualizarCandidaturas;
+import com.aeso.source.view.menu.recrutador.vagas.MenuVisualizarVagaEspecifica;
 
 import java.util.List;
 
 public class MenuVisualizarCandidaturasRelacionadas extends Menu {
 
     private final CandidaturaController candidaturaController;
+    private final CurriculoController curriculoController;
     private final SessaoUsuario sessaoUsuario;
     private final VagaResponse vagaResponse;
 
-
-
-    public MenuVisualizarCandidaturasRelacionadas(Leitor leitor, CandidaturaController candidaturaController, SessaoUsuario sessaoUsuario, VagaResponse vagaResponse) {
+    public MenuVisualizarCandidaturasRelacionadas(Leitor leitor, CandidaturaController candidaturaController, CurriculoController curriculoController, SessaoUsuario sessaoUsuario, VagaResponse vagaResponse) {
         super(leitor);
         this.candidaturaController = candidaturaController;
+        this.curriculoController = curriculoController;
         this.sessaoUsuario = sessaoUsuario;
         this.vagaResponse = vagaResponse;
     }
@@ -37,15 +38,15 @@ public class MenuVisualizarCandidaturasRelacionadas extends Menu {
             System.out.println("--------------------------------------------------------------------------------");
             System.out.println("                 Nenhuma candidatura encontrada para suas vaga.");
             System.out.println("--------------------------------------------------------------------------------");
-            setProximoMenu(new MenuVisualizarCandidaturas(getLeitor(), VagaBeansUtil.pegarVagaController(), sessaoUsuario, vagaResponse));
+            setProximoMenu(new MenuVisualizarVagaEspecifica(getLeitor(), VagaBeansUtil.pegarVagaController(), sessaoUsuario, vagaResponse));
             return;
         }
 
-        menuPrincipal(candidaturas);
+        chamarMenuPrincipal(candidaturas);
     }
 
 
-    public void menuPrincipal (List<VisualizarCandidaturasRelacionadasResponse> candidaturas){
+    public void chamarMenuPrincipal (List<VisualizarCandidaturasRelacionadasResponse> candidaturas){
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" CANDIDATURAS RELACIONADAS");
         System.out.println("--------------------------------------------------------------------------------");
@@ -59,41 +60,18 @@ public class MenuVisualizarCandidaturasRelacionadas extends Menu {
 
         int escolha = getLeitor().nextInt();
 
-        if (escolha > 0 && escolha <= candidaturas.size()){
+        if (escolha > 0 && escolha <= candidaturas.size()) {
             VisualizarCandidaturasRelacionadasResponse visualizarCandidaturasRelacionadasResponse = candidaturas.get(escolha - 1);
 
-            CandidaturaResponse candidaturaSelecionada = candidaturaController.buscarCandidaturaPorId(visualizarCandidaturasRelacionadasResponse.id());
+            var candidaturaSelecionada = curriculoController.pegarCurriculo(visualizarCandidaturasRelacionadasResponse.id());
 
-            setProximoMenu(new MenuVisualizarCandidaturaEspecifica(getLeitor(), candidaturaController, sessaoUsuario, vagaResponse));
-            visualizarDetalhesCandidatura(candidaturaSelecionada);
-        } else {
-            setProximoMenu(new MenuVisualizarCandidaturas(getLeitor(), VagaBeansUtil.pegarVagaController(), sessaoUsuario, vagaResponse));
-            setProximoMenu(devolverProximoMenu());
+            setProximoMenu(new MenuVisualizarCandidaturaEspecifica(getLeitor(), candidaturaController, sessaoUsuario, candidaturaSelecionada, CurriculoBeansUtil.pegarCurriculoController(), vagaResponse));
+
+            return;
         }
+
+        setProximoMenu(new MenuVisualizarVagaEspecifica(getLeitor(), VagaBeansUtil.pegarVagaController(), sessaoUsuario, vagaResponse));
+
     }
 
-    private void visualizarDetalhesCandidatura(CandidaturaResponse candidatura) {
-        System.out.println("--------------------------------------------------------------------------------");
-        System.out.println("Detalhes da Candidatura");
-        System.out.println("--------------------------------------------------------------------------------");
-        System.out.println("Nome: " + candidatura.curriculoCandidaturaResponse().nomeUsuario());
-        System.out.println("Escolaridade: " + candidatura.curriculoCandidaturaResponse().escolaridade());
-        System.out.println("--------------------------------------------------------------------------------");
-
-        System.out.println("1 - Visualizar curriculo");
-        System.out.println("0 - Voltar");
-
-        int escolha = getLeitor().nextInt();
-
-        switch (escolha) {
-            case 1 -> {
-                System.out.println("| Mostrando curriculo da candidatura " + candidatura.curriculoCandidaturaResponse().escolaridade());
-                setProximoMenu(new MenuVisualizarCandidaturasRelacionadas(getLeitor(), candidaturaController, sessaoUsuario, vagaResponse));
-            }
-
-            default -> {
-                setProximoMenu(this);
-            }
-        }
-    }
 }

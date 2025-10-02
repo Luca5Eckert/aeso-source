@@ -287,4 +287,21 @@ public class CandidaturaDao {
 
         return new Usuario(id, nome, email, cpf, senha, tipo, dataNascimento, criadoEm, atualizadoEm);
     }
+
+    public void alterarEstadoCandidatura(long idCandidatura, EstadoCandidatura novoEstado) {
+        String sql = "UPDATE candidatura SET estado = ? WHERE id = ?";
+
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, novoEstado.toString());
+
+            ps.setLong(2, idCandidatura);
+
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao alterar o estado da candidatura.", e);
+        }
+    }
 }

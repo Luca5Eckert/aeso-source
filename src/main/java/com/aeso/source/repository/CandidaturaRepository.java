@@ -2,6 +2,7 @@ package com.aeso.source.repository;
 
 import com.aeso.source.dto.candidatura.VisualizarCandidaturasRelacionadasResponse;
 import com.aeso.source.model.candidatura.Candidatura;
+import com.aeso.source.model.candidatura.enumerator.EstadoCandidatura;
 import com.aeso.source.model.vaga.Vaga;
 
 import java.util.List;
@@ -21,4 +22,6 @@ public interface CandidaturaRepository {
     boolean verificarSeUsuarioJaTemCandidaturaComVaga(long idVaga, long idUsuario);
 
     List<VisualizarCandidaturasRelacionadasResponse> pegarCandidaturasPorVaga(long idUsuario);
+
+    void alterarEstadoCandidatura(long id, EstadoCandidatura estadoCandidatura);
 }

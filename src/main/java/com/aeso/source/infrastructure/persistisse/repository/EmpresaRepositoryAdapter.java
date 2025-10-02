@@ -53,8 +53,8 @@ public class EmpresaRepositoryAdapter implements EmpresaRepository {
 
 
     @Override
-    public boolean existeUsuarioEmEmpresa(long idUsuario, long id){
-        return empresaDao.existeUsuarioEmEmpresa(idUsuario, id);
+    public boolean existeUsuarioEmEmpresaCandidatura(long idUsuario, long id){
+        return empresaDao.existeUsuarioEmEmpresaCandidatura(idUsuario, id);
     }
 
 }

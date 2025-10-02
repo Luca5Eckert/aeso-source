@@ -1,6 +1,5 @@
 package com.aeso.source.view.menu.recrutador.vagas;
 
-import com.aeso.source.controller.CandidaturaController;
 import com.aeso.source.controller.VagaController;
 import com.aeso.source.dto.vaga.VagaResponse;
 import com.aeso.source.dto.vaga.VizualizarVagasRelacionadasResponse;
@@ -61,35 +60,16 @@ public class MenuVizualizarVagasRelacionadas extends Menu {
             VizualizarVagasRelacionadasResponse vizualizarVagasRelacionadasResponse = vagas.get(escolha - 1);
 
             VagaResponse vagaSelecionada = vagaController.buscarVagaPorId(vizualizarVagasRelacionadasResponse.id());
-            visualizarDetalhesVagas(vagaSelecionada);
-        } else {
-            setProximoMenu(new MenuPrincipalRecrutador(getLeitor(), sessaoUsuario));
+
+            setProximoMenu(new MenuVisualizarVagaEspecifica(getLeitor(), VagaBeansUtil.pegarVagaController(), sessaoUsuario, vagaSelecionada));
+            return;
         }
+
+        setProximoMenu(new MenuPrincipalRecrutador(getLeitor(), sessaoUsuario));
+
     }
 
-    private void visualizarDetalhesVagas(VagaResponse vaga) {
-        System.out.println("--------------------------------------------------------------------------------");
-        System.out.println("                           Detalhes da Vaga");
-        System.out.println("--------------------------------------------------------------------------------");
-        System.out.println("Título: " + vaga.titulo());
-        System.out.println("Empresa: " + vaga.empresa().getNome().value());
-        System.out.println("--------------------------------------------------------------------------------");
 
-        System.out.println("1 - Visualizar candidaturas");
-        System.out.println("0 - Voltar");
-
-        int escolha = getLeitor().nextInt();
-
-        switch (escolha) {
-            case 0 -> setProximoMenu(new MenuVisualizarCandidaturasRelacionadas(getLeitor(), CandidaturaBeansUtil.pegarCandidaturaController(), sessaoUsuario, vaga));
-            case 1 -> {
-                setProximoMenu(new MenuVisualizarCandidaturasRelacionadas(getLeitor(), CandidaturaBeansUtil.pegarCandidaturaController(), sessaoUsuario, vaga));
-            }
-            default -> {
-                setProximoMenu(this);
-            }
-        }
-    }
 
     public static void main(String[] args) {
         // Instancia do leitor
