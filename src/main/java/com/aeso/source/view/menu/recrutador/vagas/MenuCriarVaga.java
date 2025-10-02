@@ -123,7 +123,10 @@ public class MenuCriarVaga extends Menu {
 
             switch(entrada){
                 case "2" -> continuar = false;
-                case "1" -> requisitos.add(pegarRequisito(requisitosSistema));
+                case "1" -> {
+                    requisitos.add(pegarRequisito(requisitosSistema));
+                    System.out.println(" Requisito adicionado com sucesso");
+                }
             }
         }
 
