@@ -17,7 +17,7 @@ import java.util.Optional;
 
 public class UsuarioDao {
 
-    
+
     public void adicionar(Usuario usuario) {
         String sql = "INSERT INTO usuario (nome, email, senha, tipo, data_nascimento, cpf) VALUES (?, ?, ?, ?, ?, ?)";
 
@@ -33,12 +33,11 @@ public class UsuarioDao {
 
             ps.executeUpdate();
         } catch (SQLException e) {
-            // Em uma aplicação real, logar o erro ou lançar uma exceção de repositório
             throw new ConexaoException("Erro ao conectar o banco de dados");
         }
     }
 
-    
+
     public Optional<Usuario> buscarPorEmail(String email) {
         String sql = """
                 SELECT id
@@ -72,7 +71,7 @@ public class UsuarioDao {
         return Optional.empty();
     }
 
-    
+
     public Optional<Usuario> buscarPorId(long id) {
         String sql = "SELECT * FROM usuario WHERE id = ?";
         try (Connection conn = Conexao.conectar();
@@ -90,7 +89,7 @@ public class UsuarioDao {
         return Optional.empty();
     }
 
-    
+
     public void deletarPorEmail(String email) {
         String sql = "DELETE FROM usuario WHERE email = ?";
         try (Connection conn = Conexao.conectar();
@@ -102,7 +101,7 @@ public class UsuarioDao {
         }
     }
 
-    
+
     public void deletarPorId(long id) {
         String sql = "DELETE FROM usuario WHERE id = ?";
         try (Connection conn = Conexao.conectar();
@@ -114,9 +113,8 @@ public class UsuarioDao {
         }
     }
 
-    
+
     public void atualizar(Usuario usuario) {
-        // O campo 'atualizado_em' é atualizado pelo banco, mas podemos forçar com NOW() ou CURRENT_TIMESTAMP
         String sql = "UPDATE usuario SET nome = ?, email = ?, senha = ?, tipo = ?, data_nascimento = ?, cpf = ?, atualizado_em = CURRENT_TIMESTAMP WHERE id = ?";
         try (Connection conn = Conexao.conectar();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -135,7 +133,7 @@ public class UsuarioDao {
         }
     }
 
-    
+
     public List<Usuario> buscarUsuarios() {
         List<Usuario> usuarios = new ArrayList<>();
         String sql = "SELECT * FROM usuario";
@@ -169,5 +167,29 @@ public class UsuarioDao {
         Instant atualizadoEm = rs.getTimestamp("atualizado_em").toInstant();
 
         return new Usuario(id, nome, email, cpf, senha, tipo, dataNascimento, criadoEm, atualizadoEm);
+    }
+
+    /**
+     * Insere um registro na tabela de associação 'usuario_empresa' para vincular
+     * um usuário (recrutador) a uma empresa.
+     *
+     * @param usuarioId O ID do usuário a ser associado.
+     * @param empresaId O ID da empresa a ser associada.
+     */
+    public void associarEmpresa(long usuarioId, long empresaId) {
+        // Query SQL para inserir na tabela de junção
+        String sql = "INSERT INTO usuario_empresa (usuario_id, empresa_id) VALUES (?, ?)";
+
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setLong(1, usuarioId);
+            ps.setLong(2, empresaId);
+
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao associar usuário à empresa: " + e.getMessage());
+        }
     }
 }

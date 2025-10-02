@@ -62,4 +62,8 @@ public class UsuarioService {
     public List<Usuario> buscarUsuarios() {
         return usuarioRepository.buscarUsuarios();
     }
+
+    public void associarEmpresa(long usuarioId, long empresaId) {
+        usuarioRepository.associarEmpresa(usuarioId, empresaId);
+    }
 }

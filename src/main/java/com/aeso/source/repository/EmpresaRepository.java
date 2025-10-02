@@ -25,4 +25,5 @@ public interface EmpresaRepository {
 
     boolean existeUsuarioEmEmpresaCandidatura(long idUsuario, long id);
 
+    List<Empresa> pegarEmpresasNaoAssociadas(long idUsuario);
 }

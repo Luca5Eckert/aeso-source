@@ -4,6 +4,7 @@ import com.aeso.source.controller.UsuarioController;
 import com.aeso.source.dto.usuario.UsuarioAtualizarRequest;
 import com.aeso.source.dto.usuario.UsuarioResponse;
 import com.aeso.source.infrastructure.util.ConsoleUtil;
+import com.aeso.source.infrastructure.util.beans.UsuarioBeansUtil;
 import com.aeso.source.model.usuario.enumerator.TipoUsuario;
 import com.aeso.source.view.Leitor;
 import com.aeso.source.view.SessaoUsuario;
@@ -17,10 +18,13 @@ public class MenuEditarUsuario extends Menu {
 
     private final UsuarioController usuarioController;
     private final UsuarioResponse usuarioOriginal;
+    private final SessaoUsuario sessaoUsuario;
+
     private static final DateTimeFormatter FORMATADOR_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     public MenuEditarUsuario(Leitor leitor, SessaoUsuario sessaoUsuario, UsuarioController usuarioController, UsuarioResponse usuarioOriginal, Menu proximoMenu) {
         super(leitor);
+        this.sessaoUsuario = sessaoUsuario;
         this.usuarioController = usuarioController;
         this.usuarioOriginal = usuarioOriginal;
         setProximoMenu(proximoMenu);
@@ -33,10 +37,14 @@ public class MenuEditarUsuario extends Menu {
 
         if (request == null) {
             System.out.println("\n| Edição cancelada.");
+            setProximoMenu(new MenuVisualizarUsuario(getLeitor(), sessaoUsuario, UsuarioBeansUtil.pegarInstanciaUsuarioController(), usuarioOriginal, devolverProximoMenu()));
             return;
         }
+
         usuarioController.atualizarUsuario(request);
         System.out.println("\n| Usuário atualizado com sucesso!");
+
+       setProximoMenu(new MenuVisualizarUsuario(getLeitor(), sessaoUsuario, UsuarioBeansUtil.pegarInstanciaUsuarioController(), usuarioController.buscarUsuarioPorId(usuarioOriginal.id()), devolverProximoMenu()));
 
     }
 
@@ -77,7 +85,7 @@ public class MenuEditarUsuario extends Menu {
         // --- TIPO USUÁRIO ---
         var tipos = TipoUsuario.pegarTodos();
         System.out.println("\nTipo de Usuário atual: " + usuarioOriginal.tipo());
-        System.out.print("Novo tipo de usuário: ");
+        System.out.println("Novo tipo de usuário: ");
         ConsoleUtil.imprimirLista(tipos);
 
         String escolha = getLeitor().nextLine();

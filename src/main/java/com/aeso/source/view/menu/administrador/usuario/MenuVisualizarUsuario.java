@@ -2,6 +2,8 @@ package com.aeso.source.view.menu.administrador.usuario;
 
 import com.aeso.source.controller.UsuarioController;
 import com.aeso.source.dto.usuario.UsuarioResponse;
+import com.aeso.source.infrastructure.util.beans.EmpresaBeansUtil;
+import com.aeso.source.infrastructure.util.beans.UsuarioBeansUtil;
 import com.aeso.source.model.usuario.enumerator.TipoUsuario;
 import com.aeso.source.view.Leitor;
 import com.aeso.source.view.SessaoUsuario;
@@ -31,8 +33,9 @@ public class MenuVisualizarUsuario extends Menu {
 
         Menu menu = switch (entrada.trim().toUpperCase()) {
             case "0" -> devolverProximoMenu();
-            case "1" -> new MenuEditarUsuario(getLeitor(), sessaoUsuario, usuarioController, usuarioResponse, this);
+            case "1" -> new MenuEditarUsuario(getLeitor(), sessaoUsuario, usuarioController, usuarioResponse, devolverProximoMenu());
             case "2" -> deletarUsuario();
+            case "3" -> adicionarEmpresa();
             default -> this;
         };
 
@@ -54,14 +57,9 @@ public class MenuVisualizarUsuario extends Menu {
                 System.out.println("| Usuario deletado com sucesso");
             }
             case 2 -> System.out.println("| Operação cancelada com sucesso");
-            case 3 -> adicionarEmpresa();
         }
 
         return this;
-    }
-
-    private void adicionarEmpresa() {
-
     }
 
     private String chamarMenu() {
@@ -83,5 +81,9 @@ public class MenuVisualizarUsuario extends Menu {
         System.out.println("--------------------------------------------------------------------------------");
 
         return getLeitor().nextLine();
+    }
+
+    private MenuAdicionarEmpresaAssociada adicionarEmpresa() {
+        return new MenuAdicionarEmpresaAssociada(getLeitor(), sessaoUsuario, usuarioResponse, UsuarioBeansUtil.pegarInstanciaUsuarioController(), this, EmpresaBeansUtil.pegarInstanciaEmpresaController());
     }
 }

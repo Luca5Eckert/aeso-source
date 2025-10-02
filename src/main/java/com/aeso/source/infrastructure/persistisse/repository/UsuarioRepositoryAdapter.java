@@ -50,4 +50,9 @@ public class UsuarioRepositoryAdapter implements UsuarioRepository {
     public List<Usuario> buscarUsuarios() {
         return usuarioDao.buscarUsuarios();
     }
+
+    @Override
+    public void associarEmpresa(long usuarioId, long empresaId) {
+        usuarioDao.associarEmpresa(usuarioId, empresaId);
+    }
 }
