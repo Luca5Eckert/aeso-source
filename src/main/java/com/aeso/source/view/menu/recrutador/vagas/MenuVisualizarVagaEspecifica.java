@@ -4,6 +4,7 @@ import com.aeso.source.controller.VagaController;
 import com.aeso.source.dto.vaga.VagaResponse;
 import com.aeso.source.infrastructure.util.beans.CandidaturaBeansUtil;
 import com.aeso.source.infrastructure.util.beans.CurriculoBeansUtil;
+import com.aeso.source.infrastructure.util.beans.VagaBeansUtil;
 import com.aeso.source.view.Leitor;
 import com.aeso.source.view.SessaoUsuario;
 import com.aeso.source.view.menu.Menu;
@@ -40,12 +41,16 @@ public class MenuVisualizarVagaEspecifica extends Menu {
             System.out.println("--------------------------------------------------------------------------------");
 
             System.out.println("1 - Visualizar candidaturas associadas");
+            System.out.println("2 - Editar vaga");
             System.out.println("0 - Voltar");
 
             int escolha = getLeitor().nextInt();
 
             if (escolha == 1) {
                 setProximoMenu(new MenuVisualizarCandidaturasRelacionadas(getLeitor(), CandidaturaBeansUtil.pegarCandidaturaController(), CurriculoBeansUtil.pegarCurriculoController(), sessaoUsuario, vaga));
+                return;
+            } else if (escolha == 2){
+                setProximoMenu(new MenuEditarVaga(getLeitor(), vagaController, vagaSelecionada, sessaoUsuario));
                 return;
             } else if (escolha == 0) {
                 setProximoMenu(new MenuVizualizarVagasRelacionadas(getLeitor(), vagaController, sessaoUsuario));

@@ -177,7 +177,6 @@ public class MenuCriarVaga extends Menu {
         String dataStr = getLeitor().nextLine();
 
         try {
-            if (dataStr.equals("0")) return null;
             return DATE_FORMATTER.parse(dataStr);
         } catch (ParseException e) {
             throw new RuntimeException("Formato de data inválido. Use o formato " + FORMATO_DISPLAY + " (Ex: 01/01/2025).");
