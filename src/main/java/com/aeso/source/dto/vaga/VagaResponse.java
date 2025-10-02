@@ -4,6 +4,7 @@ import com.aeso.source.model.empresa.Empresa;
 import com.aeso.source.model.tag.Tag;
 import com.aeso.source.model.vaga.enumerator.ModeloDeTrabalho;
 import com.aeso.source.model.vaga.enumerator.TipoVaga;
+import com.mysql.cj.x.protobuf.MysqlxDatatypes;
 
 import java.time.LocalDateTime;
 import java.util.Date;
@@ -20,8 +21,6 @@ public record VagaResponse(long id,
                            List<Tag> requisitos,
                            long adicionadoPor,
                            LocalDateTime atualizadoEm){
-    public VagaResponse () {
-    }
 
     @Override
     public String toString() {
