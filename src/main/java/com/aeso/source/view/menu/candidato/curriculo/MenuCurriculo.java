@@ -156,9 +156,4 @@ public class MenuCurriculo extends Menu {
             System.out.println(" Descrição: " + curriculo.descricao());
         }
     }
-
-    public static void main(String[] args) {
-
-        new MenuCurriculo(new Leitor(), CurriculoBeansUtil.pegarCurriculoController(),  new SessaoUsuario(3L)).executarMenu();
-    }
 }
