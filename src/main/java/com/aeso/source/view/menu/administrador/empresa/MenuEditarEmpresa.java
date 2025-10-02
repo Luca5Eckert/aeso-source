@@ -30,11 +30,14 @@ public class MenuEditarEmpresa extends Menu {
 
         if (empresaAtualizarRequest == null) {
             System.out.println("\n| Edição cancelada.");
+            setProximoMenu(new MenuVisualizarEmpresa(getLeitor(), sessaoUsuario, EmpresaBeansUtil.pegarInstanciaEmpresaController(), empresaOriginal));
             return;
         }
 
         empresaController.atualizarEmpresa(empresaAtualizarRequest);
         System.out.println("\n| Empresa atualizada com sucesso!");
+
+        setProximoMenu(new MenuVisualizarEmpresa(getLeitor(), sessaoUsuario, EmpresaBeansUtil.pegarInstanciaEmpresaController(), empresaOriginal));
 
     }
 
@@ -44,15 +47,15 @@ public class MenuEditarEmpresa extends Menu {
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" Pressione ENTER para manter o valor atual. Digite '0' para cancelar.");
 
-        System.out.println("\nNome atual: " + empresaOriginal.nome().value());
-        System.out.print("Novo nome: ");
+        System.out.println("\n Nome atual: " + empresaOriginal.nome().value());
+        System.out.print(" Novo nome: ");
         String novoNomeStr = getLeitor().nextLine();
 
         if (novoNomeStr.equals("0")) return null;
         String novoNome = novoNomeStr.isBlank() ? empresaOriginal.nome().value() : novoNomeStr;
 
-        System.out.println("\nLocalização atual: " + empresaOriginal.localizacao());
-        System.out.print("Nova localização: ");
+        System.out.println("\n Localização atual: " + empresaOriginal.localizacao());
+        System.out.print(" Nova localização: ");
         String novaLocalizacao = getLeitor().nextLine();
 
         novaLocalizacao = novoNomeStr.isBlank() ? empresaOriginal.nome().value() : novaLocalizacao;

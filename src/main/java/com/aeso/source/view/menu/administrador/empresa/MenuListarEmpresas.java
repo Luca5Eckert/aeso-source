@@ -69,7 +69,7 @@ public class MenuListarEmpresas extends Menu {
 
         if (index >= 0 && index < empresas.size()) {
             var empresaResponse = empresas.get(index);
-            setProximoMenu(new MenuVisualizarEmpresa(getLeitor(), sessaoUsuario, empresaController, empresaResponse, this));
+            setProximoMenu(new MenuVisualizarEmpresa(getLeitor(), sessaoUsuario, empresaController, empresaResponse));
             return true;
         }
         return false;

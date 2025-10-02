@@ -115,21 +115,20 @@ public class UsuarioDao {
 
 
     public void atualizar(Usuario usuario) {
-        String sql = "UPDATE usuario SET nome = ?, email = ?, senha = ?, tipo = ?, data_nascimento = ?, cpf = ?, atualizado_em = CURRENT_TIMESTAMP WHERE id = ?";
+        String sql = "UPDATE usuario SET nome = ?, email = ?, tipo = ?, data_nascimento = ?, cpf = ?, atualizado_em = CURRENT_TIMESTAMP WHERE id = ?";
         try (Connection conn = Conexao.conectar();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, usuario.getNome().value());
             ps.setString(2, usuario.getEmail().address());
-            ps.setString(3, usuario.getSenha());
-            ps.setString(4, usuario.getTipo().name());
-            ps.setDate(5, Date.valueOf(usuario.getDataNascimento()));
-            ps.setString(6, usuario.getCpf().value());
-            ps.setLong(7, usuario.getId());
+            ps.setString(3, usuario.getTipo().name());
+            ps.setDate(4, Date.valueOf(usuario.getDataNascimento()));
+            ps.setString(5, usuario.getCpf().value());
+            ps.setLong(6, usuario.getId());
 
             ps.executeUpdate();
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao conectar o banco de dados");
+            throw new ConexaoException("Erro ao conectar o banco de dados: " + e.getMessage());
         }
     }
 

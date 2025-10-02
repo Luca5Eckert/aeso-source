@@ -8,6 +8,7 @@ import com.aeso.source.model.usuario.enumerator.TipoUsuario;
 import com.aeso.source.view.Leitor;
 import com.aeso.source.view.SessaoUsuario;
 import com.aeso.source.view.menu.Menu;
+import com.aeso.source.view.menu.administrador.empresa.MenuListarEmpresas;
 
 import java.time.format.DateTimeFormatter;
 
@@ -19,12 +20,11 @@ public class MenuVisualizarUsuario extends Menu {
 
     private static final DateTimeFormatter FORMATADOR_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-    public MenuVisualizarUsuario(Leitor leitor, SessaoUsuario sessaoUsuario, UsuarioController usuarioController, UsuarioResponse usuarioResponse, Menu proximoMenu) {
+    public MenuVisualizarUsuario(Leitor leitor, SessaoUsuario sessaoUsuario, UsuarioController usuarioController, UsuarioResponse usuarioResponse) {
         super(leitor);
         this.sessaoUsuario = sessaoUsuario;
         this.usuarioController = usuarioController;
         this.usuarioResponse = usuarioResponse;
-        setProximoMenu(proximoMenu);
     }
 
     @Override
@@ -32,7 +32,7 @@ public class MenuVisualizarUsuario extends Menu {
         String entrada = chamarMenu();
 
         Menu menu = switch (entrada.trim().toUpperCase()) {
-            case "0" -> devolverProximoMenu();
+            case "0" -> new MenuListarEmpresas(getLeitor(), sessaoUsuario, EmpresaBeansUtil.pegarInstanciaEmpresaController());
             case "1" -> new MenuEditarUsuario(getLeitor(), sessaoUsuario, usuarioController, usuarioResponse, devolverProximoMenu());
             case "2" -> deletarUsuario();
             case "3" -> adicionarEmpresa();
@@ -59,7 +59,7 @@ public class MenuVisualizarUsuario extends Menu {
             case 2 -> System.out.println("| Operação cancelada com sucesso");
         }
 
-        return this;
+        return new MenuListarUsuarios(getLeitor(), sessaoUsuario, UsuarioBeansUtil.pegarInstanciaUsuarioController());
     }
 
     private String chamarMenu() {
@@ -83,7 +83,10 @@ public class MenuVisualizarUsuario extends Menu {
         return getLeitor().nextLine();
     }
 
-    private MenuAdicionarEmpresaAssociada adicionarEmpresa() {
-        return new MenuAdicionarEmpresaAssociada(getLeitor(), sessaoUsuario, usuarioResponse, UsuarioBeansUtil.pegarInstanciaUsuarioController(), this, EmpresaBeansUtil.pegarInstanciaEmpresaController());
+    private Menu adicionarEmpresa() {
+        if(usuarioResponse.tipo() == TipoUsuario.RECRUTADOR){
+            return new MenuAdicionarEmpresaAssociada(getLeitor(), sessaoUsuario, usuarioResponse, UsuarioBeansUtil.pegarInstanciaUsuarioController(), devolverProximoMenu(), EmpresaBeansUtil.pegarInstanciaEmpresaController());
+        }
+        return this;
     }
 }

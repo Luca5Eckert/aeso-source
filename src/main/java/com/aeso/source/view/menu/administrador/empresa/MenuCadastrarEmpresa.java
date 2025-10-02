@@ -39,12 +39,12 @@ public class MenuCadastrarEmpresa extends Menu {
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" Digite os dados para cancelar a operação: ( 0 para cancelar operação )");
 
-        System.out.print("Digite o nome da empresa: ");
+        System.out.print(" Digite o nome da empresa: ");
         String nome = getLeitor().nextLine();
 
         if(nome.equals("0")) return null;
 
-        System.out.print("Digite a localização (Cidade, Estado): ");
+        System.out.print(" Digite a localização (Cidade, Estado): ");
         String localizacao = getLeitor().nextLine();
 
         return new EmpresaAdicionarRequest(nome, localizacao);

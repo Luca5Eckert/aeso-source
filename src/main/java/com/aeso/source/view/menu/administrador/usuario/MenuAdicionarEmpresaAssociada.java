@@ -6,6 +6,7 @@ import com.aeso.source.dto.empresa.EmpresaResponse;
 import com.aeso.source.dto.usuario.UsuarioResponse;
 import com.aeso.source.infrastructure.util.ConsoleUtil;
 import com.aeso.source.infrastructure.util.beans.EmpresaBeansUtil;
+import com.aeso.source.infrastructure.util.beans.UsuarioBeansUtil;
 import com.aeso.source.view.Leitor;
 import com.aeso.source.view.SessaoUsuario;
 import com.aeso.source.view.menu.Menu;
@@ -33,19 +34,19 @@ public class MenuAdicionarEmpresaAssociada extends Menu {
     @Override
     public void executarMenu() {
         if (empresasCache == null) {
-            empresasCache = empresaController.pegarEmpresasNaoAssociadas(sessaoUsuario.getIdSessao());
+            empresasCache = empresaController.pegarEmpresasNaoAssociadas(recrutador.id());
         }
 
         String entrada = chamarMenu(empresasCache);
 
         if (entrada.equals("0")) {
-            setProximoMenu(devolverProximoMenu());
+            setProximoMenu(new MenuVisualizarUsuario(getLeitor(), sessaoUsuario, UsuarioBeansUtil.pegarInstanciaUsuarioController(), recrutador));
             return;
         }
 
         tentarAssociarEmpresa(entrada);
 
-        setProximoMenu(devolverProximoMenu());
+        setProximoMenu(new MenuVisualizarUsuario(getLeitor(), sessaoUsuario, UsuarioBeansUtil.pegarInstanciaUsuarioController(), recrutador));
 
     }
 

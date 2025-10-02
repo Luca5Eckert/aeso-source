@@ -1,6 +1,7 @@
 package com.aeso.source.service.usuario;
 
 import com.aeso.source.model.usuario.Usuario;
+import com.aeso.source.model.usuario.enumerator.TipoUsuario;
 import com.aeso.source.model.usuario.exception.EmailException;
 import com.aeso.source.model.usuario.exception.UsuarioException;
 import com.aeso.source.repository.UsuarioRepository;
@@ -40,7 +41,7 @@ public class UsuarioService {
     }
 
     public void deletarPorId(long id) {
-        if(usuarioRepository.buscarPorId(id).isEmpty()) throw new UsuarioException("Usuário não existe com o id: " + id);
+        usuarioRepository.buscarPorId(id).orElseThrow(() -> new UsuarioException("Usuário não existe com o id: " + id));
 
         usuarioRepository.deletarPorId(id);
     }

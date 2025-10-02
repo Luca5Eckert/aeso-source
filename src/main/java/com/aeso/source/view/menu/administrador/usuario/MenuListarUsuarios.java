@@ -69,7 +69,7 @@ public class MenuListarUsuarios extends Menu {
         if (index >= 0 && index < usuarios.size()) {
             var usuarioResponse = usuarios.get(index);
 
-            setProximoMenu(new MenuVisualizarUsuario(getLeitor(), sessaoUsuario, usuarioController, usuarioResponse, this));
+            setProximoMenu(new MenuVisualizarUsuario(getLeitor(), sessaoUsuario, usuarioController, usuarioResponse));
             return true;
         }
         return false;

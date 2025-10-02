@@ -11,7 +11,7 @@ public class VagaBeansUtil {
 
     private static final VagaDao VAGA_DAO = new VagaDao();
     private static final VagaRepository VAGA_REPOSITORY = new VagaRepositoryAdapter(VAGA_DAO);
-    private static final VagaService VAGA_SERVICE = new VagaService(VAGA_REPOSITORY, EmpresaBeansUtil.buscarEmpresaRepositorio());
+    private static final VagaService VAGA_SERVICE = new VagaService(VAGA_REPOSITORY, EmpresaBeansUtil.pegarEmpresaRepository());
     private static final VagaMapper VAGA_MAPPER = new VagaMapper();
     private static final VagaController VAGA_CONTROLLER = new VagaController(VAGA_SERVICE, VAGA_MAPPER);
 
