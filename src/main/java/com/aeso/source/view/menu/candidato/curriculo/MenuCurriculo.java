@@ -74,13 +74,13 @@ public class MenuCurriculo extends Menu {
 
             System.out.println(" Formação: ");
             String formacao = getLeitor().nextLine();
-            if (formacao == null){
+            if (verificaNull(formacao)){
                 formacao = curriculoResponse.formacao();
             }
 
             System.out.println(" Descrição: ");
             String descricao = getLeitor().nextLine();
-            if (descricao == null){
+            if (verificaNull(descricao)){
                 descricao = curriculoResponse.descricao();
             }
 
@@ -107,10 +107,7 @@ public class MenuCurriculo extends Menu {
         System.out.print(" Formação: ");
         String formacao = getLeitor().nextLine();
 
-        Escolaridade nivelEscolaridade;
-        do {
-            nivelEscolaridade = selecionarEscolaridade();
-        }while (nivelEscolaridade == null);
+        Escolaridade nivelEscolaridade = selecionarEscolaridade();
 
         System.out.print(" Descrição: ");
         String descricao = getLeitor().nextLine();
@@ -160,10 +157,8 @@ public class MenuCurriculo extends Menu {
         String entrada = getLeitor().nextLine();
         int escolaridade = verificaInteiro(entrada);
 
-        Escolaridade escolaridadeSelecionada;
-
        try {
-            escolaridadeSelecionada = escolaridades[escolaridade-1];
+            Escolaridade escolaridadeSelecionada = escolaridades[escolaridade-1];
             return escolaridadeSelecionada;
         } catch (Exception e){
            System.out.println(" Opção inexistente");
@@ -180,7 +175,7 @@ public class MenuCurriculo extends Menu {
             System.out.println(" Houve um erro, por favor digite um numero");
         }
 
-        return 0;
+        return null;
     }
 
     private void listarCurriculosDoUsuario (List<CurriculoResponse> curriculos){
@@ -197,5 +192,13 @@ public class MenuCurriculo extends Menu {
             System.out.println(" Escolaridade: " + curriculo.escolaridade());
             System.out.println(" Descrição: " + curriculo.descricao());
         }
+    }
+
+    private boolean verificaNull(String entrada){
+        if(entrada == null){
+            return true;
+        }
+
+        return false;
     }
 }
