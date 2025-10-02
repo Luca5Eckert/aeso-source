@@ -21,8 +21,6 @@ public record VagaResponse(long id,
                            List<Tag> requisitos,
                            long adicionadoPor,
                            LocalDateTime atualizadoEm){
-    public VagaResponse () {
-    }
 
     @Override
     public String toString() {

@@ -2,10 +2,13 @@ package com.aeso.source.view.menu.candidato.curriculo;
 
 import com.aeso.source.controller.CurriculoController;
 import com.aeso.source.controller.UsuarioController;
+import com.aeso.source.controller.VagaController;
 import com.aeso.source.dto.curriculo.CurriculoAdicionarRequest;
 import com.aeso.source.dto.curriculo.CurriculoAtualizarRequest;
 import com.aeso.source.dto.curriculo.CurriculoResponse;
 import com.aeso.source.infrastructure.util.beans.CurriculoBeansUtil;
+import com.aeso.source.infrastructure.util.beans.VagaBeansUtil;
+import com.aeso.source.model.curriculo.Curriculo;
 import com.aeso.source.model.curriculo.enumerator.Escolaridade;
 import com.aeso.source.view.Leitor;
 import com.aeso.source.view.menu.Menu;
@@ -146,6 +149,7 @@ public class MenuCurriculo extends Menu {
     private Escolaridade selecionarEscolaridade(){
 
         System.out.println("");
+        Escolaridade escolaridadeSelecionada;
 
         Escolaridade[] escolaridades = Escolaridade.values();
         for (int i = 0; i < escolaridades.length; i++) {
@@ -158,7 +162,7 @@ public class MenuCurriculo extends Menu {
         int escolaridade = verificaInteiro(entrada);
 
        try {
-            Escolaridade escolaridadeSelecionada = escolaridades[escolaridade-1];
+            escolaridadeSelecionada = escolaridades[escolaridade-1];
             return escolaridadeSelecionada;
         } catch (Exception e){
            System.out.println(" Opção inexistente");
@@ -168,6 +172,7 @@ public class MenuCurriculo extends Menu {
 
     private Integer verificaInteiro(String entrada){
         int numero = 0;
+
         try {
             numero = Integer.parseInt(entrada);
             return numero;
@@ -175,7 +180,7 @@ public class MenuCurriculo extends Menu {
             System.out.println(" Houve um erro, por favor digite um numero");
         }
 
-        return null;
+        return 0;
     }
 
     private void listarCurriculosDoUsuario (List<CurriculoResponse> curriculos){
@@ -192,5 +197,16 @@ public class MenuCurriculo extends Menu {
             System.out.println(" Escolaridade: " + curriculo.escolaridade());
             System.out.println(" Descrição: " + curriculo.descricao());
         }
+    }
+
+    public static void main(String[]args){
+        Leitor leitor = new Leitor();
+
+        SessaoUsuario sessaoUsuario = new SessaoUsuario(3);
+
+        CurriculoController controller = CurriculoBeansUtil.pegarCurriculoController();
+
+        MenuCurriculo menuCurriculo = new MenuCurriculo(leitor, controller, sessaoUsuario);
+        menuCurriculo.executarMenu();
     }
 }
