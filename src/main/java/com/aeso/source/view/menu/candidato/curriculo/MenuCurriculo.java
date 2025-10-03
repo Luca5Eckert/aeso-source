@@ -110,7 +110,10 @@ public class MenuCurriculo extends Menu {
         System.out.print(" Formação: ");
         String formacao = getLeitor().nextLine();
 
-        Escolaridade nivelEscolaridade = selecionarEscolaridade();
+        Escolaridade nivelEscolaridade;
+        do {
+            nivelEscolaridade = selecionarEscolaridade();
+        }while (nivelEscolaridade == null);
 
         System.out.print(" Descrição: ");
         String descricao = getLeitor().nextLine();
@@ -160,8 +163,10 @@ public class MenuCurriculo extends Menu {
         String entrada = getLeitor().nextLine();
         int escolaridade = verificaInteiro(entrada);
 
+        Escolaridade escolaridadeSelecionada;
+
        try {
-            Escolaridade escolaridadeSelecionada = escolaridades[escolaridade-1];
+            escolaridadeSelecionada = escolaridades[escolaridade-1];
             return escolaridadeSelecionada;
         } catch (Exception e){
            System.out.println(" Opção inexistente");
@@ -175,10 +180,8 @@ public class MenuCurriculo extends Menu {
             numero = Integer.parseInt(entrada);
             return numero;
         } catch (NumberFormatException erro ){
-            System.out.println(" Houve um erro, por favor digite um numero");
+            throw new RuntimeException(" Houve um erro, por favor digite um numero");
         }
-
-        return null;
     }
 
     private void listarCurriculosDoUsuario (List<CurriculoResponse> curriculos){

@@ -109,15 +109,10 @@ public class MenuCandidatura extends Menu{
             numero = Integer.parseInt(entrada);
             return numero;
         } catch (NumberFormatException erro ){
-            System.out.println(" Houve um erro, por favor digite um numero");
-            return null;
+            throw new RuntimeException(" Houve um erro, por favor digite um numero");
         }
     }
 
-    public static void main(String [] args){
-       //Menu menuVaga = new MenuCandidatarVaga(new Leitor(), new VagaResponse(), new SessaoUsuario(3), CurriculoBeansUtil.pegarCurriculoController(), CandidaturaBeansUtil.pegarInstanciaDeCandidaturaController());
-        //Menu menu = new MenuCandidatura( CurriculoBeansUtil.pegarCurriculoController(), new Leitor(), new SessaoUsuario(3),   )
-    }
 
 
 }
