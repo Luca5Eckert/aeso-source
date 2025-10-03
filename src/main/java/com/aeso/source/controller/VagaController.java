@@ -38,10 +38,13 @@ public class VagaController {
         vagaService.deletarPorId(id);
     }
 
-    public void atualizarVaga(VagaAtualizarRequest vagaAtualizarRequest) {
+
+    public VagaResponse atualizarVaga (VagaAtualizarRequest vagaAtualizarRequest) {
         var vaga = vagaMapper.toEntity(vagaAtualizarRequest);
         vagaService.atualizarVaga(vaga);
+        return vagaMapper.toResponse(vaga);
     }
+
 
     public List<VagaResponse> pegarVagas() {
         var vagas = vagaService.listarVaga();

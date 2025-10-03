@@ -38,11 +38,13 @@ public class VagaMapper {
 
         Vaga vaga = new Vaga();
 
+        vaga.setId(vagaAtualizarRequest.id());
         vaga.setTitulo(vagaAtualizarRequest.titulo());
         vaga.setDescricao(vagaAtualizarRequest.descricao());
         vaga.setAbertaAte(vagaAtualizarRequest.abertaAte());
         vaga.setModeloDeTrabalho(vagaAtualizarRequest.modeloDeTrabalho());
         vaga.setTipoVaga(vagaAtualizarRequest.tipoVaga());
+        vaga.setRequisitos(vagaAtualizarRequest.requisitos().stream().map(Tag::new).toList());
         vaga.setAtualizadoEm(LocalDateTime.now());
 
 

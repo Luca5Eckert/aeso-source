@@ -14,7 +14,7 @@ public class ConsoleUtil {
         int contador = 1;
 
         for(Object item : lista){
-            System.out.println(" " + contador + " - " + item.toString());
+            System.out.println("" + contador + " - " + item.toString());
             contador++;
         }
 
