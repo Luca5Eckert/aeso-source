@@ -246,23 +246,23 @@ public class CurriculoDao {
         return new Usuario(id);
     }
 
-    public boolean existeComId(long id) {
-        String sql = "SELECT EXISTS (SELECT 1 FROM curriculo WHERE id = ?)";
+    public boolean curriculoPertenceAoUsuario(long curriculoId, long usuarioId) {
+        String sql = "SELECT COUNT(*) FROM curriculo WHERE id = ? AND usuario_id = ?";
 
         try (Connection conn = Conexao.conectar();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setLong(1, id);
+            ps.setLong(1, curriculoId);
+            ps.setLong(2, usuarioId);
 
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    return rs.getBoolean(1);
+                    return rs.getInt(1) > 0;
                 }
             }
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao verificar a existência do currículo com id " + id + ": " + e.getMessage());
+            throw new ConexaoException("Erro ao verificar a posse do currículo: " + e.getMessage());
         }
-
         return false;
     }
 }

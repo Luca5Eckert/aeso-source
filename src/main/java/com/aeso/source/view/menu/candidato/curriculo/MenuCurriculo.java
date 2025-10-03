@@ -57,7 +57,7 @@ public class MenuCurriculo extends Menu {
 
     }
 
-    private void adicionarCurriculo (){
+    public void adicionarCurriculo(){
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println("                              ADICIONAR CURRICULO");
         System.out.println("--------------------------------------------------------------------------------");
@@ -75,6 +75,9 @@ public class MenuCurriculo extends Menu {
         curriculoController.adicionarCurriculo(request);
 
         System.out.println("Curriculo cadastrado com suceso");
+
+        System.out.println("--------------------------------------------------------------------------------");
+
 
         setProximoMenu(this);
 

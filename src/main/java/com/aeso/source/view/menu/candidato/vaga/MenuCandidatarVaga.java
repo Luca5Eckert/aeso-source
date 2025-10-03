@@ -38,61 +38,57 @@ public class MenuCandidatarVaga extends Menu {
 
     @Override
     public void executarMenu() {
-        var curriculoAdicionarRequest = chamarMenu();
+        var lista = curriculoController.pegarCurriculoIdUsuario(sessaoUsuario.getIdSessao());
 
-        if(curriculoAdicionarRequest == null) {
-            setProximoMenu(new MenuVisualizarVaga(getLeitor(), VagaBeansUtil.pegarVagaController(), vagaResponse, sessaoUsuario, filtro));
-            return;
-        }
+        var entrada = chamarMenu(lista);
 
-        candidaturaController.adicionar(curriculoAdicionarRequest, sessaoUsuario.getIdSessao());
-
-        System.out.println(" | Candidatado com sucesso para vaga");
+        switch(entrada.toUpperCase()){
+            case "0" -> setProximoMenu(new MenuVisualizarVaga(getLeitor(), VagaBeansUtil.pegarVagaController(), vagaResponse, sessaoUsuario, filtro));
+            case "A" -> adicionarCurriculo();
+            default -> pegarCurriculo(lista, entrada);
+        };
 
     }
 
-    private CandidaturaAdicionarRequest chamarMenu() {
+    private String chamarMenu(List<CurriculoResponse> lista) {
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println("                               CANDIDATAR-SE" );
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" Vaga: " + vagaResponse.titulo());
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" 0 - Voltar");
+        System.out.println(" A - Adicionar curriculo ");
         System.out.println(" Escolha um curriculo para a vaga: ");
-        var curriculoEscolhido = pegarCurriculo();
-
-        if(curriculoEscolhido == null) return null;
-
-        return new CandidaturaAdicionarRequest(curriculoEscolhido.id(), vagaResponse.id());
-    }
-
-    private CurriculoResponse pegarCurriculo() {
-        var lista = curriculoController.pegarCurriculoIdUsuario(sessaoUsuario.getIdSessao());
 
         ConsoleUtil.imprimirLista(lista);
-        System.out.println("--------------------------------------------------------------------------------");
-        System.out.println(" Digite um número de um curriculo: ");
-        System.out.println(" A - Adicionar outro curriculo");
 
-        String entrada = getLeitor().nextLine();
-
-        if(verificarSeUsuarioEscolheuCurriculo(entrada, lista)){
-            return lista.get(Integer.parseInt(entrada) - 1);
-        }
-
-        return switch(entrada.toUpperCase()){
-            case "A" -> adicionarCurriculo();
-            default -> null;
-        };
+        return getLeitor().nextLine();
 
     }
 
-    private CurriculoResponse adicionarCurriculo() {
-        new MenuCurriculo(getLeitor(), curriculoController, sessaoUsuario).executarMenu();
+    private void pegarCurriculo(List<CurriculoResponse> lista, String entrada) {
+
+        if(verificarSeUsuarioEscolheuCurriculo(entrada, lista)){
+            var idCurriculo = lista.get(Integer.parseInt(entrada) - 1).id();
+
+            var candidaturaAdicionarRequest = new CandidaturaAdicionarRequest(idCurriculo, vagaResponse.id());
+
+            candidaturaController.adicionar(candidaturaAdicionarRequest, sessaoUsuario.getIdSessao());
+
+            System.out.println("| Candidatura adicionada com sucesso");
+
+            setProximoMenu(new MenuVisualizarVaga(getLeitor(), VagaBeansUtil.pegarVagaController(), vagaResponse, sessaoUsuario, filtro));
+
+            return;
+        }
 
         setProximoMenu(this);
+    }
 
-        return pegarCurriculo();
+    private void adicionarCurriculo() {
+        new MenuCurriculo(getLeitor(), curriculoController, sessaoUsuario).adicionarCurriculo();
+
+        setProximoMenu(this);
     }
 
     private boolean verificarSeUsuarioEscolheuCurriculo(String entrada, List<?> lista) {
@@ -103,6 +99,9 @@ public class MenuCandidatarVaga extends Menu {
         return num <= lista.size() && num > 0;
     }
 
+    public static void main(String[] args) {
+
+    }
 
 
 }

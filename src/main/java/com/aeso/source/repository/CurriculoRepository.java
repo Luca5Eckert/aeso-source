@@ -23,5 +23,6 @@ public interface CurriculoRepository {
 
     Optional<VisualizarCurriculoResponse> pegarCurriculoPorCandidatura(long idCandidatura);
 
-    boolean existeComId(long l);
+     boolean curriculoPertenceAoUsuario(long curriculoId, long usuarioId);
+
 }
