@@ -38,20 +38,22 @@ public class MenuCandidatarVaga extends Menu {
 
     @Override
     public void executarMenu() {
-        var curriculoAdicionarRequest = chamarMenu();
+        var lista = curriculoController.pegarCurriculoIdUsuario(sessaoUsuario.getIdSessao());
 
-        if(curriculoAdicionarRequest == null) {
-            setProximoMenu(new MenuVisualizarVaga(getLeitor(), VagaBeansUtil.pegarVagaController(), vagaResponse, sessaoUsuario, filtro));
-            return;
-        }
+        var entrada = chamarMenu(lista);
 
-        candidaturaController.adicionar(curriculoAdicionarRequest, sessaoUsuario.getIdSessao());
+
+        switch(entrada.toUpperCase()){
+            case "0" -> setProximoMenu(new MenuVisualizarVaga(getLeitor(), VagaBeansUtil.pegarVagaController(), vagaResponse, sessaoUsuario, ));
+            case "A" -> adicionarCurriculo();
+            default -> pegarCurriculo(lista);
+        };
 
         System.out.println(" | Candidatado com sucesso para vaga");
 
     }
 
-    private CandidaturaAdicionarRequest chamarMenu() {
+    private String chamarMenu(List<CurriculoResponse> lista) {
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println("                               CANDIDATAR-SE" );
         System.out.println("--------------------------------------------------------------------------------");
@@ -60,36 +62,21 @@ public class MenuCandidatarVaga extends Menu {
         System.out.println(" 0 - Voltar");
         System.out.println(" A - Adicionar curriculo ");
         System.out.println(" Escolha um curriculo para a vaga: ");
-        String entrada = getLeitor().nextLine();
 
-        var lista = curriculoController.pegarCurriculoIdUsuario(sessaoUsuario.getIdSessao());
         ConsoleUtil.imprimirLista(lista);
 
-        var curriculo = switch(entrada.toUpperCase()){
-            case "0" -> null;
-            case "A" -> adicionarCurriculo();
+        return getLeitor().nextLine();
 
-        }
-
-        var curriculoEscolhido = pegarCurriculo();
-
-        if(curriculoEscolhido == null) return null;
-
-        return new CandidaturaAdicionarRequest(curriculoEscolhido.id(), vagaResponse.id());
     }
 
-    private CurriculoResponse pegarCurriculo(List<CurriculoResponse> lista) {
+    private long pegarCurriculo(List<CurriculoResponse> lista) {
         String entrada = getLeitor().nextLine();
 
         if(verificarSeUsuarioEscolheuCurriculo(entrada, lista)){
-            return lista.get(Integer.parseInt(entrada) - 1);
+            return lista.get(Integer.parseInt(entrada) - 1).id();
         }
 
-        switch(entrada.toUpperCase()){
-            case "A" -> adicionarCurriculo();
-            default -> null;
-        };
-
+        return
     }
 
     private void adicionarCurriculo() {
@@ -106,6 +93,9 @@ public class MenuCandidatarVaga extends Menu {
         return num <= lista.size() && num > 0;
     }
 
+    public static void main(String[] args) {
+
+    }
 
 
 }

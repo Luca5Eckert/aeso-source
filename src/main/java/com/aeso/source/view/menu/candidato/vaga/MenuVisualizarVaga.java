@@ -24,6 +24,8 @@ public class MenuVisualizarVaga extends Menu {
     private final SessaoUsuario sessaoUsuario;
     private final Filtro filtro;
 
+    private final Filtro filtro;
+
     private static final DateTimeFormatter FORMATADOR_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
 
