@@ -52,8 +52,8 @@ public class CurriculoRepositoryAdapter implements CurriculoRepository {
     }
 
     @Override
-    public boolean existeComId(long id) {
-        return curriculoDao.existeComId(id);
+    public boolean curriculoPertenceAoUsuario(long curriculoId, long usuarioId) {
+        return curriculoDao.curriculoPertenceAoUsuario(curriculoId, usuarioId);
     }
 
     @Override

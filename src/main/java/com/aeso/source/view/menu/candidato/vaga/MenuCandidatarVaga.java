@@ -42,14 +42,11 @@ public class MenuCandidatarVaga extends Menu {
 
         var entrada = chamarMenu(lista);
 
-
         switch(entrada.toUpperCase()){
-            case "0" -> setProximoMenu(new MenuVisualizarVaga(getLeitor(), VagaBeansUtil.pegarVagaController(), vagaResponse, sessaoUsuario, ));
+            case "0" -> setProximoMenu(new MenuVisualizarVaga(getLeitor(), VagaBeansUtil.pegarVagaController(), vagaResponse, sessaoUsuario, filtro));
             case "A" -> adicionarCurriculo();
-            default -> pegarCurriculo(lista);
+            default -> pegarCurriculo(lista, entrada);
         };
-
-        System.out.println(" | Candidatado com sucesso para vaga");
 
     }
 
@@ -69,14 +66,23 @@ public class MenuCandidatarVaga extends Menu {
 
     }
 
-    private long pegarCurriculo(List<CurriculoResponse> lista) {
-        String entrada = getLeitor().nextLine();
+    private void pegarCurriculo(List<CurriculoResponse> lista, String entrada) {
 
         if(verificarSeUsuarioEscolheuCurriculo(entrada, lista)){
-            return lista.get(Integer.parseInt(entrada) - 1).id();
+            var idCurriculo = lista.get(Integer.parseInt(entrada) - 1).id();
+
+            var candidaturaAdicionarRequest = new CandidaturaAdicionarRequest(idCurriculo, vagaResponse.id());
+
+            candidaturaController.adicionar(candidaturaAdicionarRequest, sessaoUsuario.getIdSessao());
+
+            System.out.println("| Candidatura adicionada com sucesso");
+
+            setProximoMenu(new MenuVisualizarVaga(getLeitor(), VagaBeansUtil.pegarVagaController(), vagaResponse, sessaoUsuario, filtro));
+
+            return;
         }
 
-        return
+        setProximoMenu(this);
     }
 
     private void adicionarCurriculo() {
