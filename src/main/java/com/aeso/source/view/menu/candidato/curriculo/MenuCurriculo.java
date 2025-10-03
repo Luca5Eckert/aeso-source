@@ -98,7 +98,6 @@ public class MenuCurriculo extends Menu {
         }
 
         setProximoMenu(this);
-
     }
 
     private void adicionarCurriculo (){
