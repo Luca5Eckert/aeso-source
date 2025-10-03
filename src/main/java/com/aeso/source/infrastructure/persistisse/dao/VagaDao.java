@@ -267,11 +267,9 @@ public class VagaDao {
                 SET titulo = ?
                 , descricao = ?
                 , aberta_ate = ?
-                , empresa_id = ?
                 , modelo_de_trabalho = ?
                 , tipo_vaga = ?
                 , atualizado_em = CURRENT_TIMESTAMP
-                , atualizado_por = ? WHERE id = ?
                 """;
         String sqlDeleteRequisitos = "DELETE FROM requisitos WHERE vaga_id = ?";
         String sqlInsertRequisitos = "INSERT INTO requisitos (vaga_id, tag_valor) VALUES (?, ?)";
@@ -286,11 +284,9 @@ public class VagaDao {
                 ps.setString(1, vaga.getTitulo());
                 ps.setString(2, vaga.getDescricao());
                 ps.setDate(3, new java.sql.Date(vaga.getAbertaAte().getTime()));
-                ps.setLong(4, vaga.getEmpresa().getId());
-                ps.setString(5, vaga.getModeloDeTrabalho().name());
-                ps.setString(6, vaga.getTipoVaga().name());
-                ps.setLong(7, vaga.getAdicionadoPor()); // Idealmente, seria um "atualizadoPor"
-                ps.setLong(8, vaga.getId());
+                ps.setString(4, vaga.getModeloDeTrabalho().name());
+                ps.setString(5, vaga.getTipoVaga().name());
+                ps.setLong(6, vaga.getId());
                 ps.executeUpdate();
             }
 
@@ -313,7 +309,7 @@ public class VagaDao {
             conn.commit();
 
         } catch (SQLException e) {
-            throw new ConexaoException("Erro ao se conectar no banco de dados");
+            throw new ConexaoException("Erro ao se conectar no banco de dados: " + e.getMessage());
         }
     }
 

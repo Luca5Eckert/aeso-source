@@ -4,6 +4,7 @@ import com.aeso.source.controller.VagaController;
 import com.aeso.source.dto.vaga.VagaResponse;
 import com.aeso.source.infrastructure.util.beans.CandidaturaBeansUtil;
 import com.aeso.source.infrastructure.util.beans.CurriculoBeansUtil;
+import com.aeso.source.infrastructure.util.beans.TagBeansUtil;
 import com.aeso.source.infrastructure.util.beans.VagaBeansUtil;
 import com.aeso.source.view.Leitor;
 import com.aeso.source.view.SessaoUsuario;
@@ -50,7 +51,7 @@ public class MenuVisualizarVagaEspecifica extends Menu {
                 setProximoMenu(new MenuVisualizarCandidaturasRelacionadas(getLeitor(), CandidaturaBeansUtil.pegarCandidaturaController(), CurriculoBeansUtil.pegarCurriculoController(), sessaoUsuario, vaga));
                 return;
             } else if (escolha == 2){
-                setProximoMenu(new MenuEditarVaga(getLeitor(), vagaController, vagaSelecionada, sessaoUsuario));
+                setProximoMenu(new MenuEditarVaga(getLeitor(), vagaController, TagBeansUtil.pegarInstanciaDeTagController(), vagaSelecionada, sessaoUsuario));
                 return;
             } else if (escolha == 0) {
                 setProximoMenu(new MenuVizualizarVagasRelacionadas(getLeitor(), vagaController, sessaoUsuario));
