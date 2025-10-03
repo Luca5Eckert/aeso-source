@@ -58,7 +58,19 @@ public class MenuCandidatarVaga extends Menu {
         System.out.println(" Vaga: " + vagaResponse.titulo());
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" 0 - Voltar");
+        System.out.println(" A - Adicionar curriculo ");
         System.out.println(" Escolha um curriculo para a vaga: ");
+        String entrada = getLeitor().nextLine();
+
+        var lista = curriculoController.pegarCurriculoIdUsuario(sessaoUsuario.getIdSessao());
+        ConsoleUtil.imprimirLista(lista);
+
+        var curriculo = switch(entrada.toUpperCase()){
+            case "0" -> null;
+            case "A" -> adicionarCurriculo();
+
+        }
+
         var curriculoEscolhido = pegarCurriculo();
 
         if(curriculoEscolhido == null) return null;
@@ -66,33 +78,24 @@ public class MenuCandidatarVaga extends Menu {
         return new CandidaturaAdicionarRequest(curriculoEscolhido.id(), vagaResponse.id());
     }
 
-    private CurriculoResponse pegarCurriculo() {
-        var lista = curriculoController.pegarCurriculoIdUsuario(sessaoUsuario.getIdSessao());
-
-        ConsoleUtil.imprimirLista(lista);
-        System.out.println("--------------------------------------------------------------------------------");
-        System.out.println(" Digite um número de um curriculo: ");
-        System.out.println(" A - Adicionar outro curriculo");
-
+    private CurriculoResponse pegarCurriculo(List<CurriculoResponse> lista) {
         String entrada = getLeitor().nextLine();
 
         if(verificarSeUsuarioEscolheuCurriculo(entrada, lista)){
             return lista.get(Integer.parseInt(entrada) - 1);
         }
 
-        return switch(entrada.toUpperCase()){
+        switch(entrada.toUpperCase()){
             case "A" -> adicionarCurriculo();
             default -> null;
         };
 
     }
 
-    private CurriculoResponse adicionarCurriculo() {
-        new MenuCurriculo(getLeitor(), curriculoController, sessaoUsuario).executarMenu();
+    private void adicionarCurriculo() {
+        new MenuCurriculo(getLeitor(), curriculoController, sessaoUsuario).adicionarCurriculo();
 
         setProximoMenu(this);
-
-        return pegarCurriculo();
     }
 
     private boolean verificarSeUsuarioEscolheuCurriculo(String entrada, List<?> lista) {
