@@ -22,9 +22,11 @@ public class CurriculoMapper {
     public Curriculo toEntity(CurriculoAtualizarRequest curriculoAtualizarRequest) {
         Curriculo curriculo = new Curriculo();
 
+        curriculo.setId(curriculoAtualizarRequest.id());
         curriculo.setFormacao(curriculoAtualizarRequest.formacao());
         curriculo.setEscolaridade(curriculoAtualizarRequest.escolaridade());
         curriculo.setDescricao(curriculoAtualizarRequest.descricao());
+        curriculo.setUsuario(new Usuario(curriculoAtualizarRequest.idUsuario()));
 
         return curriculo;
     }

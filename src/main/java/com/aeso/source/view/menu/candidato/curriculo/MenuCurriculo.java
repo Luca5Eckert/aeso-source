@@ -72,15 +72,15 @@ public class MenuCurriculo extends Menu {
             System.out.println("--------------------------------------------------------------------------------");
             System.out.println(" INSTRUÇÕES PARA EDIÇÃO: Caso não queira editar um campo aperte a tecla ENTER\n e edite o proximo. Os campos pulados não serão alterados.");
 
-            System.out.println(" Formação: ");
+            System.out.print(" Formação: ");
             String formacao = getLeitor().nextLine();
-            if (formacao == null){
+            if (formacao.isBlank()){
                 formacao = curriculoResponse.formacao();
             }
 
-            System.out.println(" Descrição: ");
+            System.out.print(" Descrição: ");
             String descricao = getLeitor().nextLine();
-            if (descricao == null){
+            if (descricao.isBlank()){
                 descricao = curriculoResponse.descricao();
             }
 
@@ -89,7 +89,7 @@ public class MenuCurriculo extends Menu {
                 nivelEscolaridade = selecionarEscolaridade();
             }while (nivelEscolaridade == null);
 
-            CurriculoAtualizarRequest curriculoAtualizarRequest = new CurriculoAtualizarRequest(formacao, descricao, nivelEscolaridade);
+            var curriculoAtualizarRequest = new CurriculoAtualizarRequest(curriculoResponse.id(), formacao, descricao, nivelEscolaridade, sessaoUsuario.getIdSessao());
             curriculoController.atualizarCurriculo(curriculoAtualizarRequest);
 
             System.out.println(" Currículo atualizado com sucesso!");
@@ -159,8 +159,8 @@ public class MenuCurriculo extends Menu {
         }
 
         System.out.print("\n Selecione seu nivel de escolaridade: ");
-
         String entrada = getLeitor().nextLine();
+
         int escolaridade = verificaInteiro(entrada);
 
         Escolaridade escolaridadeSelecionada;
@@ -175,13 +175,14 @@ public class MenuCurriculo extends Menu {
     }
 
     private Integer verificaInteiro(String entrada){
-        int numero = 0;
+        int numero;
         try {
             numero = Integer.parseInt(entrada);
-            return numero;
         } catch (NumberFormatException erro ){
             throw new RuntimeException(" Houve um erro, por favor digite um numero");
         }
+
+        return numero;
     }
 
     private void listarCurriculosDoUsuario (List<CurriculoResponse> curriculos){
