@@ -11,7 +11,7 @@ import com.aeso.source.model.vaga.Vaga;
 public class CandidaturaMapper {
 
     public CandidaturaResponse toResponse(Candidatura candidatura) {
-        return new CandidaturaResponse(candidatura.getEstadoCandidatura(), toResponseVaga(candidatura.getVaga()), toResponseCandidatura(candidatura.getCurriculo()));
+        return new CandidaturaResponse(candidatura.getId(), candidatura.getEstadoCandidatura(), toResponseVaga(candidatura.getVaga()), toResponseCandidatura(candidatura.getCurriculo()));
     }
 
     private CurriculoCandidaturaResponse toResponseCandidatura(Curriculo curriculo) {

@@ -3,6 +3,7 @@ package com.aeso.source.view.menu.candidato.curriculo;
 import com.aeso.source.controller.CurriculoController;
 import com.aeso.source.controller.UsuarioController;
 import com.aeso.source.dto.curriculo.CurriculoAdicionarRequest;
+import com.aeso.source.dto.curriculo.CurriculoAtualizarRequest;
 import com.aeso.source.dto.curriculo.CurriculoResponse;
 import com.aeso.source.infrastructure.util.beans.CurriculoBeansUtil;
 import com.aeso.source.model.curriculo.enumerator.Escolaridade;
@@ -40,12 +41,13 @@ public class MenuCurriculo extends Menu {
         listarCurriculosDoUsuario(curriculos);
 
         System.out.println("--------------------------------------------------------------------------------");
-        System.out.println(" 1 - Adicionar curriculo\n 2 - Remover curriculo\n 0 - Voltar");
+        System.out.println(" 1 - Adicionar curriculo\n 2 - Remover curriculo\n 3 - Editar Curriculo\n 0 - Voltar");
         String entrada = getLeitor().nextLine();
 
         switch (entrada){
             case "1" -> adicionarCurriculo();
             case "2" -> removerCurriculo(curriculos);
+            case "3" -> editarCurriculo(curriculos);
             case "0" -> {
                 setProximoMenu(new MenuPrincipalCandidato(getLeitor(), sessaoUsuario));
             }
@@ -57,7 +59,48 @@ public class MenuCurriculo extends Menu {
 
     }
 
-    public void adicionarCurriculo(){
+    private void editarCurriculo( List<CurriculoResponse> curriculos ) {
+        System.out.println("--------------------------------------------------------------------------------");
+        System.out.println(" Digite o id do curriculo que deseja editar: ");
+        String entrada = getLeitor().nextLine();
+        int indice = verificaInteiro(entrada);
+
+        if (indice <= curriculos.size()){
+            CurriculoResponse curriculoResponse = curriculos.get(indice-1);
+
+            System.out.println(curriculoResponse);
+            System.out.println("--------------------------------------------------------------------------------");
+            System.out.println(" INSTRUÇÕES PARA EDIÇÃO: Caso não queira editar um campo aperte a tecla ENTER\n e edite o proximo. Os campos pulados não serão alterados.");
+
+            System.out.print(" Formação: ");
+            String formacao = getLeitor().nextLine();
+            if (formacao.isBlank()){
+                formacao = curriculoResponse.formacao();
+            }
+
+            System.out.print(" Descrição: ");
+            String descricao = getLeitor().nextLine();
+            if (descricao.isBlank()){
+                descricao = curriculoResponse.descricao();
+            }
+
+            Escolaridade nivelEscolaridade;
+            do {
+                nivelEscolaridade = selecionarEscolaridade();
+            }while (nivelEscolaridade == null);
+
+            var curriculoAtualizarRequest = new CurriculoAtualizarRequest(curriculoResponse.id(), formacao, descricao, nivelEscolaridade, sessaoUsuario.getIdSessao());
+            curriculoController.atualizarCurriculo(curriculoAtualizarRequest);
+
+            System.out.println(" Currículo atualizado com sucesso!");
+        }else {
+            System.out.println(" Número inválido");
+        }
+
+        setProximoMenu(this);
+    }
+
+    private void adicionarCurriculo (){
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println("                              ADICIONAR CURRICULO");
         System.out.println("--------------------------------------------------------------------------------");
@@ -66,7 +109,10 @@ public class MenuCurriculo extends Menu {
         System.out.print(" Formação: ");
         String formacao = getLeitor().nextLine();
 
-        Escolaridade nivelEscolaridade = selecionarEscolaridade();
+        Escolaridade nivelEscolaridade;
+        do {
+            nivelEscolaridade = selecionarEscolaridade();
+        }while (nivelEscolaridade == null);
 
         System.out.print(" Descrição: ");
         String descricao = getLeitor().nextLine();
@@ -76,9 +122,6 @@ public class MenuCurriculo extends Menu {
 
         System.out.println("Curriculo cadastrado com suceso");
 
-        System.out.println("--------------------------------------------------------------------------------");
-
-
         setProximoMenu(this);
 
     }
@@ -86,10 +129,6 @@ public class MenuCurriculo extends Menu {
     private void removerCurriculo ( List<CurriculoResponse> curriculos ) {
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println("                              REMOVER CURRICULO");
-        System.out.println("--------------------------------------------------------------------------------");
-
-        listarCurriculosDoUsuario(curriculos);
-
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" Digite o id do curriculo que deseja remover: ");
         String entrada = getLeitor().nextLine();
@@ -119,12 +158,14 @@ public class MenuCurriculo extends Menu {
         }
 
         System.out.print("\n Selecione seu nivel de escolaridade: ");
-
         String entrada = getLeitor().nextLine();
+
         int escolaridade = verificaInteiro(entrada);
 
+        Escolaridade escolaridadeSelecionada;
+
        try {
-            Escolaridade escolaridadeSelecionada = escolaridades[escolaridade-1];
+            escolaridadeSelecionada = escolaridades[escolaridade-1];
             return escolaridadeSelecionada;
         } catch (Exception e){
            System.out.println(" Opção inexistente");
@@ -133,15 +174,14 @@ public class MenuCurriculo extends Menu {
     }
 
     private Integer verificaInteiro(String entrada){
-        int numero = 0;
+        int numero;
         try {
             numero = Integer.parseInt(entrada);
-            return numero;
         } catch (NumberFormatException erro ){
-            System.out.println(" Houve um erro, por favor digite um numero");
+            throw new RuntimeException(" Houve um erro, por favor digite um numero");
         }
 
-        return null;
+        return numero;
     }
 
     private void listarCurriculosDoUsuario (List<CurriculoResponse> curriculos){
@@ -158,10 +198,5 @@ public class MenuCurriculo extends Menu {
             System.out.println(" Escolaridade: " + curriculo.escolaridade());
             System.out.println(" Descrição: " + curriculo.descricao());
         }
-    }
-
-    public static void main(String[] args) {
-
-        new MenuCurriculo(new Leitor(), CurriculoBeansUtil.pegarCurriculoController(),  new SessaoUsuario(3L)).executarMenu();
     }
 }
