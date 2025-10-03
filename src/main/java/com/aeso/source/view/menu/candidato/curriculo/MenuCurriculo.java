@@ -89,7 +89,7 @@ public class MenuCurriculo extends Menu {
                 nivelEscolaridade = selecionarEscolaridade();
             }while (nivelEscolaridade == null);
 
-            CurriculoAtualizarRequest curriculoAtualizarRequest = new CurriculoAtualizarRequest(formacao, descricao, escolaridade);
+            CurriculoAtualizarRequest curriculoAtualizarRequest = new CurriculoAtualizarRequest(formacao, descricao, nivelEscolaridade);
             curriculoController.atualizarCurriculo(curriculoAtualizarRequest);
 
             System.out.println(" Currículo atualizado com sucesso!");
