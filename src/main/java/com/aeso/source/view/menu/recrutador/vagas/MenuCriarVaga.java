@@ -120,28 +120,36 @@ public class MenuCriarVaga extends Menu {
         while(continuar){
             System.out.println("--------------------------------------------------------------------------------");
             System.out.println(" 1 - Adicionar Tag");
-            System.out.println(" 2 - Enviar requisitos");
+            System.out.println(" 2 - Visualizar Tags");
+            System.out.println(" 3 - Enviar requisitos");
             System.out.println("--------------------------------------------------------------------------------");
             String entrada = getLeitor().nextLine();
 
             switch(entrada){
-                case "2" -> continuar = false;
                 case "1" -> {
-                    requisitos.add(pegarRequisito(requisitosSistema));
+                    pegarRequisito(requisitosSistema, requisitos);
                     System.out.println(" Requisito adicionado com sucesso");
                 }
+                case "2" -> ConsoleUtil.imprimirLista(requisitos);
+                case "3" -> continuar = false;
+
             }
         }
 
         return requisitos;
     }
 
-    private String pegarRequisito(List<TagResponse> requisitosSistema) {
+    private void pegarRequisito(List<TagResponse> requisitosSistema, List<String> requisitos) {
         ConsoleUtil.imprimirLista(requisitosSistema);
 
-        int escolhido = getLeitor().nextInt();
+        int escolhido = getLeitor().nextInt()-1;
 
-        return requisitosSistema.get(escolhido-1).value();
+        if(escolhido < 0 || escolhido > requisitosSistema.size()) {
+            System.out.println("| Opção sem correspondência");
+            return;
+        }
+
+        requisitos.add(requisitosSistema.get(escolhido).value());
     }
 
 
