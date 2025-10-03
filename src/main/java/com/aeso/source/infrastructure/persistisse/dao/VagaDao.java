@@ -263,13 +263,14 @@ public class VagaDao {
 
     public void atualizar(Vaga vaga) {
         String sqlVaga = """
-                UPDATE vaga 
+                UPDATE vaga
                 SET titulo = ?
                 , descricao = ?
                 , aberta_ate = ?
                 , modelo_de_trabalho = ?
                 , tipo_vaga = ?
                 , atualizado_em = CURRENT_TIMESTAMP
+                WHERE id = ?
                 """;
         String sqlDeleteRequisitos = "DELETE FROM requisitos WHERE vaga_id = ?";
         String sqlInsertRequisitos = "INSERT INTO requisitos (vaga_id, tag_valor) VALUES (?, ?)";
@@ -286,7 +287,7 @@ public class VagaDao {
                 ps.setDate(3, new java.sql.Date(vaga.getAbertaAte().getTime()));
                 ps.setString(4, vaga.getModeloDeTrabalho().name());
                 ps.setString(5, vaga.getTipoVaga().name());
-                ps.setLong(6, vaga.getId());
+                ps.setLong(6,vaga.getId());
                 ps.executeUpdate();
             }
 

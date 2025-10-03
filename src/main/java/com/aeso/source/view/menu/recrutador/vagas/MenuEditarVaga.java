@@ -45,14 +45,14 @@ public class MenuEditarVaga extends Menu {
 
         if(vagaAtualizarRequest == null ){
             System.out.println("\n|Edição cancelada");
-            setProximoMenu(new MenuVisualizarVagaEspecifica(getLeitor(), vagaController, sessaoUsuario, vagaResponse));
+            setProximoMenu(new MenuVisualizarVagaEspecifica(getLeitor(), vagaController, sessaoUsuario, vagaController.buscarVagaPorId(vagaResponse.id())));
             return;
         }
 
         vagaController.atualizarVaga(vagaAtualizarRequest);
         System.out.println("\n|Vaga atualizada com sucesso");
 
-        setProximoMenu(new MenuVisualizarVagaEspecifica(getLeitor(), vagaController, sessaoUsuario, vagaResponse));
+        setProximoMenu(new MenuVisualizarVagaEspecifica(getLeitor(), vagaController, sessaoUsuario, vagaController.buscarVagaPorId(vagaResponse.id())));
 
     }
 
@@ -62,35 +62,35 @@ public class MenuEditarVaga extends Menu {
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" Pressione ENTER para manter o valor atual. Digite '0' para cancelar.");
 
-        System.out.println("\n Titulo atual: " + vagaResponse.titulo());
-        System.out.print(" Novo titulo: ");
+        System.out.println("\nTitulo atual: " + vagaResponse.titulo());
+        System.out.print("Novo titulo: ");
         String novoTituloVaga = getLeitor().nextLine();
 
         if (novoTituloVaga.equals("0")) return null;
         String novoTitulo = novoTituloVaga.isBlank() ? vagaResponse.titulo() : novoTituloVaga;
 
-        System.out.println("\n Descrição atual: " + vagaResponse.descricao());
-        System.out.print(" Nova descrição: ");
+        System.out.println("\nDescrição atual: " + vagaResponse.descricao());
+        System.out.print("Nova descrição: ");
         String novaDescricaoVaga = getLeitor().nextLine();
 
         String novaDescricao = novaDescricaoVaga.isBlank() ? vagaResponse.descricao() : novaDescricaoVaga;
 
-        System.out.println("\n Data Atual: " + vagaResponse.abertaAte() );
-        System.out.printf(" Nova data Limite da Vaga (%s): ", FORMATO_DISPLAY);
+        System.out.println("\nData Atual: " + vagaResponse.abertaAte() );
+        System.out.printf("Nova data Limite da Vaga (%s): ", FORMATO_DISPLAY);
         String dataStr = getLeitor().nextLine();
         Date novaDataLimite = dataStr.isBlank() ? vagaResponse.abertaAte() : pegarNovaDataLimite(dataStr);
 
         var modelos = ModeloDeTrabalho.pegarLista();
-        System.out.println("\n Modelo de trabalho atual: " + vagaResponse.modeloDeTrabalho());
-        System.out.println(" Novo modelo de trabalho");
+        System.out.println("\nModelo de trabalho atual: " + vagaResponse.modeloDeTrabalho());
+        System.out.println("Novo modelo de trabalho");
         ConsoleUtil.imprimirLista(modelos);
 
         String novoModeloTrabalho = getLeitor().nextLine();
         ModeloDeTrabalho modeloDeTrabalho = novoModeloTrabalho.isBlank() || eString(novoModeloTrabalho) ? vagaResponse.modeloDeTrabalho() : ModeloDeTrabalho.pegar(Integer.parseInt(novoModeloTrabalho) -1);
 
         var tipo = TipoVaga.pegarLista();
-        System.out.println("\n Tipo de trabalho atual: " + vagaResponse.tipoVaga());
-        System.out.println(" Novo tipo de trabalho");
+        System.out.println("Tipo de trabalho atual: " + vagaResponse.tipoVaga());
+        System.out.println("Novo tipo de trabalho");
         ConsoleUtil.imprimirLista(tipo);
 
         String novoTipoVaga = getLeitor().nextLine();
@@ -115,6 +115,8 @@ public class MenuEditarVaga extends Menu {
         boolean continuar = true;
 
         while(continuar){
+            System.out.println("--------------------------------------------------------------------------------");
+            System.out.println("                                   Tags                                         ");
             System.out.println("--------------------------------------------------------------------------------");
             System.out.println(" 1 - Adicionar Tag");
             System.out.println(" 2 - Visualizar Tags");
