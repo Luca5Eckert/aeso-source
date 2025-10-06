@@ -26,7 +26,7 @@ public class MenuCandidatura extends Menu{
     private final SessaoUsuario sessaoUsuario;
 
 
-    public MenuCandidatura(CandidaturaController candidaturaController, Leitor leitor, SessaoUsuario sessaoUsuario) {
+    public MenuCandidatura(Leitor leitor, SessaoUsuario sessaoUsuario, CandidaturaController candidaturaController) {
         super(leitor);
         this.candidaturaController = candidaturaController;
         this.sessaoUsuario = sessaoUsuario;
@@ -39,12 +39,12 @@ public class MenuCandidatura extends Menu{
         menuCandidatura(candidaturas);
     }
 
-    private void menuCandidatura(List<CandidaturaResponse> candidatras){
+    private void menuCandidatura(List<CandidaturaResponse> candidaturas){
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println("                              CANDIDATURA");
         System.out.println("--------------------------------------------------------------------------------");
 
-        listarCandidaturasDoUsuario(candidatras);
+        listarCandidaturasDoUsuario(candidaturas);
 
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" 1 - Se candidatar a uma vaga\n 2 - Cancelar uma candidatura\n 0 - Voltar");
@@ -52,11 +52,14 @@ public class MenuCandidatura extends Menu{
 
         switch (entrada){
             case "1" -> candidatarVaga();
-            case "2" -> removerCandidatura(candidatras);
+            case "2" -> removerCandidatura(candidaturas);
             case "0" -> {
                 setProximoMenu(new MenuPrincipalCandidato(getLeitor(), sessaoUsuario));
             }
-            default -> System.out.println(" Opção inexistente");
+            default -> {
+                setProximoMenu(this);
+                System.out.println(" Opção inexistente");
+            }
         }
     }
 
@@ -90,8 +93,8 @@ public class MenuCandidatura extends Menu{
         String entrada = getLeitor().nextLine();
         int indice = verificaInteiro(entrada);
 
-        if (indice >= candidaturas.size()){
-            CandidaturaResponse candidaturaResponse = candidaturas.get(indice);
+        if (indice >= 0 && indice <= candidaturas.size()){
+            CandidaturaResponse candidaturaResponse = candidaturas.get(indice-1);
 
             candidaturaController.remover(candidaturaResponse.id());
             System.out.println(" Candidatura removida com sucesso!");

@@ -7,7 +7,7 @@ import com.aeso.source.model.candidatura.Candidatura;
 import com.aeso.source.model.candidatura.enumerator.EstadoCandidatura;
 import com.aeso.source.model.curriculo.Curriculo;
 import com.aeso.source.model.curriculo.enumerator.Escolaridade;
-import com.aeso.source.model.empresa.Empresa; // NOVO: Import necessário
+import com.aeso.source.model.empresa.Empresa;
 import com.aeso.source.model.usuario.Usuario;
 import com.aeso.source.model.usuario.enumerator.TipoUsuario;
 import com.aeso.source.model.usuario.valueobject.Cpf;
@@ -39,13 +39,15 @@ public class CandidaturaDao {
     private static final String BASE_SELECT =
             "SELECT " +
                     "c.id AS cand_id, c.estado AS cand_estado, " +
-                    "v.id AS vaga_id_fk, v.titulo AS vaga_titulo, v.descricao AS vaga_descricao, v.modelo_de_trabalho, v.tipo_vaga, v.data_publicacao, v.aberta_ate, v.empresa_id, v.adiciona_por, v.atualizado_por, v.atualizado_em, " +
+                    "v.id AS vaga_id_fk, v.titulo AS vaga_titulo, v.descricao AS vaga_descricao, v.modelo_de_trabalho, v.tipo_vaga, v.data_publicacao, v.aberta_ate, v.adiciona_por, v.atualizado_em, " +
                     "cur.id AS curr_id_fk, cur.formacao, cur.escolaridade, cur.descricao AS curr_descricao, " +
-                    "u.id AS u_id, u.nome AS u_nome, u.email AS u_email, u.senha AS u_senha, u.tipo AS u_tipo, u.data_nascimento AS u_data_nascimento, u.cpf AS u_cpf, u.criado_em AS u_criado_em, u.atualizado_em AS u_atualizado_em " +
+                    "u.id AS u_id, u.nome AS u_nome, u.email AS u_email, u.senha AS u_senha, u.tipo AS u_tipo, u.data_nascimento AS u_data_nascimento, u.cpf AS u_cpf, u.criado_em AS u_criado_em, u.atualizado_em AS u_atualizado_em, " +
+                    "e.id AS empresa_id, e.nome AS empresa_nome " +
                     "FROM candidatura c " +
                     "JOIN vaga v ON c.vaga_id = v.id " +
                     "JOIN curriculo cur ON c.curriculo_id = cur.id " +
-                    "JOIN usuario u ON cur.usuario_id = u.id ";
+                    "JOIN usuario u ON cur.usuario_id = u.id " +
+                    "JOIN empresa e ON v.empresa_id = e.id ";
 
     private static final String SELECT_BY_ID = BASE_SELECT + "WHERE c.id = ?";
     private static final String SELECT_BY_USUARIO = BASE_SELECT + "WHERE u.id = ?";
@@ -236,8 +238,13 @@ public class CandidaturaDao {
 
 
         long empresaId = rs.getLong("empresa_id");
+        com.aeso.source.model.empresa.valueobject.Nome nomeEmpresa =
+                new com.aeso.source.model.empresa.valueobject.Nome(rs.getString("empresa_nome"));
+
+
         Empresa empresa = new Empresa();
         empresa.setId(empresaId);
+        empresa.setNome(nomeEmpresa);
 
         return new Vaga(
                 id,

@@ -100,7 +100,7 @@ public class MenuCurriculo extends Menu {
         setProximoMenu(this);
     }
 
-    private void adicionarCurriculo (){
+    public void adicionarCurriculo (){
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println("                              ADICIONAR CURRICULO");
         System.out.println("--------------------------------------------------------------------------------");
