@@ -1,5 +1,6 @@
 package com.aeso.source.view;
 
+import com.aeso.source.exception.TratadorExcecoes;
 import com.aeso.source.view.menu.Menu;
 
 public class MenuProvider {
@@ -16,8 +17,8 @@ public class MenuProvider {
             menu.executarMenu();
             menu = menu.devolverProximoMenu();
 
-        } catch (RuntimeException e) {
-            System.out.println(e.getMessage());
+        } catch (Exception e) {
+            System.out.println(TratadorExcecoes.tratarExcecao(e));
         }
 
     }

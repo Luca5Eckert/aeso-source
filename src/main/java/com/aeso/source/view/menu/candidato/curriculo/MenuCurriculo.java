@@ -29,7 +29,6 @@ public class MenuCurriculo extends Menu {
     @Override
     public void executarMenu() {
         var curriculos = curriculoController.pegarCurriculoIdUsuario(sessaoUsuario.getIdSessao());
-
         menuCurriculo(curriculos);
     }
 
@@ -56,7 +55,6 @@ public class MenuCurriculo extends Menu {
                 setProximoMenu(this);
             }
         }
-
     }
 
     private void editarCurriculo( List<CurriculoResponse> curriculos ) {
@@ -65,7 +63,7 @@ public class MenuCurriculo extends Menu {
         String entrada = getLeitor().nextLine();
         int indice = verificaInteiro(entrada);
 
-        if (indice <= curriculos.size()){
+        if (indice >= 1 && indice <= curriculos.size()){
             CurriculoResponse curriculoResponse = curriculos.get(indice-1);
 
             System.out.println(curriculoResponse);
@@ -84,10 +82,37 @@ public class MenuCurriculo extends Menu {
                 descricao = curriculoResponse.descricao();
             }
 
-            Escolaridade nivelEscolaridade;
-            do {
-                nivelEscolaridade = selecionarEscolaridade();
-            }while (nivelEscolaridade == null);
+            Escolaridade nivelEscolaridade = curriculoResponse.escolaridade();
+            System.out.println("\n Escolaridade Atual: " + nivelEscolaridade.getDescricao());
+            System.out.println(" Selecione a nova escolaridade (ou pressione ENTER para manter a atual):");
+
+            Escolaridade[] escolaridades = Escolaridade.values();
+            for (int i = 0; i < escolaridades.length; i++) {
+                System.out.println(" " + (i + 1) + " - " + escolaridades[i].getDescricao());
+            }
+            System.out.print(" Opção: ");
+            String entradaEscolaridade = getLeitor().nextLine();
+
+            if (!entradaEscolaridade.isBlank()) {
+                boolean entradaValida = false;
+                while (!entradaValida) {
+                    try {
+                        int indiceEscolaridade = Integer.parseInt(entradaEscolaridade);
+                        if (indiceEscolaridade >= 1 && indiceEscolaridade <= escolaridades.length) {
+                            nivelEscolaridade = escolaridades[indiceEscolaridade - 1];
+                            entradaValida = true;
+                        } else {
+                            System.out.println(" Opção inexistente. Tente novamente.");
+                            System.out.print(" Opção: ");
+                            entradaEscolaridade = getLeitor().nextLine();
+                        }
+                    } catch (NumberFormatException e) {
+                        System.out.println(" Entrada inválida. Por favor, digite um número. Tente novamente.");
+                        System.out.print(" Opção: ");
+                        entradaEscolaridade = getLeitor().nextLine();
+                    }
+                }
+            }
 
             var curriculoAtualizarRequest = new CurriculoAtualizarRequest(curriculoResponse.id(), formacao, descricao, nivelEscolaridade, sessaoUsuario.getIdSessao());
             curriculoController.atualizarCurriculo(curriculoAtualizarRequest);
@@ -134,7 +159,7 @@ public class MenuCurriculo extends Menu {
         String entrada = getLeitor().nextLine();
         int indice = verificaInteiro(entrada);
 
-        if (indice <= curriculos.size()){
+        if (indice >= 1 && indice <= curriculos.size()){
             CurriculoResponse curriculoResponse = curriculos.get(indice-1);
 
             curriculoController.deletarPorId(curriculoResponse.id());
@@ -145,8 +170,6 @@ public class MenuCurriculo extends Menu {
 
         setProximoMenu(this);
     }
-
-    //--------------------------------------------------------------------------------
 
     private Escolaridade selecionarEscolaridade(){
 
@@ -164,13 +187,13 @@ public class MenuCurriculo extends Menu {
 
         Escolaridade escolaridadeSelecionada;
 
-       try {
+        try {
             escolaridadeSelecionada = escolaridades[escolaridade-1];
             return escolaridadeSelecionada;
         } catch (Exception e){
-           System.out.println(" Opção inexistente");
-           return null;
-       }
+            System.out.println(" Opção inexistente");
+            return null;
+        }
     }
 
     private Integer verificaInteiro(String entrada){
@@ -180,7 +203,6 @@ public class MenuCurriculo extends Menu {
         } catch (NumberFormatException erro ){
             throw new RuntimeException(" Houve um erro, por favor digite um numero");
         }
-
         return numero;
     }
 
