@@ -5,7 +5,8 @@ import java.util.List;
 public enum EstadoCandidatura {
     EM_ENVIO,
     EM_ANALISE,
-    ACEITA;
+    ACEITA,
+    RECUSADA;
 
     public static List<EstadoCandidatura> pegarValores() {
         return List.of(EstadoCandidatura.values());

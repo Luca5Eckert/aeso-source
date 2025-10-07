@@ -79,9 +79,8 @@ public class MenuCadastro extends Menu {
 
         try {
             return LocalDate.parse(dataStr, FORMATADOR_DATA);
-
         } catch (DateTimeParseException e) {
-            throw new IllegalArgumentException("Formato de data inválido. Use o formato " + FORMATO_DISPLAY);
+            throw new RuntimeException("Formato de data inválido. Use o formato " + FORMATO_DISPLAY);
         }
     }
 

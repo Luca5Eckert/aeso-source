@@ -54,7 +54,7 @@ public class MenuVisualizarUsuario extends Menu {
         switch (confirmacao){
             case 1 -> {
                 usuarioController.deletarPorId(usuarioResponse.id());
-                System.out.println("| Usuario deletado com sucesso");
+                System.out.println("| Usuário deletado com sucesso");
             }
             case 2 -> System.out.println("| Operação cancelada com sucesso");
         }

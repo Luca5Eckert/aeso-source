@@ -48,11 +48,11 @@ public class MenuListarUsuarios extends Menu {
 
     private String chamarMenu(List<UsuarioResponse> usuarios) {
         System.out.println("--------------------------------------------------------------------------------");
-        System.out.println("                          LISTA DE USUARIOS");
+        System.out.println("                          LISTA DE USUÁRIOS");
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" 0 - Voltar");
         System.out.println(" R - Recarregar");
-        System.out.println("\n Digite o número do usuario para ver mais detalhes:");
+        System.out.println("\n Digite o número do usuário para ver mais detalhes:");
         System.out.println("--------------------------------------------------------------------------------");
 
         ConsoleUtil.imprimirLista(usuarios);

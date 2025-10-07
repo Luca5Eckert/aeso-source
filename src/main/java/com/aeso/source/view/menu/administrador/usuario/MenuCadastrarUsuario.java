@@ -36,7 +36,7 @@ public class MenuCadastrarUsuario extends Menu {
         }
 
         usuarioController.adicionar(request);
-        System.out.println("\n| Recrutador cadastrado com sucesso!");
+        System.out.println("\n| Usuário cadastrado com sucesso!");
 
         setProximoMenu(new MenuGerenciarUsuarios(getLeitor(), sessaoUsuario));
     }
@@ -83,7 +83,7 @@ public class MenuCadastrarUsuario extends Menu {
             return LocalDate.parse(dataStr, FORMATADOR_DATA);
 
         } catch (DateTimeParseException e) {
-            throw new IllegalArgumentException("Formato de data inválido. Use o formato (dd/mm/aaaa)");
+            throw new RuntimeException("Formato de data inválido. Use o formato (dd/mm/aaaa)");
         }
     }
 

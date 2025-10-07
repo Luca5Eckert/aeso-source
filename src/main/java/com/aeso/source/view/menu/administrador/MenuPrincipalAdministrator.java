@@ -39,7 +39,7 @@ public class MenuPrincipalAdministrator extends Menu {
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" 0- Voltar");
         System.out.println("--------------------------------------------------------------------------------");
-        System.out.println(" 1- Gerenciar Recrutadores");
+        System.out.println(" 1- Gerenciar usuários");
         System.out.println(" 2- Gerenciar Empresas");
         System.out.println("--------------------------------------------------------------------------------");
 
