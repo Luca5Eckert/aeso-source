@@ -155,8 +155,6 @@ Abaixo está uma visão geral da estrutura do repositório:
 
 🪟 Implementar interface gráfica (Swing ou Web)
 
-🧑‍💼 Expandir o sistema para incluir o papel de Administrador
-
 🧾 Adicionar logs e camadas de validação adicionais
 
 ---
