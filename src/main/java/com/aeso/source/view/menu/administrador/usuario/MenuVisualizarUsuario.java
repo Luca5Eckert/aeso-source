@@ -32,7 +32,7 @@ public class MenuVisualizarUsuario extends Menu {
         String entrada = chamarMenu();
 
         Menu menu = switch (entrada.trim().toUpperCase()) {
-            case "0" -> new MenuListarEmpresas(getLeitor(), sessaoUsuario, EmpresaBeansUtil.pegarInstanciaEmpresaController());
+            case "0" -> new MenuListarUsuarios(getLeitor(), sessaoUsuario, UsuarioBeansUtil.pegarInstanciaUsuarioController());
             case "1" -> new MenuEditarUsuario(getLeitor(), sessaoUsuario, usuarioController, usuarioResponse, devolverProximoMenu());
             case "2" -> deletarUsuario();
             case "3" -> adicionarEmpresa();
