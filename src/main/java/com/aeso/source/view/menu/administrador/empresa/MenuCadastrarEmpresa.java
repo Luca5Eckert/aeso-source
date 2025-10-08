@@ -44,7 +44,7 @@ public class MenuCadastrarEmpresa extends Menu {
 
         if(nome.equals("0")) return null;
 
-        System.out.print(" Digite a localização (Cidade, Estado): ");
+        System.out.print(" Digite a localização (Cidade, Estado | Ex: São paulo - SP): ");
         String localizacao = getLeitor().nextLine();
 
         return new EmpresaAdicionarRequest(nome, localizacao);
