@@ -55,4 +55,9 @@ public class UsuarioRepositoryAdapter implements UsuarioRepository {
     public void associarEmpresa(long usuarioId, long empresaId) {
         usuarioDao.associarEmpresa(usuarioId, empresaId);
     }
+
+    @Override
+    public Optional<Usuario> buscarPorCpf(String cpf) {
+        return usuarioDao.buscarPorCpf(cpf);
+    }
 }

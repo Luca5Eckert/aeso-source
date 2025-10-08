@@ -26,10 +26,10 @@ public class UsuarioDao {
 
             ps.setString(1, usuario.getNome().value());
             ps.setString(2, usuario.getEmail().address());
-            ps.setString(3, usuario.getSenha()); // Assumindo que a senha já está hasheada
+            ps.setString(3, usuario.getSenha());
             ps.setString(4, usuario.getTipo().name());
             ps.setDate(5, Date.valueOf(usuario.getDataNascimento()));
-            ps.setString(6, usuario.getCpf().value()); // Salva o CPF com formatação
+            ps.setString(6, usuario.getCpf().value());
 
             ps.executeUpdate();
         } catch (SQLException e) {
@@ -58,7 +58,6 @@ public class UsuarioDao {
                     String tipoUsuario = rs.getString("tipo");
 
                     Usuario usuario = new Usuario(id);
-                    usuario.setEmail(new Email(email));
                     usuario.setSenha(senha);
                     usuario.setTipo(TipoUsuario.valueOf(tipoUsuario));
 
@@ -190,5 +189,38 @@ public class UsuarioDao {
         } catch (SQLException e) {
             throw new ConexaoException("Erro ao associar usuário à empresa: " + e.getMessage());
         }
+    }
+
+    public Optional<Usuario> buscarPorCpf(String cpf) {
+        String sql = """
+                SELECT id
+                , email
+                , senha
+                , tipo
+                FROM usuario
+                WHERE cpf = ?
+                """;
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, cpf);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    long id = rs.getLong("id");
+                    String senha = rs.getString("senha");
+                    String tipoUsuario = rs.getString("tipo");
+
+                    Usuario usuario = new Usuario(id);
+                    usuario.setSenha(senha);
+                    usuario.setTipo(TipoUsuario.valueOf(tipoUsuario));
+
+                    return Optional.of(usuario);
+                }
+            }
+        } catch (SQLException e) {
+            throw new ConexaoException("Erro ao conectar o banco de dados: " + e.getMessage());
+        }
+        return Optional.empty();
     }
 }

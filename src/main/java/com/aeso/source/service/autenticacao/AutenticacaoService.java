@@ -40,9 +40,9 @@ public class AutenticacaoService {
             throw new UsuarioException("Usuário não pode ser nulo");
         }
 
-        if (usuarioRepository.buscarPorEmail(usuario.getEmail().address()).isPresent()) {
-            throw new EmailException("Email já em uso");
-        }
+        if (usuarioRepository.buscarPorEmail(usuario.getEmail().address()).isPresent()) throw new EmailException("Email já em uso");
+        if (usuarioRepository.buscarPorCpf(usuario.getCpf().value()).isPresent()) throw new UsuarioException("Cpf já em uso");
+
 
         PasswordValidator.validar(usuario.getSenha());
 

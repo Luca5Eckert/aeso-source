@@ -24,4 +24,6 @@ public interface UsuarioRepository {
     List<Usuario> buscarUsuarios();
 
     void associarEmpresa(long usuarioId, long empresaId);
+
+    Optional<Usuario> buscarPorCpf(String value);
 }
