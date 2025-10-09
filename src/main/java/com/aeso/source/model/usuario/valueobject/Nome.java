@@ -8,7 +8,7 @@ public record Nome(String value) {
         if(value.isBlank()){
             throw new NomeException("Nome não pode ser branco");
         }
-        if(value.length() >= 100){
+        if(value.length() > 100){
             throw new NomeException("Nome não pode ser maior que 100 linhas");
         }
         this.value = value;
