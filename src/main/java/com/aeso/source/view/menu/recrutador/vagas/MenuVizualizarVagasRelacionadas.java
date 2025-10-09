@@ -68,30 +68,5 @@ public class MenuVizualizarVagasRelacionadas extends Menu {
         setProximoMenu(new MenuPrincipalRecrutador(getLeitor(), sessaoUsuario));
 
     }
-
-
-
-    public static void main(String[] args) {
-        // Instancia do leitor
-        Leitor leitor = new Leitor();
-
-        // Sessão do usuário logado (id fictício)
-        SessaoUsuario sessaoUsuario = new SessaoUsuario(3L);
-
-        // Controller real via beans
-        VagaController vagaController = VagaBeansUtil.pegarVagaController();
-
-        // Menu principal de vagas relacionadas
-        MenuVizualizarVagasRelacionadas menuVagas =
-                new MenuVizualizarVagasRelacionadas(leitor, vagaController, sessaoUsuario);
-
-        // Provider e manager do fluxo de menus
-        MenuProvider provider = new MenuProvider(menuVagas);
-        MenuManager manager = new MenuManager(provider);
-
-        // Inicia o fluxo
-        manager.iniciarFluxo();
-    }
-
 }
 
