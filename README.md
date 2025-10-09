@@ -56,13 +56,13 @@ Abaixo está uma visão geral da estrutura do repositório:
 │   │   ├── 📂 java/com/aeso/source
 │   │   │   ├── 📂 controller
 │   │   │   ├── 📂 dto
+|   |   |   ├── 📂 exception
+|   |   |   ├── 📂 infrastructure
 │   │   │   ├── 📂 model
 │   │   │   ├── 📂 repository
 │   │   │   ├── 📂 service
 │   │   │   └── 📂 view
-│   │   └── 📂 resources
-│   │       ├── application.properties
-│   │       └── data.sql
+│   │   └── application.properties
 └── 📄 pom.xml
 
 ```
@@ -165,7 +165,7 @@ Abaixo está uma visão geral da estrutura do repositório:
 
 **🎨 Figma (board):** https://www.figma.com/board/8k3L6WuCXbgPIwu0I3VmgJ/Aeso-Source
 
-**💻 Protótipo:** [Adicionar link quando disponível]
+**💻 Projeto:** https://www.figma.com/design/oEjwczrj3y6Ix8CYSU73nI/Aeso?node-id=8-18&t=oIn5Ces8JVxqYbeB-1
 
 ---
 
