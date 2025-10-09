@@ -183,5 +183,5 @@ Com mais tempo, poderíamos expandir o sistema para incluir **todos os módulos 
 
 ![Status](https://img.shields.io/badge/Status-Concluído-success?style=flat-square)
 ![Tempo de Desenvolvimento](https://img.shields.io/badge/Tempo-16h-blue?style=flat-square)
-![Equipe](https://img.shields.io/badge/Equipe-5%20integrantes-purple?style=flat-square)
+![Equipe](https://img.shields.io/badge/Equipe-4%20integrantes-purple?style=flat-square)
 ![Fluxo](https://img.shields.io/badge/Fluxo-Contratação-orange?style=flat-square)
