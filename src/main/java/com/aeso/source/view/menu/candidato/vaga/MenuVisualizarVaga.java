@@ -56,7 +56,7 @@ public class MenuVisualizarVaga extends Menu {
         System.out.println(" 0 - Voltar");
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println(" Título: " +vagaResponse.titulo());
-        System.out.println(" Descrição: " + ConsoleUtil.formatarTexto(vagaResponse.descricao(), 0, 80));
+        System.out.println(" Descrição: " + ConsoleUtil.formatarTexto(vagaResponse.descricao(), 0, 68));
         System.out.println(" Empresa: " + vagaResponse.empresa().getNome());
         System.out.println("\n Modelo de trabalho: " + vagaResponse.modeloDeTrabalho());
         System.out.println(" Tipo vaga: " + vagaResponse.tipoVaga());
