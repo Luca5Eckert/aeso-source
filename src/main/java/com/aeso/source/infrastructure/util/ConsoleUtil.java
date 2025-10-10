@@ -37,12 +37,18 @@ public class ConsoleUtil {
                 indentacao = 1;
             }
 
-            resultado.append(" ".repeat(indentacao));
+            resultado.append(" ");
 
             int fim = Math.min(indice + (limite - indentacao), texto.length());
+
+            String corte = fim+1 < texto.length() && (texto.charAt(fim) != ' '  && texto.charAt(fim+1) != ' ' ) ? "-" : " ";
+
             resultado.append(texto, indice, fim);
+            resultado.append(corte);
             indice = fim;
         }
+
         return resultado.toString();
     }
+
 }

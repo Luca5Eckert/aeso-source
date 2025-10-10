@@ -359,16 +359,18 @@ public class VagaDao {
             JOIN
                 empresa e ON v.empresa_id = e.id
             LEFT JOIN
-                -- Pega todos os requisitos (tags) de cada vaga
                 requisitos r ON v.id = r.vaga_id
             LEFT JOIN
-                -- Compara os requisitos da vaga com as tags do usuário específico
                 usuario_tag ut ON r.tag_valor = ut.tag_valor AND ut.usuario_id = ?
             """;
 
+        String condicaoVagaAberta = "v.aberta_ate > NOW()";
+
         String joinsEWhere = spec.getJoins();
         if (!spec.getWhereClause().isEmpty()) {
-            joinsEWhere += " WHERE " + spec.getWhereClause();
+            joinsEWhere += " WHERE " + spec.getWhereClause() + " AND " + condicaoVagaAberta;
+        } else {
+            joinsEWhere += "WHERE " + condicaoVagaAberta;
         }
 
         String finalQuery = baseQuery

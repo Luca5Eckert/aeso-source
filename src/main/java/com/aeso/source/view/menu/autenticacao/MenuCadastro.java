@@ -57,8 +57,17 @@ public class MenuCadastro extends Menu {
         System.out.print(" Email: ");
         String email = getLeitor().nextLine();
 
+        System.out.println("\n--------------------------------------------------------------------------------");
+        System.out.println(" Instruções para senha: ");
+        System.out.println("  * Precisa conter 1 letra maiúscula");
+        System.out.println("  * Precisa conter 1 letra minúscula");
+        System.out.println("  * Precisa conter 1 número");
+        System.out.println("  * Precisa conter 1 caractere especial");
+
         System.out.print(" Senha: ");
         String senha = getLeitor().nextLine();
+
+        System.out.println("--------------------------------------------------------------------------------\n");
 
         LocalDate dataNascimento;
 
