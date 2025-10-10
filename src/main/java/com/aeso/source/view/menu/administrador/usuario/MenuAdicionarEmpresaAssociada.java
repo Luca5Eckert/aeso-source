@@ -22,13 +22,12 @@ public class MenuAdicionarEmpresaAssociada extends Menu {
     private final UsuarioController usuarioController;
     private List<EmpresaResponse> empresasCache;
 
-    public MenuAdicionarEmpresaAssociada(Leitor leitor, SessaoUsuario sessaoUsuario, UsuarioResponse recrutador, UsuarioController usuarioController, Menu proximoMenu, EmpresaController empresaController) {
+    public MenuAdicionarEmpresaAssociada(Leitor leitor, SessaoUsuario sessaoUsuario, UsuarioResponse recrutador, UsuarioController usuarioController, EmpresaController empresaController) {
         super(leitor);
         this.sessaoUsuario = sessaoUsuario;
         this.recrutador = recrutador;
         this.usuarioController = usuarioController;
         this.empresaController = empresaController;
-        setProximoMenu(proximoMenu);
     }
 
     @Override

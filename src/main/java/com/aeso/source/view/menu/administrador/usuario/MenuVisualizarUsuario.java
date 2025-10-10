@@ -85,7 +85,7 @@ public class MenuVisualizarUsuario extends Menu {
 
     private Menu adicionarEmpresa() {
         if(usuarioResponse.tipo() == TipoUsuario.RECRUTADOR){
-            return new MenuAdicionarEmpresaAssociada(getLeitor(), sessaoUsuario, usuarioResponse, UsuarioBeansUtil.pegarInstanciaUsuarioController(), devolverProximoMenu(), EmpresaBeansUtil.pegarInstanciaEmpresaController());
+            return new MenuAdicionarEmpresaAssociada(getLeitor(), sessaoUsuario, usuarioResponse, UsuarioBeansUtil.pegarInstanciaUsuarioController(), EmpresaBeansUtil.pegarInstanciaEmpresaController());
         }
         return this;
     }
